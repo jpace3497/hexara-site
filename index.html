@@ -792,7 +792,7 @@ footer .logo{color:#fff;font-size:1.2rem}
   var PG=['Home','Contact','Services','Our work','About','Reviews','Service areas','FAQ'],tiers=$('tiers').querySelectorAll('button'),pgs=$('pgs');
   var cfg=$('cfg'),pages=$('pages'),fan=$('fan').children,shown={build:1500,dep:750,month:99};
   var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
-  var hiOf=function(n){return Math.round(n*1.3/50)*50;},rng=function(n,f){return f?'from '+money(n):money(n)+'–'+money(hiOf(n));},flat=function(n,f){return (f?'from ':'')+money(n);},lineP=function(i){return i.b?flat(i.b,i.from):money(i.m)+'/mo';};
+  var hiOf=function(n){return Math.round(n*1.5/50)*50;},rng=function(n,f){return f?'from '+money(n):money(n)+'–'+money(hiOf(n));},flat=function(n,f){return (f?'from ':'')+money(n);},lineP=function(i){return i.b?flat(i.b,i.from):money(i.m)+'/mo';};
   function tween(id,key,to,pre,hf){var el=$(id),from=shown[key];shown[key]=to;var fmt=function(v){return pre+money(v)+(hf?'–'+money(hf(v)):'');};if(reduce||from===to){el.textContent=fmt(to);return;}
     var s=performance.now();(function f(t){var p=Math.min(1,(t-s)/420),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f);})(s);}
   function update(){
