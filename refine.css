@@ -97,7 +97,7 @@ h2{font-size:clamp(2rem,4.4vw,3.7rem)}
 .steps b{font-stretch:112%;font-weight:700}
 .chose{border-width:1px}
 .form{border:0;box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
-.form input,.form textarea{border-width:1px}
+.form input,.form textarea,.form select{border-width:1px}
 /* website panel: tier choice first, quiet page slider under it */
 #p-site{display:flex;flex-direction:column}
 #p-site>*{order:2}
