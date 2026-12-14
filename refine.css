@@ -422,3 +422,19 @@ footer .in span a{margin-left:10px}
 .proj-price span{display:block;font-size:.82rem;color:#CFE3DA;font-weight:600}
 .proj-price b{display:block;font-size:1.9rem;font-weight:800;font-stretch:116%;letter-spacing:-.02em;color:var(--lime);line-height:1.1}
 .proj-price small{font-size:.9rem;color:#CFE3DA;font-weight:600}
+
+/* reviews */
+#reviews{background:var(--card)}
+.rvw-wrap{margin-top:30px}
+.rvw-track{display:flex;gap:18px;flex-wrap:wrap}
+.rvw{margin:0;flex:0 1 460px;background:var(--paper);border-radius:22px;padding:26px 28px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:16px}
+.rvw .stars{display:flex;gap:3px}.rvw .stars svg{width:20px;height:20px;fill:#F5B400}
+.rvw blockquote{margin:0;font-size:1.08rem;line-height:1.6}
+.rvw figcaption{margin-top:auto;display:flex;flex-direction:column}
+.rvw figcaption b{font-weight:700}.rvw figcaption span{color:var(--soft);font-size:.92rem}
+.rvw-wrap.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
+.rvw-wrap.marq .rvw-track{flex-wrap:nowrap;width:max-content;animation:rvw-scroll 60s linear infinite}
+.rvw-wrap.marq .rvw{flex:0 0 380px}
+.rvw-wrap.marq:hover .rvw-track{animation-play-state:paused}
+@keyframes rvw-scroll{to{transform:translateX(calc(-50% - 9px))}}
+@media (prefers-reduced-motion:reduce){.rvw-wrap.marq{overflow-x:auto}.rvw-wrap.marq .rvw-track{animation:none}}
