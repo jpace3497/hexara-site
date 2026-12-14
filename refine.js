@@ -32,6 +32,13 @@
       alerts:[['New project request','Kitchen remodel'],['Design visit booked','Thursday, 4:00 PM'],['Quote accepted','Bathroom refresh']]}
   };
   var x=document.createElement('div');x.className='x';site.appendChild(x);
+  /* landscaping hero: sun glow, turning light rays, drifting leaves and swaying grass (shown only on the landscaping example) */
+  (function(){var hero=site.querySelector('.s-hero'),img=$('t-img');if(!hero||!img||hero.querySelector('.x-fx'))return;
+    var g1='',g2='';for(var b=0;b<=400;b+=4){var hh=12+((b*37)%21),ln=((b*13)%9)-4,p='M'+b+' 40Q'+(b+1)+' '+(40-hh/2)+' '+(b+2+ln)+' '+(40-hh)+'Q'+(b+3)+' '+(40-hh/2)+' '+(b+4.5)+' 40Z';if(b%8)g1+=p;else g2+=p;}
+    var h='<i class="rays"></i><i class="sun"></i><i class="fire"></i><i class="glow"></i>';for(var q=0;q<7;q++)h+='<b class="bulb"></b>';for(var n=0;n<9;n++)h+='<span></span>';
+    h+='<svg class="grass" viewBox="0 0 400 40" preserveAspectRatio="none"><path class="g1" d="'+g1+'"/><path class="g2" d="'+g2+'"/></svg>';
+    var fx=document.createElement('div');fx.className='x-fx';fx.setAttribute('aria-hidden','true');fx.innerHTML=h;hero.insertBefore(fx,img.nextSibling);
+  })();
   var hint=document.createElement('span');hint.className='x-hint';hint.textContent='Scroll the site';
   var bw=site.parentNode;bw.style.position='relative';bw.appendChild(hint);
   var touched=false,timers=[],raf=0,cur=null;
@@ -65,7 +72,7 @@
   var E={
     roof:{img:'img/roof.jpg',work:[['Shingle install','Six nails in every shingle'],['Colonial re-roof','Full tear-off, 2 days']],all:'See all 140 roofs',foot:'Mon to Sat, 7 to 6'},
     barber:{img:'img/barber2.jpg',work:[['The shop','Six chairs, no rush'],['Skin fades','Our most booked cut']],all:'See the lookbook',foot:'Open 7 days, 9 to 7'},
-    yard:{img:'img/yard2.jpg',work:[['Paver patio','Built in one week'],['Front beds','Planted for all four seasons']],all:'See all 90 yards',foot:'Mon to Sat, 7 to 5'},
+    yard:{img:'img/yard.jpg',work:[['Fire pit patio','Built in one week'],['Patio and pergola','Lit for summer nights']],all:'See all 90 yards',foot:'Mon to Sat, 7 to 5'},
     remodel:{img:'img/kitchen2.jpg',work:[['Elm St kitchen','Five weeks, on budget'],['Brass and marble','Every detail picked with you']],all:'See all 60 projects',foot:'Mon to Fri, 8 to 5'}
   };
   function more(k,d){

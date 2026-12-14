@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://hexara.net/img/roof2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type": "FAQPage", "@id": "https://hexara.net/#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "A Basic one-page website is $1,500 to build, then $99 a month. A Premium website with up to 8 pages is $3,000 to build, then $199 a month."}}, {"@type": "Question", "name": "What does the monthly fee cover?", "acceptedAnswer": {"@type": "Answer", "text": "Maintenance. Hosting, updates, fixes and any errors, so the website keeps running the way it should."}}, {"@type": "Question", "name": "How long does a build take?", "acceptedAnswer": {"@type": "Answer", "text": "Anywhere from a few days to a couple of weeks, depending on the scope of the project. An app takes a little longer, around 3 to 4 weeks."}}, {"@type": "Question", "name": "How many revisions do I get?", "acceptedAnswer": {"@type": "Answer", "text": "Unlimited revisions until you're satisfied. Fixing errors and other small changes are always included. Major changes and new features carry a fee."}}, {"@type": "Question", "name": "How do payments work?", "acceptedAnswer": {"@type": "Answer", "text": "50% to start and 50% when the work is done. You get a fixed price in writing before anything starts."}}, {"@type": "Question", "name": "Where are you located?", "acceptedAnswer": {"@type": "Answer", "text": "North Attleboro, Massachusetts. We work remotely, and we can always meet in person to talk through your build."}}, {"@type": "Question", "name": "What do you build?", "acceptedAnswer": {"@type": "Answer", "text": "Custom websites and landing pages. Quote, booking and checkout flows. New features for a website you already have. Custom apps. And automation and tools that save time and bring in more revenue, like missed-call text back, quote follow-ups, review requests, quoting tools, job trackers and customer portals."}}]},
+{"@context":"https://schema.org","@graph":[{"@type": "FAQPage", "@id": "https://hexara.net/#faq", "mainEntity": [{"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "A Basic one-page website is $1,500 to $1,950 to build, then $99 a month. A Premium website with up to 8 pages is $3,000 to $3,900 to build, then $199 a month. Your exact price is set in writing after our call."}}, {"@type": "Question", "name": "What does the monthly fee cover?", "acceptedAnswer": {"@type": "Answer", "text": "Maintenance. Hosting, updates, fixes and any errors, so the website keeps running the way it should."}}, {"@type": "Question", "name": "How long does a build take?", "acceptedAnswer": {"@type": "Answer", "text": "Anywhere from a few days to a couple of weeks, depending on the scope of the project. An app takes a little longer, around 3 to 4 weeks."}}, {"@type": "Question", "name": "How many revisions do I get?", "acceptedAnswer": {"@type": "Answer", "text": "Unlimited revisions until you're satisfied. Fixing errors and other small changes are always included. Major changes and new features carry a fee."}}, {"@type": "Question", "name": "How do payments work?", "acceptedAnswer": {"@type": "Answer", "text": "50% to start and 50% when the work is done. You get a fixed price in writing before anything starts."}}, {"@type": "Question", "name": "Where are you located?", "acceptedAnswer": {"@type": "Answer", "text": "North Attleboro, Massachusetts. We work remotely, and we can always meet in person to talk through your build."}}, {"@type": "Question", "name": "What do you build?", "acceptedAnswer": {"@type": "Answer", "text": "Custom websites and landing pages. Quote, booking and checkout flows. New features for a website you already have. Custom apps. And automation and tools that save time and bring in more revenue, like missed-call text back, quote follow-ups, review requests, quoting tools, job trackers and customer portals."}}]},
 
 {"@type":"WebSite","@id":"https://hexara.net/#website","url":"https://hexara.net/","name":"Hexara","inLanguage":"en-US"},
 {"@type":"ProfessionalService","@id":"https://hexara.net/#business","name":"Hexara","url":"https://hexara.net/","description":"Web design and software development studio serving Massachusetts, Greater Boston, Rhode Island and the rest of New England. Websites, booking and follow-up automation, customer portals and custom apps for local businesses.","image":"https://hexara.net/img/roof2.jpg","priceRange":"$1,500 and up","telephone":"+17742663739","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"address":{"@type":"PostalAddress","addressLocality":"North Attleboro","addressRegion":"MA","addressCountry":"US"},"areaServed":[{"@type":"State","name":"Massachusetts"},{"@type":"State","name":"Rhode Island"},{"@type":"AdministrativeArea","name":"Greater Boston"},{"@type":"AdministrativeArea","name":"New England"},{"@type":"State","name":"Connecticut"},{"@type":"State","name":"New Hampshire"},{"@type":"State","name":"Maine"},{"@type":"State","name":"Vermont"},{"@type":"City","name":"Boston"},{"@type":"City","name":"Providence"}],"knowsAbout":["Web design","Website development","Software development","Business automation","Online booking systems","Customer portals","Custom app development"],
@@ -400,6 +400,9 @@ footer .logo{color:#fff;font-size:1.2rem}
 #p-site .add{padding:10px 14px}
 #p-site .add small{display:none}
 #p-site .add:has(input:checked) small,#p-site .add:has(input[value=custom]) small{display:block}
+#tiers button{grid-template-columns:1fr}
+#tiers strong{grid-column:1;grid-row:auto;text-align:left;margin-top:8px;font-size:1.35rem}
+#t-build{font-size:clamp(2.2rem,4vw,3.2rem)}
 </style>
 <link rel="stylesheet" href="refine.css">
 </head>
@@ -525,7 +528,7 @@ footer .logo{color:#fff;font-size:1.2rem}
         
         <input class="rng" id="pages" type="range" hidden min="1" max="8" value="1" aria-label="Number of pages">
         
-        <div class="tiers" id="tiers" role="group" aria-label="Website tier"><button type="button" data-n="1" aria-pressed="true"><b>Basic</b><span>1 page</span><strong>$1,500<small>then $99/mo</small></strong></button><button type="button" data-n="2" aria-pressed="false"><b>Premium</b><span>Up to 8 pages</span><strong>$3,000<small>then $199/mo</small></strong></button></div>
+        <div class="tiers" id="tiers" role="group" aria-label="Website tier"><button type="button" data-n="1" aria-pressed="true"><b>Basic</b><span>1 page</span><strong>$1,500–$1,950<small>then $99/mo</small></strong></button><button type="button" data-n="2" aria-pressed="false"><b>Premium</b><span>Up to 8 pages</span><strong>$3,000–$3,900<small>then $199/mo</small></strong></button></div>
         <p class="tier-d" id="tier-d">One page with everything a customer needs to reach you.</p>
         <div class="adds"><label class="add"><span><b>Add an app</b><small>Your own app, under your business name. Customers book, pay and check on their job from their phone, and you run the day from yours. Optional, quoted in stages.</small></span><em>from $10,000</em><input type="checkbox" value="custom"></label></div>
         
@@ -534,11 +537,11 @@ footer .logo{color:#fff;font-size:1.2rem}
       
         <div class="panel" id="p-adds"><h3>Add-ons <span>Optional</span></h3>
         <div class="adds">
-          <label class="add"><span><b>Missed-call text back</b><small>Miss a call and the caller gets a text from your business within seconds.</small></span><em>$1,500</em><input type="checkbox" value="textback"></label>
-          <label class="add"><span><b>Online booking</b><small>Customers pick a time on your site. It goes on your calendar and they get a reminder.</small></span><em>$1,500</em><input type="checkbox" value="booking"></label>
-          <label class="add"><span><b>Quote follow-ups</b><small>Texts customers who haven't answered a quote, until they say yes or no.</small></span><em>$1,500</em><input type="checkbox" value="followup"></label>
-          <label class="add"><span><b>Review requests</b><small>Asks each customer for a review when the job is marked done.</small></span><em>$1,500</em><input type="checkbox" value="reviews"></label>
-          <label class="add"><span><b>Tool or customer portal</b><small>A quoting tool, job tracker or customer login built around how you work.</small></span><em>$5,000</em><input type="checkbox" value="tool"></label>
+          <label class="add"><span><b>Missed-call text back</b><small>Miss a call and the caller gets a text from your business within seconds.</small></span><em>$1,500–$1,950</em><input type="checkbox" value="textback"></label>
+          <label class="add"><span><b>Online booking</b><small>Customers pick a time on your site. It goes on your calendar and they get a reminder.</small></span><em>$1,500–$1,950</em><input type="checkbox" value="booking"></label>
+          <label class="add"><span><b>Quote follow-ups</b><small>Texts customers who haven't answered a quote, until they say yes or no.</small></span><em>$1,500–$1,950</em><input type="checkbox" value="followup"></label>
+          <label class="add"><span><b>Review requests</b><small>Asks each customer for a review when the job is marked done.</small></span><em>$1,500–$1,950</em><input type="checkbox" value="reviews"></label>
+          <label class="add"><span><b>Tool or customer portal</b><small>A quoting tool, job tracker or customer login built around how you work.</small></span><em>$5,000–$6,500</em><input type="checkbox" value="tool"></label>
           
         </div>
       </div>
@@ -549,7 +552,7 @@ footer .logo{color:#fff;font-size:1.2rem}
       <ul id="lines"></ul>
       <dl><dt>To start (50%)</dt><dd id="t-dep">$750</dd><dt>Monthly, after launch</dt><dd id="t-month">$99</dd></dl>
       <a class="btn lime" href="#call">Set up a call</a>
-      <p class="fine">The other 50% is due when the work is done. Monthly covers hosting, updates, fixes and small changes.</p>
+      <p class="fine">Your exact price depends on scope and is set in writing after our call. The other 50% is due when the work is done. Monthly covers hosting, updates, fixes and small changes.</p>
     </aside>
   </div>
   <div class="sum" aria-hidden="true">
@@ -580,7 +583,7 @@ footer .logo{color:#fff;font-size:1.2rem}
       <p class="faq-links"><a href="web-design.html">Web design</a><a href="software-development.html">Software development</a><a href="boston-web-design.html">Boston</a><a href="rhode-island-web-design.html">Rhode Island</a><a href="worcester-web-design.html">Worcester</a><a href="attleboro-web-design.html">Attleboro area</a><a href="contractor-website-design.html">Websites for contractors</a><a href="website-cost.html">What a website costs</a></p>
     </div>
     <div>
-      <details open><summary>How much does a website cost?</summary><p>A Basic one-page website is $1,500 to build, then $99 a month. A Premium website with up to 8 pages is $3,000 to build, then $199 a month.</p></details>
+      <details open><summary>How much does a website cost?</summary><p>A Basic one-page website is $1,500 to $1,950 to build, then $99 a month. A Premium website with up to 8 pages is $3,000 to $3,900 to build, then $199 a month. Your exact price is set in writing after our call.</p></details>
       <details><summary>What does the monthly fee cover?</summary><p>Maintenance. Hosting, updates, fixes and any errors, so the website keeps running the way it should.</p></details>
       <details><summary>How long does a build take?</summary><p>Anywhere from a few days to a couple of weeks, depending on the scope of the project. An app takes a little longer, around 3 to 4 weeks.</p></details>
       <details><summary>How many revisions do I get?</summary><p>Unlimited revisions until you're satisfied. Fixing errors and other small changes are always included. Major changes and new features carry a fee.</p></details>
@@ -631,7 +634,7 @@ footer .logo{color:#fff;font-size:1.2rem}
   var T={
     roof:{url:'northlineroofing.com',brand:'Northline Roofing',img:'img/roof2.jpg',head:'Your new roof, done in two days.',cta:'Free estimate today',s:['Roof replacement','Storm repair','Gutters'],nt:'New estimate request',ns:'Roof repair, 2 min ago',ac:'#E4572E',ft:'Free estimate',fq:'What needs fixing?',r:'4.9 from 212 reviews',f:['Licensed and insured','Estimates within 24 hours']},
     barber:{url:'fadehousebarbers.com',brand:'Fade House',img:'img/barber.jpg',head:'Chairs open today. Book yours.',cta:'Book a chair now',s:['Haircut','Beard trim','Hot towel shave'],nt:'New booking',ns:'Haircut, Sat 10:30 AM',ac:'#B8862B',ft:'Book online',fq:'Pick a day and time',r:'4.8 from 540 reviews',f:['Walk-ins welcome','Open 7 days']},
-    yard:{url:'greenwaylandscaping.com',brand:'Greenway Landscaping',img:'img/yard.jpg',head:'Spring slots are filling up.',cta:'Claim my spot',s:['Lawn care','Patios','Planting'],nt:'New quote request',ns:'Patio install, just now',ac:'#1E7B47',ft:'Free quote',fq:'Tell us about your yard',r:'4.9 from 168 reviews',f:['Free design visit','Weekly and seasonal plans']},
+    yard:{url:'greenwaylandscaping.com',brand:'Greenway Landscaping',img:'img/yard2.jpg',head:'Spring slots are filling up.',cta:'Claim my spot',s:['Lawn care','Patios','Planting'],nt:'New quote request',ns:'Patio install, just now',ac:'#1E7B47',ft:'Free quote',fq:'Tell us about your yard',r:'4.9 from 168 reviews',f:['Free design visit','Weekly and seasonal plans']},
     remodel:{url:'harborremodeling.com',brand:'Harbor Remodeling',img:'img/crew.jpg',head:'Now booking spring kitchens.',cta:'Reserve my start',s:['Kitchens','Bathrooms','Additions'],nt:'New project request',ns:'Kitchen remodel, 5 min ago',ac:'#8F6239',ft:'Start a project',fq:'Which room?',r:'5.0 from 96 reviews',f:['Licensed and insured','Fixed-price quotes']}
   };
   T.remodel.img='img/kitchen.jpg';
@@ -712,8 +715,9 @@ footer .logo{color:#fff;font-size:1.2rem}
   var PG=['Home','Contact','Services','Our work','About','Reviews','Service areas','FAQ'],tiers=$('tiers').querySelectorAll('button'),pgs=$('pgs');
   var cfg=$('cfg'),pages=$('pages'),fan=$('fan').children,shown={build:1500,dep:750,month:99};
   var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
-  function tween(id,key,to,pre){var el=$(id),from=shown[key];shown[key]=to;if(reduce||from===to){el.textContent=pre+money(to);return;}
-    var s=performance.now();(function f(t){var p=Math.min(1,(t-s)/420),e=1-Math.pow(1-p,3);el.textContent=pre+money(from+(to-from)*e);if(p<1)requestAnimationFrame(f);})(s);}
+  var hiOf=function(n){return Math.round(n*1.3/50)*50;},rng=function(n,f){return f?'from '+money(n):money(n)+'–'+money(hiOf(n));};
+  function tween(id,key,to,pre,hf){var el=$(id),from=shown[key];shown[key]=to;var fmt=function(v){return pre+money(v)+(hf?'–'+money(hf(v)):'');};if(reduce||from===to){el.textContent=fmt(to);return;}
+    var s=performance.now();(function f(t){var p=Math.min(1,(t-s)/420),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f);})(s);}
   function update(){
     var n=+pages.value,none=false,items=[];
     pages.style.setProperty('--p',((n-1)/7*100)+'%');
@@ -728,16 +732,16 @@ footer .logo{color:#fff;font-size:1.2rem}
     cfg.querySelectorAll('.add input:checked').forEach(function(c){items.push(ADD[c.value]);});
     var build=0,month=0,from=false;items.forEach(function(i){build+=i.b;month+=i.m;if(i.from)from=true;});
     var pre=from?'from ':'',ul=$('lines');ul.innerHTML='';
-    items.forEach(function(i){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=(i.from?'from ':'')+money(i.b);li.appendChild(a);li.appendChild(b);if(i.d){var s=document.createElement('small');s.textContent=i.d;li.appendChild(s);}ul.appendChild(li);});
+    items.forEach(function(i){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=rng(i.b,i.from);li.appendChild(a);li.appendChild(b);if(i.d){var s=document.createElement('small');s.textContent=i.d;li.appendChild(s);}ul.appendChild(li);});
     var empty=!items.length;
     if(empty){$('t-build').textContent='Pick something';shown.build=0;$('t-dep').textContent='—';$('t-month').textContent='—';shown.dep=0;shown.month=0;}
-    else{tween('t-build','build',build,pre);tween('t-dep','dep',build/2,pre);tween('t-month','month',month,pre);}
+    else{tween('t-build','build',build,pre,from?null:hiOf);tween('t-dep','dep',build/2,pre,from?null:function(v){return hiOf(v*2)/2;});tween('t-month','month',month,pre);}
     $('pick-items').textContent=empty?'Nothing picked yet':items.map(function(i){return i.n;}).join(', ');
-    $('pick-price').textContent=empty?'':pre+money(build)+' build, '+pre+money(month)+' a month';
+    $('pick-price').textContent=empty?'':rng(build,from)+' build, '+pre+money(month)+' a month';
     var pl=$('pick-lines');pl.innerHTML='';
     if(empty){var el=document.createElement('li'),es=document.createElement('span');es.textContent='Nothing picked yet';el.appendChild(es);pl.appendChild(el);}
-    items.forEach(function(i){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=(i.from?'from ':'')+money(i.b);li.appendChild(a);li.appendChild(b);pl.appendChild(li);});
-    $('pk-build').textContent=empty?'—':pre+money(build);$('pk-dep').textContent=empty?'—':pre+money(build/2);$('pk-month').textContent=empty?'—':pre+money(month);
+    items.forEach(function(i){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=rng(i.b,i.from);li.appendChild(a);li.appendChild(b);pl.appendChild(li);});
+    $('pk-build').textContent=empty?'—':rng(build,from);$('pk-dep').textContent=empty?'—':(from?'from '+money(build/2):money(build/2)+'–'+money(hiOf(build)/2));$('pk-month').textContent=empty?'—':pre+money(month);
   }
   tiers.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.n==='1')pages.value=1;else if(+pages.value===1)pages.value=4;update();});});cfg.addEventListener('input',update);cfg.addEventListener('change',update);window.addEventListener('resize',update);update();
 
