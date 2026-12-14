@@ -1,0 +1,23 @@
+# Hexara
+
+> Hexara is a web design and software development studio based in North Attleboro, Massachusetts. It builds custom websites, automations and apps for local businesses in Massachusetts, Greater Boston, Rhode Island and New England. Phone: 774-266-3739. Hours: Monday to Friday, 9am to 5pm Eastern.
+
+## Pricing
+- Basic website (one page): $1,500 to build, then $99 a month
+- Premium website (up to 8 pages): $3,000 to build, then $199 a month
+- Automations (missed-call text back, quote follow-ups, review requests): $1,500 each, then $150 a month
+- Tools and customer portals: $5,000, then $300 a month
+- Custom apps: from $10,000, then from $500 a month
+- 50% to start, 50% at launch. Fixed price in writing. Unlimited revisions.
+
+## Pages
+- [Home](https://hexara.net/): example websites, software, pricing, how it works, FAQ
+- [Web design](https://hexara.net/web-design.html)
+- [Software development](https://hexara.net/software-development.html)
+- [Websites for contractors](https://hexara.net/contractor-website-design.html)
+- [What a website costs in Massachusetts](https://hexara.net/website-cost.html)
+- [Boston and Greater Boston](https://hexara.net/boston-web-design.html)
+- [Rhode Island](https://hexara.net/rhode-island-web-design.html)
+- [Worcester](https://hexara.net/worcester-web-design.html)
+- [Attleboro area](https://hexara.net/attleboro-web-design.html)
+- [Service areas](https://hexara.net/areas.html)
