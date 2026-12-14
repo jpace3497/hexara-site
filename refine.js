@@ -70,10 +70,10 @@
   }
   /* second pass: recent work, one section that is unique to each business, and a footer */
   var E={
-    roof:{img:'img/roof.jpg',work:[['Shingle install','Six nails in every shingle'],['Colonial re-roof','Full tear-off, 2 days']],all:'See all 140 roofs',foot:'Mon to Sat, 7 to 6'},
-    barber:{img:'img/barber2.jpg',work:[['The shop','Six chairs, no rush'],['Skin fades','Our most booked cut']],all:'See the lookbook',foot:'Open 7 days, 9 to 7'},
-    yard:{img:'img/yard.jpg',work:[['Fire pit patio','Built in one week'],['Patio and pergola','Lit for summer nights']],all:'See all 90 yards',foot:'Mon to Sat, 7 to 5'},
-    remodel:{img:'img/kitchen2.jpg',work:[['Elm St kitchen','Five weeks, on budget'],['Brass and marble','Every detail picked with you']],all:'See all 60 projects',foot:'Mon to Fri, 8 to 5'}
+    roof:{img:'img/roof.webp',work:[['Shingle install','Six nails in every shingle'],['Colonial re-roof','Full tear-off, 2 days']],all:'See all 140 roofs',foot:'Mon to Sat, 7 to 6'},
+    barber:{img:'img/barber2.webp',work:[['The shop','Six chairs, no rush'],['Skin fades','Our most booked cut']],all:'See the lookbook',foot:'Open 7 days, 9 to 7'},
+    yard:{img:'img/yard.webp',work:[['Fire pit patio','Built in one week'],['Patio and pergola','Lit for summer nights']],all:'See all 90 yards',foot:'Mon to Sat, 7 to 5'},
+    remodel:{img:'img/kitchen2.webp',work:[['Elm St kitchen','Five weeks, on budget'],['Brass and marble','Every detail picked with you']],all:'See all 60 projects',foot:'Mon to Fri, 8 to 5'}
   };
   function more(k,d){
     var e=E[k],main=($('t-img')||{}).src||'';if(!e)return;
