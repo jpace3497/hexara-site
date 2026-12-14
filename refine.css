@@ -438,3 +438,4 @@ footer .in span a{margin-left:10px}
 .rvw-wrap.marq:hover .rvw-track{animation-play-state:paused}
 @keyframes rvw-scroll{to{transform:translateX(calc(-50% - 9px))}}
 @media (prefers-reduced-motion:reduce){.rvw-wrap.marq{overflow-x:auto}.rvw-wrap.marq .rvw-track{animation:none}}
+@media (max-width:520px){.rvw-wrap.marq .rvw{flex:0 0 300px}}
