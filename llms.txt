@@ -30,7 +30,7 @@
 
 ## Service areas
 - [All service areas](https://hexara.net/areas.html)
-- Massachusetts: [Attleboro area](https://hexara.net/attleboro-web-design.html), [Mansfield](https://hexara.net/mansfield-web-design.html), [Foxborough](https://hexara.net/foxborough-web-design.html), [Franklin](https://hexara.net/franklin-web-design.html), [Taunton](https://hexara.net/taunton-web-design.html), [Brockton](https://hexara.net/brockton-web-design.html), [Norwood](https://hexara.net/norwood-web-design.html), [Quincy](https://hexara.net/quincy-web-design.html), [Boston and Greater Boston](https://hexara.net/boston-web-design.html), [Worcester](https://hexara.net/worcester-web-design.html)
+- Massachusetts: [North Attleborough](https://hexara.net/north-attleborough-web-design.html), [Attleboro area](https://hexara.net/attleboro-web-design.html), [Mansfield](https://hexara.net/mansfield-web-design.html), [Foxborough](https://hexara.net/foxborough-web-design.html), [Franklin](https://hexara.net/franklin-web-design.html), [Taunton](https://hexara.net/taunton-web-design.html), [Brockton](https://hexara.net/brockton-web-design.html), [Norwood](https://hexara.net/norwood-web-design.html), [Quincy](https://hexara.net/quincy-web-design.html), [Boston and Greater Boston](https://hexara.net/boston-web-design.html), [Worcester](https://hexara.net/worcester-web-design.html)
 - Rhode Island: [Rhode Island](https://hexara.net/rhode-island-web-design.html), [Providence](https://hexara.net/providence-web-design.html), [Pawtucket](https://hexara.net/pawtucket-web-design.html), [Cranston](https://hexara.net/cranston-web-design.html), [Warwick](https://hexara.net/warwick-web-design.html)
 
 ## Guides
