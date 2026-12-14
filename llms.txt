@@ -13,6 +13,7 @@
 ## Services
 - [Home](https://hexara.net/): example websites, software, pricing, how it works, reviews, FAQ
 - [Web design](https://hexara.net/web-design.html)
+- [Website redesign](https://hexara.net/website-redesign.html)
 - [Software development](https://hexara.net/software-development.html)
 - [Missed-call text back](https://hexara.net/missed-call-text-back.html)
 - [Case study: Helping Hand website and iPhone app](https://hexara.net/helping-hand.html)
@@ -27,6 +28,9 @@
 - [Cleaning services](https://hexara.net/cleaning-service-website-design.html)
 - [Barbershops and salons](https://hexara.net/barbershop-salon-website-design.html)
 - [Auto detailing](https://hexara.net/auto-detailing-website-design.html)
+- [Electricians](https://hexara.net/electrician-website-design.html)
+- [Fence and deck builders](https://hexara.net/fence-deck-website-design.html)
+- [Pest control](https://hexara.net/pest-control-website-design.html)
 
 ## Service areas
 - [All service areas](https://hexara.net/areas.html)
