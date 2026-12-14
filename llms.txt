@@ -34,6 +34,7 @@
 - Rhode Island: [Rhode Island](https://hexara.net/rhode-island-web-design.html), [Providence](https://hexara.net/providence-web-design.html), [Pawtucket](https://hexara.net/pawtucket-web-design.html), [Cranston](https://hexara.net/cranston-web-design.html), [Warwick](https://hexara.net/warwick-web-design.html)
 
 ## Guides
+- [All guides](https://hexara.net/guides.html)
 - [What a website costs in Massachusetts](https://hexara.net/website-cost.html)
 - [What a custom app costs](https://hexara.net/app-cost.html)
 - [How to get more Google reviews](https://hexara.net/get-more-google-reviews.html)
