@@ -39,6 +39,9 @@
 
 ## Guides
 - [All guides](https://hexara.net/guides.html)
+- [Local SEO for small businesses](https://hexara.net/local-seo-for-small-business.html)
+- [How long a website takes to build](https://hexara.net/how-long-does-a-website-take.html)
+- [Does my business need an app?](https://hexara.net/do-i-need-an-app.html)
 - [What website maintenance costs](https://hexara.net/website-maintenance-cost.html)
 - [How to set up a Google Business Profile](https://hexara.net/google-business-profile-setup.html)
 - [Website vs a Facebook page](https://hexara.net/website-vs-facebook-page.html)
