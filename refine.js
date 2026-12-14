@@ -44,7 +44,7 @@
   var touched=false,timers=[],raf=0,cur=null;
   function later(f,ms){var t=setTimeout(f,ms);timers.push(t);return t;}
   function clear(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);}
-  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(tag==='h5')e.setAttribute('role','presentation');if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
   function key(){var b=trades.querySelector('[aria-pressed=true]');return b?b.dataset.t:'roof';}
   function fit(){x.style.display='none';site.style.maxHeight='none';var h=site.offsetHeight;x.style.display='';site.style.maxHeight=h+'px';site.classList.add('x-on');}
   function glide(to,ms,done){var from=site.scrollTop,s=performance.now();cancelAnimationFrame(raf);
