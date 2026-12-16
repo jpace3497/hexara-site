@@ -509,7 +509,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 @media (max-width:520px){
 #cfg #p-adds .add{padding:12px 14px;gap:12px}
 #cfg #p-site .tiers{grid-template-columns:1fr 1fr;gap:8px}
-#cfg #p-site .tiers button{padding:12px;gap:2px}
+#cfg #p-site .tiers button{padding:12px;gap:2px;grid-template-rows:auto 1fr auto;align-items:start}
 #cfg #p-site .tiers button span{font-size:.84rem;line-height:1.3}
 #cfg #p-site .tiers strong{font-size:1.3rem}
 #cfg #p-adds .add span small{font-size:.86rem;line-height:1.35}
@@ -639,8 +639,8 @@ footer .logo{color:#fff;font-size:1.2rem}
         
         <input class="rng" id="pages" type="range" hidden min="1" max="8" value="1" aria-label="Number of pages">
         
-        <div class="tiers" id="tiers" role="group" aria-label="Website tier"><button type="button" data-n="1" aria-pressed="true"><b>Basic</b><span>One well-crafted landing page</span><strong><i class="st">Starting at</i>$1,500<small>then $99/mo</small></strong></button><button type="button" data-n="2" aria-pressed="false"><b>Premium</b><span>A full website, up to 8 pages</span><strong><i class="st">Starting at</i>$4,500<small>then $199/mo</small></strong></button></div>
-        <p class="tier-d" id="tier-d">One page with everything a customer needs to reach you.</p>
+        <div class="tiers" id="tiers" role="group" aria-label="Website tier"><button type="button" data-n="1" aria-pressed="true"><b>Basic</b><span>A custom one-page site built to turn visitors into calls</span><strong><i class="st">Starting at</i>$1,500<small>then $99/mo</small></strong></button><button type="button" data-n="2" aria-pressed="false"><b>Premium</b><span>A full custom site, up to 8 pages, with local SEO to get you found on Google</span><strong><i class="st">Starting at</i>$4,500<small>then $199/mo</small></strong></button></div>
+        <p class="tier-d" id="tier-d">Custom-built around your business, with everything a customer needs to call or book.</p>
         
         
         
@@ -852,7 +852,7 @@ footer .logo{color:#fff;font-size:1.2rem}
     for(var i=0;i<8;i++){var on=i<n;fan[i].style.opacity=on?1:0;fan[i].style.transform=on?'translateX('+(i*step)+'px) rotate('+((i-(n-1)/2)*3.5)+'deg)':'translateX('+((n-1)*step)+'px) scale(.7)';fan[i].style.zIndex=i;}
     var tier=n===1?'basic':'premium';
     tiers.forEach(function(b){b.setAttribute('aria-pressed',touched&&(b.dataset.n==='1')===(n===1));});
-    $('tier-d').textContent=n===1?'One page with everything a customer needs to reach you.':'Up to 8 pages, with service pages and quote or booking forms.';
+    $('tier-d').textContent=n===1?'Custom-built around your business, with everything a customer needs to call or book.':'Up to 8 custom pages: a page for each service, quote or booking forms, and local SEO for the towns you serve.';
     $('p-site').classList.toggle('off',none);
     if(!none)items.push({n:SITE[tier].n,b:SITE[tier].b,m:SITE[tier].m,d:SITE[tier].d});
     cfg.querySelectorAll('.add input:checked').forEach(function(c){items.push(ADD[c.value]);});
