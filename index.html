@@ -55,6 +55,10 @@
 .chose .ch-top a{display:inline-block;padding:8px 0 8px 12px;margin:-8px 0}
 .faq-links a{display:inline-block;padding:6px 0}
 @media (max-width:520px){.chose.empty dt:first-of-type{grid-column:auto}.chose.empty dd.big{grid-column:auto;text-align:right;margin-bottom:0}.chose .ch-total b{font-size:1.25rem}}
+.proj-pts{display:grid;gap:4px;margin:18px 0 0;padding:16px 18px;border-radius:16px;background:var(--green);color:#fff;max-width:46ch}
+.proj-pts dt{color:var(--lime);font-weight:700;font-size:.86rem}
+.proj-pts dd{margin:0 0 8px;line-height:1.45}.proj-pts dd:last-child{margin-bottom:0}
+.proj-pts+.proj-acts{margin-top:20px}
 .form{position:relative;overflow:hidden}
 .form::after{content:"";position:absolute;right:-18px;bottom:-22px;width:150px;height:130px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 173.2%22%3E%3Cpath d=%22M50.0,-0.0 L0.0,86.6 L50.0,173.2 L93.0,173.2 L93.0,149.2 L63.8,149.2 L27.7,86.6 L63.8,24.0 L93.0,24.0 L93.0,-0.0 Z M71.9,38.0 L43.8,86.6 L71.9,135.2 L93.0,135.2 L93.0,111.2 L85.8,111.2 L71.5,86.6 L85.8,62.0 L93.0,62.0 L93.0,38.0 Z%22 fill=%22%230F1412%22 fill-opacity=%22.11%22 fill-rule=%22evenodd%22/%3E%3Cpath d=%22M107.0,-0.0 L107.0,24.0 L136.1,24.0 L172.2,86.6 L136.1,149.2 L107.0,149.2 L107.0,173.2 L150.0,173.2 L200.0,86.6 L150.0,-0.0 Z M107.0,38.0 L107.0,62.0 L114.2,62.0 L128.4,86.6 L114.2,111.2 L107.0,111.2 L107.0,135.2 L128.0,135.2 L156.1,86.6 L128.0,38.0 Z%22 fill=%22%230F5240%22 fill-opacity=%22.25%22 fill-rule=%22evenodd%22/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;z-index:0}
 .form>*{position:relative;z-index:1}
@@ -601,7 +605,7 @@ footer .logo{color:#fff;font-size:1.2rem}
       <h3>Helping Hand</h3>
       <p class="proj-sub">Website and iPhone app</p>
       <p>A junk removal and moving marketplace for New England. Snap a photo, set a budget, local pros bid.</p>
-      <div class="proj-price"><div><span>This project cost</span><b>$16,500</b></div><div><span>Then monthly</span><b>$599<small>/mo</small></b></div></div>
+      <dl class="proj-pts"><dt>The goal</dt><dd>One place to post a job from a photo and have local pros bid on it.</dd><dt>What we built</dt><dd>A website that captures signups and an iPhone app to post, hire, track and pay.</dd></dl>
       <div class="proj-acts"><a class="btn ink" href="helping-hand.html">See full scope</a><a class="btn out" href="https://gethelpinghand-app.netlify.app/" target="_blank" rel="noopener">Try the app</a></div>
     </div>
   </article>
