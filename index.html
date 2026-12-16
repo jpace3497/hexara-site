@@ -40,11 +40,12 @@
 .area summary{font-weight:650;font-size:1.06rem;cursor:pointer}
 .area details p{color:var(--soft);margin-top:8px}
 @media (max-width:860px){.area-g{grid-template-columns:1fr}}
-.tiers button{position:relative}
-.tiers.fresh button[aria-pressed=true]{border-style:dashed}
-.tiers.fresh button[aria-pressed=true]::after{content:"Tap to choose";position:absolute;top:-11px;right:14px;padding:3px 10px;border-radius:99px;background:var(--lime);border:1.5px solid var(--ink);color:var(--ink);font:700 .74rem "Instrument Sans",sans-serif;animation:nudge 2.4s ease-in-out infinite}
+.tiers{position:relative}
+.tiers.fresh button{border-style:dashed;border-color:var(--green2)}
+.tiers.fresh::before{content:"Tap to choose";position:absolute;top:-13px;left:50%;z-index:1;margin-left:-52px;width:104px;text-align:center;padding:3px 0;border-radius:99px;background:var(--lime);border:1.5px solid var(--ink);color:var(--ink);font:700 .76rem "Instrument Sans",sans-serif;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-4px)}90%{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.tiers.fresh button[aria-pressed=true]::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.tiers.fresh::before{animation:none}}
+.add b .pop{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--lime);border:1.5px solid var(--ink);font:700 .7rem "Instrument Sans",sans-serif;font-style:normal;vertical-align:2px;white-space:nowrap}
 .chose .ch-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);color:#A9C6BA}
 .chose .ch-total b{margin:0;color:var(--lime);font-size:1.45rem;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;text-align:right}
 .chose.empty dd.big{color:#fff;font-size:1rem;letter-spacing:0}
@@ -648,15 +649,15 @@ footer .logo{color:#fff;font-size:1.2rem}
         <div class="panel" id="p-adds"><h3>Add-ons <span>Optional</span></h3>
         <p class="adds-sub">Automations <span>Monthly, setup included</span></p>
         <div class="adds">
-          <label class="add"><span><b>Missed-call text back</b><small>Miss a call and the caller gets a text from your business within seconds. Setup included.</small></span><em>$149/mo</em><input type="checkbox" value="textback"></label>
-          <label class="add"><span><b>Online booking</b><small>Customers pick a time on your site. It goes on your calendar and they get a reminder. Setup included.</small></span><em>$99/mo</em><input type="checkbox" value="booking"></label>
-          <label class="add"><span><b>Quote follow-ups</b><small>Texts customers who haven't answered a quote, until they say yes or no. Setup included.</small></span><em>$129/mo</em><input type="checkbox" value="followup"></label>
-          <label class="add"><span><b>Review requests</b><small>Asks each customer for a review when the job is marked done. Setup included.</small></span><em>$99/mo</em><input type="checkbox" value="reviews"></label>
+          <label class="add"><span><b>Missed-call text back <i class="pop">Popular</i></b><small>Miss a call and the caller gets a text back in seconds, before they call someone else.</small></span><em>$149/mo</em><input type="checkbox" value="textback"></label>
+          <label class="add"><span><b>Online booking <i class="pop">Most popular</i></b><small>Customers book themselves, day or night. It lands on your calendar with a reminder.</small></span><em>$99/mo</em><input type="checkbox" value="booking"></label>
+          <label class="add"><span><b>Quote follow-ups</b><small>Every quote gets followed up automatically until it's a yes or a no.</small></span><em>$129/mo</em><input type="checkbox" value="followup"></label>
+          <label class="add"><span><b>Review requests</b><small>Every finished job gets a text asking for a review, so new ones keep coming in.</small></span><em>$99/mo</em><input type="checkbox" value="reviews"></label>
           </div>
         <p class="adds-sub">Bigger builds <span>One-time build, then monthly</span></p>
         <div class="adds">
           <label class="add"><span><b>Tool or customer portal</b><small>A quoting tool, job tracker or customer login built around how you work.</small></span><em>from $7,500<small>then $300/mo</small></em><input type="checkbox" value="tool"></label>
-          <label class="add"><span><b>Your own app</b><small>Your business on your customers' home screens. Booking, payments and job updates on their phone. Updates and fixes covered monthly.</small></span><em>from $15,000<small>then $500/mo</small></em><input type="checkbox" value="custom"></label>
+          <label class="add"><span><b>Custom app</b><small>Your business on your customers' phones, with booking, payments and job updates built in.</small></span><em>from $15,000<small>then $500/mo</small></em><input type="checkbox" value="custom"></label>
           
         </div>
       </div>
@@ -836,7 +837,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 
   /* price builder */
   var SITE={basic:{n:'Basic website',b:1500,m:99,d:'One sharp page built to get you the call: your services, photos, hours and a tap-to-call button, made for the phone your customers search on.'},premium:{n:'Premium website',b:4500,m:199,d:'A full site that sells while you work: a page for each service so customers searching for it find you, plus quote or booking forms that bring the job to you.'}};
-  var ADD={textback:{n:'Missed-call text back',b:0,m:149,d:'Never lose a job to voicemail. Every missed call gets a text within seconds, and the reply comes straight to you.'},booking:{n:'Online booking',b:0,m:99,d:'Customers book themselves, day or night. It lands on your calendar and a reminder goes out, with no phone tag.'},followup:{n:'Quote follow-ups',b:0,m:129,d:"Stop losing quotes to silence. Each one is followed up automatically until the customer says yes or no."},reviews:{n:'Review requests',b:0,m:99,d:'Every finished job gets a text asking for a review, so new reviews keep coming in without you having to ask.'},tool:{n:'Tool or customer portal',b:7500,m:300,d:'Replace the spreadsheet and sticky notes with one tool built around how you work: quotes, jobs or a customer login.'},custom:{n:'Your own app',b:15000,m:500,from:true,d:'Your business on your customers\' home screens: booking, payments and live job updates, with updates and fixes covered monthly.'}};
+  var ADD={textback:{n:'Missed-call text back',b:0,m:149,d:'Never lose a job to voicemail. Every missed call gets a text within seconds, and the reply comes straight to you.'},booking:{n:'Online booking',b:0,m:99,d:'Customers book themselves, day or night. It lands on your calendar and a reminder goes out, with no phone tag.'},followup:{n:'Quote follow-ups',b:0,m:129,d:"Stop losing quotes to silence. Each one is followed up automatically until the customer says yes or no."},reviews:{n:'Review requests',b:0,m:99,d:'Every finished job gets a text asking for a review, so new reviews keep coming in without you having to ask.'},tool:{n:'Tool or customer portal',b:7500,m:300,d:'Replace the spreadsheet and sticky notes with one tool built around how you work: quotes, jobs or a customer login.'},custom:{n:'Custom app',b:15000,m:500,from:true,d:'Your business on your customers\' home screens: booking, payments and live job updates, with updates and fixes covered monthly.'}};
   var PG=['Home','Contact','Services','Our work','About','Reviews','Service areas','FAQ'],tiers=$('tiers').querySelectorAll('button'),pgs=$('pgs');
   var cfg=$('cfg'),pages=$('pages'),fan=$('fan').children,shown={build:1500,dep:750,month:99},touched=false,userUpd=function(){touched=true;update();};
   var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
@@ -850,7 +851,7 @@ footer .logo{color:#fff;font-size:1.2rem}
     var w=$('fan').clientWidth||500,step=Math.min(64,(w-90)/Math.max(n-1,1));
     for(var i=0;i<8;i++){var on=i<n;fan[i].style.opacity=on?1:0;fan[i].style.transform=on?'translateX('+(i*step)+'px) rotate('+((i-(n-1)/2)*3.5)+'deg)':'translateX('+((n-1)*step)+'px) scale(.7)';fan[i].style.zIndex=i;}
     var tier=n===1?'basic':'premium';
-    tiers.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.n==='1')===(n===1));});
+    tiers.forEach(function(b){b.setAttribute('aria-pressed',touched&&(b.dataset.n==='1')===(n===1));});
     $('tier-d').textContent=n===1?'One page with everything a customer needs to reach you.':'Up to 8 pages, with service pages and quote or booking forms.';
     $('p-site').classList.toggle('off',none);
     if(!none)items.push({n:SITE[tier].n,b:SITE[tier].b,m:SITE[tier].m,d:SITE[tier].d});
