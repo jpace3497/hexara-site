@@ -40,6 +40,14 @@
 .area summary{font-weight:650;font-size:1.06rem;cursor:pointer}
 .area details p{color:var(--soft);margin-top:8px}
 @media (max-width:860px){.area-g{grid-template-columns:1fr}}
+.tiers button{position:relative}
+.tiers.fresh button[aria-pressed=true]{border-style:dashed}
+.tiers.fresh button[aria-pressed=true]::after{content:"Tap to choose";position:absolute;top:-11px;right:14px;padding:3px 10px;border-radius:99px;background:var(--lime);border:1.5px solid var(--ink);color:var(--ink);font:700 .74rem "Instrument Sans",sans-serif;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-4px)}90%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.tiers.fresh button[aria-pressed=true]::after{animation:none}}
+.chose .ch-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);color:#A9C6BA}
+.chose .ch-total b{margin:0;color:var(--lime);font-size:1.45rem;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;text-align:right}
+.chose.empty dd.big{color:#fff;font-size:1rem;letter-spacing:0}
 .form .att{position:relative;font-size:.94rem}
 .att-h b{display:block;font-weight:600}
 .att-h span{color:var(--soft);font-size:.86rem}
@@ -435,8 +443,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 #p-adds h3 span{font:500 .9rem "Instrument Sans",sans-serif;font-stretch:100%;letter-spacing:0;color:var(--soft)}
 #p-adds .adds{margin-top:18px}
 #p-adds .add{padding:10px 14px}
-#cfg #p-adds .add small{display:none}
-#cfg #p-adds .add:has(input:checked) small{display:block;margin-top:4px}
+#cfg #p-adds .add span small{display:block;margin-top:4px}
 #price .total li small{display:none}
 #p-adds .add:has(input:checked) small{display:block}
 .price-g .total{position:static}
@@ -459,7 +466,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 #p-adds h3+.adds-sub{margin-top:18px;padding-top:0;border-top:0}
 #p-adds .adds-sub span{font-weight:500;font-size:.9rem;color:var(--soft)}
 #cfg #p-adds .adds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-#cfg #p-adds .add{padding:14px 16px;align-items:center}
+#cfg #p-adds .add{padding:14px 16px;align-items:start}#cfg #p-adds .add em,#cfg #p-adds .add input{align-self:center}
 @media (max-width:900px){#cfg #p-adds .adds{grid-template-columns:minmax(0,1fr)}}
 #cfg #p-adds .add em:has(small){text-align:right}
 #cfg #p-adds .add em small,#cfg #p-adds .add:has(input:checked) em small{display:block;margin-top:2px;font:600 .82rem "Instrument Sans",sans-serif;color:var(--soft)}
@@ -504,10 +511,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 #cfg #p-site .tiers button{padding:12px;gap:2px}
 #cfg #p-site .tiers button span{font-size:.84rem;line-height:1.3}
 #cfg #p-site .tiers strong{font-size:1.3rem}
-#cfg #p-adds .add:not(:has(em small)){grid-template-columns:minmax(0,1fr) auto 52px}
-#cfg #p-adds .add:not(:has(em small)) em{grid-column:2;grid-row:1}
-#cfg #p-adds .add:not(:has(em small)) input{grid-column:3;grid-row:1}
-#cfg #p-adds .add span small,#cfg #p-adds .add:has(input:checked) span small{display:none}
+#cfg #p-adds .add span small{font-size:.86rem;line-height:1.35}
 }
 </style>
 <link rel="stylesheet" href="refine.css">
@@ -624,8 +628,8 @@ footer .logo{color:#fff;font-size:1.2rem}
 </div></section>
 
 <section class="band" id="price"><div class="in">
-  <h2 class="rv">Pricing</h2>
-  <p class="lead rv">Choose a website and add any software. Your build price, deposit and monthly cost update as you go.</p>
+  <h2 class="rv">Build your package.</h2>
+  <p class="lead rv">Pick only what your business needs. Your price updates as you go, and we tailor the details together on a call.</p>
   <div class="price-g">
     <form id="cfg">
       <div class="panel" id="p-site">
@@ -712,7 +716,7 @@ footer .logo{color:#fff;font-size:1.2rem}
   <div>
     <h2>Set up a call.</h2>
     <p class="lead">Leave your details. We'll call, go over the project and give you a fixed price.</p>
-    <div class="chose"><div class="ch-top"><span>What you picked</span><a href="#price">Change</a></div><b id="pick-items" hidden>Basic website</b><em id="pick-price" hidden>$1,500 build, $99 a month</em><ul id="pick-lines"><li><span>Basic website</span><span>$1,500</span></li></ul><dl><dt>Build price</dt><dd class="big" id="pk-build">$1,500</dd><dt>To start (50%)</dt><dd id="pk-dep">$750</dd><dt>Monthly, after launch</dt><dd id="pk-month">$99</dd></dl></div>
+    <div class="chose"><div class="ch-top"><span>What you picked</span><a href="#price">Change</a></div><b id="pick-items" hidden>Basic website</b><em id="pick-price" hidden>$1,500 build, $99 a month</em><ul id="pick-lines"><li><span>Basic website</span><span>$1,500</span></li></ul><dl><dt>Build price</dt><dd class="big" id="pk-build">$1,500</dd><dt>To start (50%)</dt><dd id="pk-dep">$750</dd><dt>Monthly, after launch</dt><dd id="pk-month">$99</dd></dl><p class="ch-total" id="pk-total" hidden><span>Total</span><b>Priced on our call</b></p></div>
     <p class="unsure">Prefer to call? <a href="tel:+17742663739"><b>774-266-3739</b></a></p>
     <p class="unsure"><b>Not sure yet? Just book a call.</b> You don't need to pick anything first. We'll work out what fits when we talk.</p>
   </div>
@@ -864,7 +868,9 @@ footer .logo{color:#fff;font-size:1.2rem}
     items.forEach(function(i){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=lineP(i);li.appendChild(a);li.appendChild(b);pl.appendChild(li);});
     $('pk-build').textContent=empty?'—':rng(build,from);$('pk-dep').textContent=empty?'—':(from?'from '+money(build/2):money(build/2)+'–'+money(hiOf(build)/2));$('pk-month').textContent=empty?'—':pre+money(month);
     var chg=document.querySelector('.chose .ch-top a');
-    if(!touched){pl.innerHTML='';var nl=document.createElement('li'),ns=document.createElement('span');ns.textContent='Not sure yet';nl.appendChild(ns);pl.appendChild(nl);$('pk-build').textContent='Priced on our call';$('pk-dep').textContent='—';$('pk-month').textContent='—';if(chg)chg.textContent='Pick a package';}
+    var box=document.querySelector('.chose'),lab=document.querySelector('.total .lab');
+    $('tiers').classList.toggle('fresh',!touched);box.classList.toggle('empty',!touched);$('pk-total').hidden=touched;if(lab)lab.textContent=touched?'Your price':'Starting at';var sl=document.querySelector('.sum .b1 span');if(sl)sl.textContent=touched?'Total':'Starting at';
+    if(!touched){pl.innerHTML='';var nl=document.createElement('li'),ns=document.createElement('span');ns.textContent='Nothing picked yet';nl.appendChild(ns);pl.appendChild(nl);$('pk-build').textContent='—';$('pk-dep').textContent='—';$('pk-month').textContent='—';if(chg)chg.textContent='Pick a package';}
     else if(chg)chg.textContent='Change';
   }
   tiers.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.n==='1')pages.value=1;else if(+pages.value===1)pages.value=4;userUpd();});});cfg.addEventListener('input',userUpd);cfg.addEventListener('change',userUpd);window.addEventListener('resize',update);update();
