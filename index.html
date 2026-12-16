@@ -685,11 +685,15 @@ footer .logo{color:#fff;font-size:1.2rem}
     <p class="unsure"><b>Not sure yet? Just book a call.</b> You don't need to pick anything first. We'll work out what fits when we talk.</p>
   </div>
   <form class="form" id="call-form" name="call" method="POST" action="https://formsubmit.co/joe@gethexara.com" novalidate>
-    <input type="hidden" name="_subject" value="New call request from hexara.net">
+    <input type="hidden" name="_subject" id="q-subject" value="New quote request from hexara.net">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="picked" id="picked-field" value="">
-    <input type="hidden" name="price" id="price-field" value="">
+    <input type="hidden" name="Customer requested" id="q-summary" value="">
+    <input type="hidden" name="Quote range" id="q-range" value="">
+    <input type="hidden" name="Starting price" id="q-start" value="">
+    <input type="hidden" name="Deposit to start (50%)" id="q-dep" value="">
+    <input type="hidden" name="Monthly after launch" id="q-month" value="">
+    <input type="hidden" name="Line items" id="q-lines" value="">
     <p hidden><label>Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label></p>
     <label>Name<input name="name" autocomplete="name" required></label>
     <label>Business name<input name="business_name" autocomplete="organization"></label>
@@ -815,7 +819,7 @@ footer .logo{color:#fff;font-size:1.2rem}
     if(!none)items.push({n:SITE[tier].n,b:SITE[tier].b,m:SITE[tier].m,d:SITE[tier].d});
     cfg.querySelectorAll('.add input:checked').forEach(function(c){items.push(ADD[c.value]);});
     var build=0,month=0,from=false;items.forEach(function(i){build+=i.b;month+=i.m;if(i.from)from=true;});
-    var pre=from?'from ':'',ul=$('lines');ul.innerHTML='';
+    window.HXQ={items:items,build:build,month:month,from:from};var pre=from?'from ':'',ul=$('lines');ul.innerHTML='';
     items.forEach(function(i){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=i.n;b.textContent=lineP(i);li.appendChild(a);li.appendChild(b);if(i.d){var s=document.createElement('small');s.textContent=i.d;li.appendChild(s);}ul.appendChild(li);});
     var empty=!items.length;
     if(empty){$('t-build').textContent='Pick something';shown.build=0;$('t-dep').textContent='—';$('t-month').textContent='—';shown.dep=0;shown.month=0;}
@@ -851,7 +855,7 @@ footer .logo{color:#fff;font-size:1.2rem}
   /* form */
   var f=$('call-form');f.addEventListener('submit',function(e){e.preventDefault();var note=$('form-note');
     if(!f.checkValidity()){note.textContent='Add your name, industry, phone, a valid email and what you want built, then send again.';return;}
-    var pf=$('picked-field'),pi=$('pick-items');if(pf&&pi)pf.value=pi.textContent.trim();var pr=$('price-field');if(pr&&$('pk-build'))pr.value=$('pk-build').textContent+' build, '+$('pk-dep').textContent+' to start, '+$('pk-month').textContent+' a month';
+    var Q=window.HXQ||{items:[],build:0,month:0},none=!Q.items.length,v=function(id,x){var el=$(id);if(el)el.value=x;};var sumTxt=none?'Nothing picked yet. Wants a call to work out what fits.':Q.items.map(function(i){return i.n;}).join(' + ');var rngTxt=none?'Not priced yet':rng(Q.build,Q.from);v('q-summary',sumTxt);v('q-range',rngTxt);v('q-start',none?'—':(Q.from?'from ':'')+money(Q.build));v('q-dep',none?'—':(Q.from?'from '+money(Q.build/2):money(Q.build/2)+'–'+money(hiOf(Q.build)/2)));v('q-month',none?'—':(Q.from?'from ':'')+money(Q.month)+'/mo');v('q-lines',none?'—':Q.items.map(function(i){return i.n+': '+lineP(i);}).join(' | '));var who=(f.elements['business_name'].value||f.elements['name'].value||'').trim();v('q-subject','New quote: '+sumTxt.replace(/\.$/,'')+(none?'':' ('+rngTxt+')')+(who?' - '+who:''));
     if(!/(^|\.)hexara\.net$|github\.io$/.test(location.hostname)){note.textContent='Preview only: the form sends once the site is live on hexara.net.';return;}
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;note.textContent='Sending...';
     fetch('https://formsubmit.co/ajax/joe@gethexara.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
