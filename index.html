@@ -529,7 +529,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 #cfg #p-adds .add span small{font-size:.86rem;line-height:1.35}
 }
 </style>
-<link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="refine.css?v=1217b">
 </head>
 <body class="no-js">
 <script>document.body.classList.remove('no-js')</script>
@@ -910,6 +910,16 @@ footer .logo{color:#fff;font-size:1.2rem}
   /* reviews on phones: gentle auto-advance, stops for good once touched */
   (function(){var w=document.querySelector('#reviews .rvw-wrap.marq');if(!w||!window.matchMedia)return;
     var mq=matchMedia('(max-width:760px)'),stop=false,vis=false,t;
+    var n=Math.min(8,w.querySelectorAll('.rvw').length),nav=document.createElement('div'),dots=[],cur=0;nav.className='rvw-nav';
+    function stepW(){var c=w.querySelector('.rvw');return c?c.getBoundingClientRect().width+14:300;}
+    function go(k){w.scrollTo({left:Math.max(0,Math.min(n-1,k))*stepW(),behavior:'smooth'});}
+    function mk(lbl,txt,fn){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',lbl);b.textContent=txt;b.addEventListener('click',function(){stop=true;clearInterval(t);fn();});return b;}
+    var prev=mk('Previous review','\u2039',function(){go(cur-1);}),next=mk('Next review','\u203A',function(){go(cur+1);}),dw=document.createElement('span');dw.className='dots';dw.setAttribute('aria-hidden','true');
+    for(var d=0;d<n;d++){var i2=document.createElement('i');dots.push(i2);dw.appendChild(i2);}
+    var cnt=document.createElement('span');cnt.className='cnt';
+    nav.appendChild(prev);nav.appendChild(dw);nav.appendChild(cnt);nav.appendChild(next);w.after(nav);
+    function mark(){cur=Math.max(0,Math.min(n-1,Math.round(w.scrollLeft/stepW())));if(w.scrollLeft>=w.scrollWidth-w.clientWidth-4)cur=n-1;dots.forEach(function(x,k){x.classList.toggle('on',k===cur);});cnt.textContent=(cur+1)+' of '+n;prev.disabled=cur===0;next.disabled=cur===n-1;}
+    w.addEventListener('scroll',mark,{passive:true});mark();
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     ['touchstart','pointerdown','wheel'].forEach(function(e){w.addEventListener(e,function(){stop=true;clearInterval(t);},{passive:true});});
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;},{threshold:.6}).observe(w);else vis=true;
@@ -1033,10 +1043,17 @@ footer .logo{color:#fff;font-size:1.2rem}
   var src=[].slice.call(tr.children),i=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!src.length)return;
   tr.innerHTML='';tr.classList.add('live');
-  function push(pop){var el=src[i%src.length].cloneNode(true);if(i%2)el.classList.add('r');i++;if(pop)el.classList.add('pop');tr.appendChild(el);while(tr.children.length>7)tr.firstChild.remove();}
-  for(var k=0;k<4;k++)push(false);
+  var mob=matchMedia('(max-width:900px)');
+  function push(pop){var el=src[i%src.length].cloneNode(true);if(i%2)el.classList.add('r');i++;
+    if(mob.matches){var old=tr.querySelector('.fade.show');el.classList.add('fade');tr.appendChild(el);
+      if(pop){void el.offsetWidth;el.classList.add('show');}else el.classList.add('show','now');
+      if(old){old.classList.remove('show');old.classList.add('bye');setTimeout(function(){old.remove();},900);}
+      [].slice.call(tr.children).forEach(function(c){if(!c.classList.contains('fade'))c.remove();});return;}
+    [].slice.call(tr.querySelectorAll('.fade')).forEach(function(c){c.remove();});
+    if(pop)el.classList.add('pop');tr.appendChild(el);while(tr.children.length>7)tr.firstChild.remove();}
+  if(mob.matches)push(false);else for(var k=0;k<4;k++)push(false);
   if(reduce)return;
-  setInterval(function(){if(!document.hidden)push(true);},2400);
+  (function loop(){setTimeout(function(){if(!document.hidden)push(true);loop();},mob.matches?4200:2400);})();
 })();
 </script>
 <script src="refine.js"></script>

@@ -503,9 +503,13 @@ footer .in span a{margin-left:10px}
 /* ===== phone and small-tablet polish (does not affect desktop) ===== */
 @media (max-width:900px){
   /* hero notifications: fixed height so new cards never move the page */
-  .feed{height:92px;box-sizing:border-box;padding:6px 0 20px}
-  .feed .track{align-items:flex-start;height:66px}
+  .feed{height:92px;box-sizing:border-box;padding:6px 0 20px;-webkit-mask-image:none;mask-image:none;overflow:visible}
+  .feed .track{display:block;position:relative;height:66px}
   .feed .track>div{height:66px;box-sizing:border-box;max-height:none;align-content:center}
+  .feed .track>div.fade{position:absolute;left:0;top:0;margin:0;min-width:250px;max-width:100%;opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease;animation:none}
+  .feed .track>div.fade.show{opacity:1;transform:none}
+  .feed .track>div.fade.now{transition:none}
+  .feed .track>div.fade.bye{opacity:0;transform:translateY(-10px)}
   .feed b{white-space:nowrap}
 }
 @media (max-width:920px){
@@ -529,6 +533,13 @@ footer .in span a{margin-left:10px}
   #reviews .rvw-wrap.marq .rvw-track{animation:none;transform:none}
   #reviews .rvw-wrap.marq .rvw{flex:0 0 min(82vw,340px);scroll-snap-align:start}
   #reviews .rvw-wrap.marq .rvw:nth-child(n+9){display:none}
+  .rvw-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px}
+  .rvw-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.5rem/1 "Instrument Sans",sans-serif;cursor:pointer;padding:0 0 3px}
+  .rvw-nav button[disabled]{opacity:.3}
+  .rvw-nav .dots{display:flex;gap:6px}
+  .rvw-nav .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+  .rvw-nav .dots i.on{background:var(--green);transform:scale(1.35)}
+  .rvw-nav .cnt{font-size:.86rem;color:var(--soft);min-width:44px;text-align:center}
   /* steps: a timeline that lights up as you scroll */
   #steps{grid-template-columns:1fr;gap:0;margin-top:30px}
   #steps li{display:grid;grid-template-columns:54px 1fr;column-gap:16px;align-items:start;padding-bottom:26px;opacity:.45;transform:translateY(10px);transition:opacity .5s,transform .5s}
@@ -547,3 +558,5 @@ footer .in span a{margin-left:10px}
   #trades{display:grid;grid-template-columns:1fr 1fr;width:100%}
   #trades button{padding:8px 6px}
 }
+
+@media (min-width:761px){.rvw-nav{display:none}}
