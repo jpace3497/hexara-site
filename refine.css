@@ -560,3 +560,7 @@ footer .in span a{margin-left:10px}
 }
 
 @media (min-width:761px){.rvw-nav{display:none}}
+
+/* example site: same height for every trade, so switching never moves the page */
+#site{min-height:86.6cqw}
+@media (max-width:720px){#site{min-height:82.5cqw}}
