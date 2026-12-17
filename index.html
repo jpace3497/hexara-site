@@ -529,7 +529,7 @@ footer .logo{color:#fff;font-size:1.2rem}
 #cfg #p-adds .add span small{font-size:.86rem;line-height:1.35}
 }
 </style>
-<link rel="stylesheet" href="refine.css?v=1217d">
+<link rel="stylesheet" href="refine.css?v=1217e">
 </head>
 <body class="no-js">
 <script>document.body.classList.remove('no-js')</script>
@@ -894,7 +894,7 @@ footer .logo{color:#fff;font-size:1.2rem}
     if(!touched){pl.innerHTML='';var nl=document.createElement('li'),ns=document.createElement('span');ns.textContent='Nothing picked yet';nl.appendChild(ns);pl.appendChild(nl);$('pk-build').textContent='—';$('pk-dep').textContent='—';$('pk-month').textContent='—';if(chg)chg.textContent='Pick a package';}
     else if(chg)chg.textContent='Change';
   }
-  tiers.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.n==='1')pages.value=1;else if(+pages.value===1)pages.value=4;userUpd();});});cfg.addEventListener('input',userUpd);cfg.addEventListener('change',userUpd);window.addEventListener('resize',update);update();
+  tiers.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.n==='1')pages.value=1;else if(+pages.value===1)pages.value=4;userUpd();});});cfg.addEventListener('input',userUpd);cfg.addEventListener('change',userUpd);(function(f){var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;f();}});})(update);update();
 
   /* steps rail */
   var steps=$('steps'),lis=steps.querySelectorAll('li');
@@ -1021,7 +1021,7 @@ footer .logo{color:#fff;font-size:1.2rem}
   }
   function loop(t){raf=0;if(!vis||document.hidden)return;var dt=Math.min(.05,(t-last)/1000||0);last=t;draw(dt);raf=requestAnimationFrame(loop);}
   function start(){if(!raf&&!reduce){last=performance.now();raf=requestAnimationFrame(loop);}}
-  window.addEventListener('resize',size);size();
+  (function(f){var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;f();}});})(size);size();
   if(reduce)return;
   hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;});
   hero.addEventListener('pointerleave',function(){tx=0;ty=0;});
@@ -1050,6 +1050,6 @@ footer .logo{color:#fff;font-size:1.2rem}
   (function loop(){setTimeout(function(){if(!document.hidden)push(true);loop();},mob.matches?4200:2400);})();
 })();
 </script>
-<script src="refine.js"></script>
+<script src="refine.js?v=1217e"></script>
 </body>
 </html>

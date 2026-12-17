@@ -116,7 +116,7 @@
 
   ['wheel','pointerdown','touchstart'].forEach(function(ev){site.addEventListener(ev,function(){touched=true;hint.classList.add('off');cancelAnimationFrame(raf);},{passive:true});});
   site.addEventListener('scroll',function(){if(site.scrollTop>8)hint.classList.add('off');},{passive:true});
-  addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);
+  (function(f){var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;f();}});})(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);
 
   /* phone alerts */
   var scr=document.querySelector('.ph .scr'),pn=null,pt=[];
@@ -180,5 +180,6 @@
 (function(){
   var bar=document.querySelector('.sum'),card=document.querySelector('.total');
   if(!bar||!card||!('IntersectionObserver' in window))return;
-  new IntersectionObserver(function(e){bar.classList.toggle('x-hide',e[0].isIntersecting);},{threshold:.25}).observe(card);
+  /* two thresholds with a gap between them, so the bar can't flicker while you scroll near the edge */
+  new IntersectionObserver(function(e){var r=e[e.length-1].intersectionRatio;if(r>=.4)bar.classList.add('x-hide');else if(r<=.04)bar.classList.remove('x-hide');},{threshold:[0,.04,.4,1]}).observe(card);
 })();
