@@ -898,8 +898,23 @@ footer .logo{color:#fff;font-size:1.2rem}
 
   /* steps rail */
   var steps=$('steps'),lis=steps.querySelectorAll('li');
-  function rail(){var r=steps.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.82-r.top)/(vh*.45)));steps.style.setProperty('--p',p.toFixed(3));lis.forEach(function(li,i){li.classList.toggle('on',p>=i/lis.length+.02);});}
+  function rail(){var vh=innerHeight;if(innerWidth<=760){lis.forEach(function(li){li.classList.toggle('on',li.getBoundingClientRect().top<vh*.8);});return;}var r=steps.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.82-r.top)/(vh*.45)));steps.style.setProperty('--p',p.toFixed(3));lis.forEach(function(li,i){li.classList.toggle('on',p>=i/lis.length+.02);});}
   addEventListener('scroll',rail,{passive:true});rail();
+
+  /* software on phones: after a tap, bring the demo phone into view under the buttons */
+  (function(){var au=$('autos'),ph=document.querySelector('#software .dev');if(!au||!ph)return;
+    au.addEventListener('click',function(e){if(!e.target.closest('button')||innerWidth>920)return;
+      var b=ph.getBoundingClientRect();if(b.bottom<=innerHeight&&b.top>=0)return;
+      var y=au.getBoundingClientRect().top+scrollY-84,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:y,behavior:rm?'auto':'smooth'});});
+  })();
+  /* reviews on phones: gentle auto-advance, stops for good once touched */
+  (function(){var w=document.querySelector('#reviews .rvw-wrap.marq');if(!w||!window.matchMedia)return;
+    var mq=matchMedia('(max-width:760px)'),stop=false,vis=false,t;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    ['touchstart','pointerdown','wheel'].forEach(function(e){w.addEventListener(e,function(){stop=true;clearInterval(t);},{passive:true});});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;},{threshold:.6}).observe(w);else vis=true;
+    t=setInterval(function(){if(stop||!vis||!mq.matches||document.hidden)return;var c=w.querySelector('.rvw');if(!c)return;var step=c.getBoundingClientRect().width+14,max=w.scrollWidth-w.clientWidth;w.scrollTo({left:w.scrollLeft>=max-4?0:w.scrollLeft+step,behavior:'smooth'});},5000);
+  })();
 
   /* nav highlight */
   var nul=document.querySelector('.nav ul'),nl=nul.querySelectorAll('a'),ind=document.createElement('li'),act=null,hov=false,lock=null,lt=0;

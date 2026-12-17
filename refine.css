@@ -499,3 +499,51 @@ footer .in span a{margin-left:10px}
 @keyframes xfly{0%{transform:translate(0,0);opacity:0}15%{opacity:1}35%{transform:translate(2.5cqw,-12cqw);opacity:.4}55%{transform:translate(-1.5cqw,-20cqw);opacity:1}80%{transform:translate(2cqw,-28cqw);opacity:.6}100%{transform:translate(-1cqw,-36cqw);opacity:0}}
 @media (prefers-reduced-motion:reduce){.rig[data-t=yard] .s-hero img,.x-fx .glow,.x-fx .bulb{animation:none}.x-fx .bulb{display:none}}
 .rig[data-t=yard] .x-fx .grass{display:none}
+
+/* ===== phone and small-tablet polish (does not affect desktop) ===== */
+@media (max-width:900px){
+  /* hero notifications: fixed height so new cards never move the page */
+  .feed{height:92px;box-sizing:border-box;padding:6px 0 20px}
+  .feed .track{align-items:flex-start;height:66px}
+  .feed .track>div{height:66px;box-sizing:border-box;max-height:none;align-content:center}
+  .feed b{white-space:nowrap}
+}
+@media (max-width:920px){
+  /* software: feature buttons first, phone right under them */
+  #software .soft-g{gap:22px;margin-top:26px}
+  #software .soft-g>div:first-child{display:contents}
+  #software .autos{order:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:0}
+  #software .autos button{padding:12px 12px 12px 26px;border:1px solid #2A322E;border-radius:12px;min-height:52px}
+  #software .autos button::before{left:11px}
+  #software .autos button[aria-pressed=true]{border-color:var(--lime);box-shadow:none}
+  #software .autos b{font-size:1rem;line-height:1.2}
+  #software .autos small{display:none}
+  #software .soft-g .dev{order:2;width:240px;max-width:none;margin:0 auto}
+  #software .dev .phone{zoom:.8}
+  #software .more{order:3}
+}
+@media (max-width:760px){
+  /* reviews: swipe one at a time instead of a moving strip */
+  #reviews .rvw-wrap.marq{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+  #reviews .rvw-wrap.marq::-webkit-scrollbar{display:none}
+  #reviews .rvw-wrap.marq .rvw-track{animation:none;transform:none}
+  #reviews .rvw-wrap.marq .rvw{flex:0 0 min(82vw,340px);scroll-snap-align:start}
+  #reviews .rvw-wrap.marq .rvw:nth-child(n+9){display:none}
+  /* steps: a timeline that lights up as you scroll */
+  #steps{grid-template-columns:1fr;gap:0;margin-top:30px}
+  #steps li{display:grid;grid-template-columns:54px 1fr;column-gap:16px;align-items:start;padding-bottom:26px;opacity:.45;transform:translateY(10px);transition:opacity .5s,transform .5s}
+  #steps li.on{opacity:1;transform:none}
+  #steps li:last-child{padding-bottom:0}
+  #steps li::before{content:"";position:absolute;left:26px;top:54px;bottom:0;width:2px;background:var(--line);transform-origin:top;transition:background .5s}
+  #steps li.on::before{background:var(--green)}
+  #steps li:last-child::before{display:none}
+  #steps .n{grid-row:1/3;width:54px;height:54px;font-size:1.25rem}
+  #steps b{margin-top:4px;font-size:1.25rem}
+  #steps p{margin-top:2px;grid-column:2}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){#steps li{opacity:1;transform:none}}
+@media (max-width:560px){
+  /* example-site picker: two even rows */
+  #trades{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #trades button{padding:8px 6px}
+}
