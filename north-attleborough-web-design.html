@@ -781,7 +781,8 @@ body:has(dialog[open]){overflow:hidden}
 .pace-side>.ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;padding:7px;background:var(--green);border:1px solid #749582;border-radius:50%}
 .pace-compare small{display:block;color:#c0d2c8;font-size:.84rem;line-height:1.45}
 .pace-totals{display:flex;gap:clamp(18px,3vw,45px);margin:23px 0 20px;flex-wrap:wrap}
-.pace-totals div{display:flex;flex-direction:column-reverse;gap:6px}
+.pace-totals div{display:flex;flex-direction:column;gap:6px}
+.pace-totals dd small{display:block;margin-top:6px;font-size:.9rem;line-height:1.4;color:#dceae1;letter-spacing:normal;font-weight:500}
 .pace-totals dt{font-size:.94rem;color:#dceae1}
 .pace-totals dd{margin:0;color:var(--lime);letter-spacing:-.045em;line-height:1.05;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:770}
 .pace-compare{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
@@ -840,14 +841,14 @@ body:has(dialog[open]){overflow:hidden}
 </div></div>
 <section class="pace-results" id="pace-results" aria-labelledby="pace-heading">
 <div class="wrap"><div><div class="tag"><i></i>Client results &nbsp; / &nbsp; Norton, MA</div>
-<h2 id="pace-heading">Pace General Contracting</h2>
-<p>In the first five months after Hexara launched the new website and began monthly SEO work, Pace closed 15 jobs through the site.</p>
-<dl class="pace-totals"><div><dt>Estimated revenue</dt><dd>$60,000</dd></div><div><dt>Jobs closed</dt><dd>15</dd></div></dl>
+<h2 id="pace-heading">Pace General Contracting’s results with a new website and monthly SEO</h2>
+<p>In the first five months, Pace turned website inquiries into 15 booked jobs.</p>
+<dl class="pace-totals"><div><dt>Revenue</dt><dd>$60,000<small>Owner-reported estimate</small></dd></div><div><dt>Jobs closed</dt><dd>15</dd></div></dl>
 <button class="under" data-open aria-haspopup="dialog">See the project and owner feedback <svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
-</div><div><table class="pace-compare" aria-label="Pace General Contracting website results before and after launch" aria-describedby="pace-note">
-<thead><tr><th scope="col">Metric</th><th scope="col">Old site</th><th scope="col">New site</th></tr></thead>
-<tbody><tr><th scope="row">Revenue</th><td>$5K</td><td>$60K</td></tr><tr><th scope="row">Jobs closed</th><td>2</td><td>15</td></tr><tr><th scope="row">Leads per month</th><td>2</td><td>6</td></tr></tbody></table>
-<small class="pace-note" id="pace-note">The owner estimated revenue and monthly leads. Job and revenue totals cover the first five months on the new site. The old site’s reporting period is unknown.</small>
+</div><div><table class="pace-compare" aria-label="Estimated monthly leads before and after the new website and monthly SEO" aria-describedby="pace-note">
+<thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody><tr><th scope="row">Leads per month</th><td>2</td><td>6</td></tr></tbody></table>
+<small class="pace-note" id="pace-note">The owner estimated both figures. Six leads per month is his conservative estimate after launch.</small>
 </div></div></section>
 <section class="local block" id="studio"><div class="wrap duo">
 <div class="scene" data-in><svg class="town" viewBox="0 0 620 610" role="img" aria-label="Illustration of the clock tower and streetscape in North Attleborough" xmlns="http://www.w3.org/2000/svg">
@@ -1106,9 +1107,9 @@ body:has(dialog[open]){overflow:hidden}
 <dialog aria-labelledby="projecttitle" id="pace"><div class="modal-body">
 <button class="exit" aria-label="Close project"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
 <div class="case-shot"><div class="cutout"><img src="img/fp/p_gc.jpg" width="1920" height="1440" alt="Desktop preview of the Pace General Contracting project" fetchpriority="high"></div></div>
-<div class="description"><div class="tag"><i></i>Client website &nbsp; / &nbsp; Norton, MA</div><h2 id="projecttitle">Pace General Contracting</h2>
+<div class="description"><div class="tag"><i></i>Website + monthly SEO &nbsp; / &nbsp; Norton, MA</div><h2 id="projecttitle">Pace General Contracting</h2>
 <p>For a builder with four decades of work, the first question is often “Have you done a project like mine?” We gave homeowners and commercial clients a way to explore services, check credentials and request a quote for the job they have in mind.</p>
-<p>The owner said the old site brought in 2 jobs worth about $5,000 combined. In the first five months with the new site and ongoing SEO, Pace closed 15 jobs worth an estimated $60,000. That averages 3 jobs a month. Monthly leads rose from about 2 to about 6, using the low end of the owner’s current estimate.</p>
+<p>In the first five months with the new website and monthly SEO, Pace closed 15 jobs. The owner estimates those jobs brought in $60,000 in revenue. Pace averaged 3 closed jobs a month. Monthly leads rose from about 2 to about 6, using the low end of the owner’s current estimate.</p>
 <p class="owner-note"><strong>Feedback from the owner</strong><br>The owner would recommend Joe to other contractors for his work on Google visibility and lead generation. He said customers were finding Pace through organic Google searches and that more inquiries came from serious buyers. Customers also told him the site looked sleek and modern and was easy to use.</p>
 <div class="actions"><a class="action black" href="https://pacegeneralcontracting.com/" target="_blank" rel="noopener">Visit the live site <svg class="ic" aria-hidden="true"><use href="#i-ne"/></svg></a><a class="under" href="/#sites"><span>See Hexara websites</span><svg class="ic" aria-hidden="true"><use href="#i-ne"/></svg></a></div></div></div></dialog>
 <script>
