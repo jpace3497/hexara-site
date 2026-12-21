@@ -768,6 +768,18 @@ body:has(dialog[open]){overflow:hidden}
 .pace-results h2{font-size:clamp(2rem,3.1vw,3rem);text-wrap:pretty}
 .pace-results p{margin:15px 0;color:#dceae1;font-size:1.045rem;max-width:53ch}
 .pace-results .under{color:var(--lime)}
+.pace-compare{margin:0 0 25px}
+.pace-compare figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:675;font-size:1.13rem}
+.pace-compare figcaption strong{border-radius:99px;background:var(--lime);color:var(--green);padding:3px 15px;line-height:1.4;font-size:1.13rem}
+.pace-side{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.7vw,22px);position:relative;margin:14px 0 10px}
+.pace-side>div{padding:18px clamp(16px,2vw,26px) 22px;background:#ffffff0b;border:1px solid #ffffff36;border-radius:18px;color:#dceae1}
+.pace-side>div+div{color:var(--lime);background:#d8ff5a0c;border-color:#d8ff5a75}
+.pace-side span{font-size:.74rem;font-weight:670;letter-spacing:.12em;text-transform:uppercase}
+.pace-side b{display:block;font-size:clamp(3.3rem,5vw,4.6rem);line-height:1.07;letter-spacing:-.05em;margin:3px 0 14px;font-weight:770}
+.pace-side i{display:block;height:7px;border-radius:7px;background:linear-gradient(90deg,currentColor 33.333%,#ffffff1f 33.333%)}
+.pace-side>div+div i{background:currentColor}
+.pace-side>.ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;padding:7px;background:var(--green);border:1px solid #749582;border-radius:50%}
+.pace-compare small{display:block;color:#c0d2c8;font-size:.84rem;line-height:1.45}
 .pace-results dl{margin:0;display:grid;gap:16px}
 .pace-results dl div{display:flex;align-items:baseline;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border-bottom:1px solid #ffffff38;padding-bottom:14px}
 .pace-results dt{font-weight:530}
@@ -822,11 +834,14 @@ body:has(dialog[open]){overflow:hidden}
 <h2 id="pace-heading">Pace General Contracting</h2>
 <p>The owner estimates that jobs booked through the new website brought in about $60,000 in the first five months. Hexara also worked on local SEO each month.</p>
 <button class="under" data-open aria-haspopup="dialog">See the project and owner feedback <svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
-</div><dl aria-label="Results reported by the owner">
-<div><dt>Monthly leads</dt><dd>About 2 to 6–7</dd></div>
+</div><div><figure class="pace-compare">
+<figcaption>Monthly leads <strong>3×</strong></figcaption>
+<div class="pace-side"><div><span>Before</span><b>2</b><i></i></div><div><span>After</span><b>6</b><i></i></div><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+<small>Owner estimates before launch and five months later. We used the lower estimate for month five.</small>
+</figure><dl aria-label="Results reported by the owner">
 <div><dt>Quote requests</dt><dd>More than doubled</dd></div>
 <div><dt>Jobs from the website</dt><dd>15</dd></div>
-</dl></div></section>
+</dl></div></div></section>
 <section class="local block" id="studio"><div class="wrap duo">
 <div class="scene" data-in><svg class="town" viewBox="0 0 620 610" role="img" aria-label="Illustration of the clock tower and streetscape in North Attleborough" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -1086,7 +1101,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="case-shot"><div class="cutout"><img src="img/fp/p_gc.jpg" width="1920" height="1440" alt="Desktop preview of the Pace General Contracting project" fetchpriority="high"></div></div>
 <div class="description"><div class="tag"><i></i>Client website &nbsp; / &nbsp; Norton, MA</div><h2 id="projecttitle">Pace General Contracting</h2>
 <p>For a builder with four decades of work, the first question is often “Have you done a project like mine?” We gave homeowners and commercial clients a way to explore services, check credentials and request a quote for the job they have in mind.</p>
-<p>With a new website and ongoing local SEO, the owner reported that leads had grown from about two a month to six or seven. Quote requests more than doubled. He attributed 15 closed jobs and roughly $60,000 in revenue to the website.</p>
+<p>The owner estimates that monthly leads tripled from about 2 to 6 after five months with the new website and ongoing local SEO. Quote requests more than doubled. He attributed 15 closed jobs and roughly $60,000 in revenue to the website.</p>
 <p class="owner-note"><strong>Feedback from the owner</strong><br>The owner would recommend Joe to other contractors for his work on Google visibility and lead generation. He said customers were finding Pace through organic Google searches and that more inquiries came from serious buyers. Customers also told him the site looked sleek and modern and was easy to use.</p>
 <div class="actions"><a class="action black" href="https://pacegeneralcontracting.com/" target="_blank" rel="noopener">Visit the live site <svg class="ic" aria-hidden="true"><use href="#i-ne"/></svg></a><a class="under" href="/#sites"><span>See Hexara websites</span><svg class="ic" aria-hidden="true"><use href="#i-ne"/></svg></a></div></div></div></dialog>
 <script>
