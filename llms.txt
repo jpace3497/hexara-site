@@ -10,6 +10,10 @@
 - Custom apps: from $15,000 to build, then $500 a month
 - Quotes show a range up to 50% above the starting price to cover scope found on the call. The final price is fixed in writing before work starts. 50% deposit to start; the remaining 50% is due before launch. Two rounds of revisions within scope before launch, then unlimited in-scope revisions for 30 days after launch once paid in full. Work outside the agreed scope is quoted separately.
 
+## Marketplace
+- [Marketplace](https://hexara.net/marketplace.html): finished websites and platforms a business can buy outright, changed to fit after purchase
+- [Custom Rent Platform](https://hexara.net/marketplace-custom-rent-platform.html): a rent app and company website for property managers with 20 units or more. $9,500 one time, half to start and half before it goes live, then $300 a month for hosting and support. No cut of the rent.
+
 ## Services
 - [Home](https://hexara.net/): example websites, software, pricing, how it works, reviews, FAQ
 - [Web design](https://hexara.net/web-design.html)

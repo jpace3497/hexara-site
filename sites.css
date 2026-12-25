@@ -1,0 +1,31 @@
+/* Example websites on the homepage: a browser window and a phone, both live */
+@font-face{font-family:"EX Roof";src:url(fonts/ex-roof.woff2) format("woff2");font-weight:400 850;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:"EX Fade";src:url(fonts/ex-fade.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EX Fade T";src:url(fonts/ex-fade-t.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"EX Yard";src:url(fonts/ex-yard.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"EX Yard T";src:url(fonts/ex-yard-t.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"EX Room";src:url(fonts/ex-room.woff2) format("woff2");font-weight:300 600;font-display:swap}
+.ex{position:relative;margin-top:clamp(24px,3.4vw,44px);container-type:inline-size}
+.ex-r{position:relative;width:100%;padding-bottom:2.6cqw}
+.ex-w{width:88%;border-radius:1.15cqw;overflow:hidden;background:#E8EAE7;box-shadow:0 3.4cqw 6cqw -2cqw rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.12)}
+.ex-c{display:flex;align-items:center;gap:.62cqw;height:2.9cqw;padding:0 1.3cqw}.ex-c i{width:.86cqw;height:.86cqw;border-radius:50%;background:#C3C8C3}
+.ex-c span{position:absolute;left:44%;transform:translateX(-50%);min-width:26cqw;text-align:center;background:#fff;border-radius:99px;font-size:1.12cqw;line-height:1.86cqw;color:#56605A;transition:opacity .22s}
+.ex-v{position:relative;overflow:hidden;background:#0F1A1F}.ex-w .ex-v{aspect-ratio:1180/690}
+.ex-p{position:absolute;z-index:3;right:0;bottom:0;width:22.8%;padding:.72cqw;border-radius:4.05cqw;background:linear-gradient(150deg,#3b3f41,#121415 26%,#0b0c0d 70%,#34383a);box-shadow:0 2.6cqw 4.6cqw -1cqw rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 1px rgba(0,0,0,.6)}
+.ex-p .ex-v{aspect-ratio:390/800;border-radius:3.35cqw;isolation:isolate;transform:translateZ(0)}
+.ex-p::before,.ex-p::after{content:"";position:absolute;width:.26cqw;background:#2a2d2f;border-radius:1px}.ex-p::before{right:-.24cqw;top:23%;height:12%}.ex-p::after{left:-.24cqw;top:20%;height:7.5%;box-shadow:0 5.1cqw 0 #2a2d2f}
+.mt{position:absolute;inset:0;container-type:size;opacity:0;z-index:1;transition:opacity .8s ease}.mt.live{opacity:1}
+.ex-pre{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .note{position:absolute;z-index:8;left:31cqw;bottom:.4cqw;top:auto;right:auto;width:max-content;max-width:330px;display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.96);color:#0F1412;border-radius:18px;padding:11px 17px 11px 11px;font-size:.84rem;line-height:1.3;box-shadow:0 18px 44px -12px rgba(0,0,0,.6);opacity:0;transform:translate3d(0,26px,0);transition:opacity .55s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none;animation:none}
+.stage .note.up{opacity:1;transform:none}
+.stage .note i{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:800 1.05rem/1 var(--hx,"Archivo"),sans-serif;font-style:normal;background:#16252B;color:#FFDD9C}.stage .note small{display:block;font-size:.72rem;color:#56605A}.stage .note b{display:block;font-size:.92rem}.stage .note span{color:#56605A}
+.note[data-t=barber] i{background:#8E1F1B;color:#F2E7D3}.note[data-t=yard] i{background:#2F4524;color:#F4E8B8}.note[data-t=remodel] i{background:#0E4A52;color:#fff}
+.ex-dots{display:none}
+.eg{margin-top:0}
+@media (max-width:760px){
+ .ex{margin-top:26px}.ex-w{display:none}.ex-r{padding:0}
+ .ex-p{position:relative;right:auto;margin:0 auto;width:min(100%,336px);padding:9px;border-radius:52px;box-shadow:0 34px 60px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 1px rgba(0,0,0,.6)}
+ .ex-p .ex-v{border-radius:44px}.ex-p::before,.ex-p::after{width:3px}.ex-p::before{right:-3px}.ex-p::after{left:-3px;box-shadow:0 62px 0 #2a2d2f}
+ .stage .note{left:50%;bottom:auto;top:-14px;width:min(94%,322px);transform:translate3d(-50%,-22px,0)}.stage .note.up{transform:translate3d(-50%,0,0)}
+ .ex-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}.ex-dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.28);transition:background .4s}.ex-dots i.now{background:var(--lime)}
+}
