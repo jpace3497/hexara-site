@@ -77,13 +77,15 @@
   };
   function top(n) { return Math.round(n * 1.5 / 50) * 50; } // builds are quoted as a range until the call
   function range(n, f) { return f ? 'from ' + money(n) : money(n) + '–' + money(top(n)); }
-  var OFF = 20, year = false; // the 12-month plan: 20% off every monthly price, rounded down to a whole dollar
+  var OFF = 20, year = false; // the 12-month plan: 20% off every monthly price, rounded down to a whole dollar, and the year is paid once
   function mo(n) { return year ? Math.floor(n * (100 - OFF) / 100) : n; }
-  function line(i) { return i.b ? (i.from ? 'from ' : '') + money(i.b) + ', then ' + money(mo(i.m)) + '/mo' : money(mo(i.m)) + '/mo'; }
+  function bill(n) { return year ? n * 12 : n; } // what's billed each time: a month, or the whole year
+  function per() { return year ? '/yr' : '/mo'; }
+  function line(i) { var p = money(bill(mo(i.m))) + per(); return i.b ? (i.from ? 'from ' : '') + money(i.b) + ', then ' + p : p; }
   var shown = 0, order = [];
   function count(to) {
-    var a = $('pm'), b = $('ps-m'), from = shown; shown = to; if (reduce || from === to) { a.textContent = money(to); b.textContent = money(to) + '/mo'; return; }
-    var s = performance.now(); (function f(t) { if (shown !== to) return; var p = Math.min(1, Math.max(0, (t - s) / 420)), v = money(from + (to - from) * (1 - Math.pow(1 - p, 3))); a.textContent = v; b.textContent = v + '/mo'; if (p < 1) requestAnimationFrame(f); })(s);
+    var a = $('pm'), b = $('ps-m'), from = shown; shown = to; if (reduce || from === to) { a.textContent = money(to); b.textContent = money(to) + per(); return; }
+    var s = performance.now(); (function f(t) { if (shown !== to) return; var p = Math.min(1, Math.max(0, (t - s) / 420)), v = money(from + (to - from) * (1 - Math.pow(1 - p, 3))); a.textContent = v; b.textContent = v + per(); if (p < 1) requestAnimationFrame(f); })(s);
   }
   function lay() { order.forEach(function (o, i) { o.e.style.setProperty('--i', i); }); empty.classList.toggle('off', order.length > 0); }
   function alertFor(k, on) {
@@ -101,14 +103,14 @@
     each(cfg.querySelectorAll('input:not([name=plan])'), function (c) { var k = c.value; if (k === 'keep') { keep = c.checked; return; } alertFor(k, c.checked); if (c.checked) items.push(P[k]); });
     items.sort(function (a, b) { return (b.b || 0) - (a.b || 0); });
     var build = 0, month = 0, full = 0, less = 0, from = false; items.forEach(function (i) { build += i.b || 0; month += mo(i.m); full += i.m; less += Math.floor(i.m * (100 - OFF) / 100); if (i.from) from = true; }); var save = (full - less) * 12, plus = from ? '+' : '';
-    var any = items.length > 0, bt = build ? range(build, from) : any ? '$0' : '—', dt = build ? (from ? 'from ' + money(build / 2) : money(build / 2) + '–' + money(top(build) / 2)) : any ? '$0' : '—', mt = (from ? 'from ' : '') + money(month);
-    $('ps').textContent = money(full); pay.classList.toggle('k', full >= 1000); $('sw12').setAttribute('aria-checked', year);
-    $('sw-t').textContent = !any ? 'Off every monthly price' : (year ? 'You save ' : 'Saves ') + money(save) + plus + ' a year';
-    count(month); $('pb').textContent = bt; $('pd').textContent = dt;
-    $('ps-t').textContent = !any ? 'Pick what you want fixed' : build ? '+ ' + bt + ' to build' : year ? '12 months, 20% off' : items.length === 1 ? items[0].n : 'for ' + items.length + ' tools';
-    var ul = $('pick-lines'); ul.innerHTML = ''; if (!any) row(ul, 'Nothing picked yet'); items.forEach(function (i) { row(ul, i.n, line(i)); }); if (any && keep) row(ul, 'Your current website', 'Stays'); if (any && year) row(ul, '12-month plan', '20% off');
+    var any = items.length > 0, bt = build ? range(build, from) : any ? '$0' : '—', dt = build ? (from ? 'from ' + money(build / 2) : money(build / 2) + '–' + money(top(build) / 2)) : any ? '$0' : '—', mt = (from ? 'from ' : '') + money(bill(month)), biggest = bill(full);
+    $('ps').textContent = money(biggest); pay.classList.toggle('k', biggest >= 1000); pay.classList.toggle('kk', biggest >= 10000); $('pt-l').innerHTML = year ? '12 months,<br>paid once' : 'Every month'; $('pk-l').textContent = year ? '12 months, paid once' : 'Every month'; $('sw12').setAttribute('aria-checked', year);
+    $('sw-t').textContent = !any ? 'Paid once for the year' : year ? money(month) + '/mo. You save ' + money(save) + plus + '.' : 'Paid once, saves ' + money(save) + plus;
+    count(bill(month)); $('pb').textContent = bt; $('pd').textContent = dt;
+    $('ps-t').textContent = !any ? 'Pick what you want fixed' : build ? '+ ' + bt + ' to build' : year ? 'Paid once, 20% off' : items.length === 1 ? items[0].n : 'for ' + items.length + ' tools';
+    var ul = $('pick-lines'); ul.innerHTML = ''; if (!any) row(ul, 'Nothing picked yet'); items.forEach(function (i) { row(ul, i.n, line(i)); }); if (any && keep) row(ul, 'Your current website', 'Stays'); if (any && year) row(ul, '12-month plan, renews yearly', '20% off');
     $('pk-month').textContent = any ? mt : '—'; $('pk-build').textContent = bt; box.classList.toggle('empty', !any); $('pk-change').textContent = any ? 'Change' : 'Pick what to fix';
-    window.HXQ = { picked: any, summary: any ? items.map(function (i) { return i.n; }).join(' + ') + (keep ? ' (keeps current website)' : '') + (year ? ' (12-month plan, 20% off)' : '') : "Didn't pick anything yet", range: !any ? '' : build ? bt + ' build, ' + mt + '/mo' : mt + '/mo, no build', start: build ? (from ? 'from ' : '') + money(build) : '—', deposit: build ? dt : '—', monthly: any ? mt + '/mo' + (year ? ' for 12 months, 20% off (regular ' + money(full) + '/mo)' : ', month to month') : '—', lines: any ? items.map(function (i) { return i.n + ': ' + line(i); }).join(' | ') + (keep ? ' | Keeps their current website' : '') + (year ? ' | Plan: 12 months, 20% off every monthly price' : ' | Plan: month to month') : '—' };
+    window.HXQ = { picked: any, summary: any ? items.map(function (i) { return i.n; }).join(' + ') + (keep ? ' (keeps current website)' : '') + (year ? ' (12-month plan, 20% off)' : '') : "Didn't pick anything yet", range: !any ? '' : build ? bt + ' build, ' + mt + per() : mt + per() + ', no build', start: build ? (from ? 'from ' : '') + money(build) : '—', deposit: build ? dt : '—', monthly: any ? (year ? mt + ' for 12 months, paid once, 20% off (' + money(month) + '/mo, regular ' + money(full) + '/mo). Renews each year.' : mt + '/mo, month to month') : '—', lines: any ? items.map(function (i) { return i.n + ': ' + line(i); }).join(' | ') + (keep ? ' | Keeps their current website' : '') + (year ? ' | Plan: 12 months paid once, 20% off, renews each year until they cancel' : ' | Plan: month to month') : '—' };
   }
   /* pressing a chosen website option again clears it */
   each(cfg.querySelectorAll('input[name=site]'), function (r) { var was = false; r.closest('label').addEventListener('pointerdown', function () { was = r.checked; }); r.addEventListener('click', function () { if (was) { r.checked = false; was = false; update(); } }); });

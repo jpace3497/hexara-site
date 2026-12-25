@@ -192,7 +192,7 @@
 .px b{display:block;font:700 1.25rem/1.15 "Bricolage Grotesque",Archivo,sans-serif;font-stretch:112%;letter-spacing:-.022em}
 .px small{display:block;margin-top:4px;color:var(--soft,#56605A);font-size:.95rem;line-height:1.4;transition:color .35s}
 .px em{font-style:normal;font-weight:750;font-size:1.12rem;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.px s,.pt s{margin-right:7px;font-weight:500;color:#7A857E;opacity:0;transition:opacity .3s}.k .pt dd.big{font-size:2.250rem}
+.px s,.pt s{margin-right:7px;font-weight:500;color:#7A857E;opacity:0;transition:opacity .3s}.k .pt dd.big{font-size:2.250rem}.kk .pt dd.big{font-size:1.850rem}
 .pt s{font-size:.54em;letter-spacing:-.03em}
 .yr .px s,.yr .pt s{opacity:1}.px:has(input:checked) s{color:#8FA79C}
 .px em small{margin-top:1px;font-size:.82rem;font-weight:500}
@@ -245,10 +245,15 @@
 .pt{position:relative;padding:22px 26px 26px;background:var(--ink,#0F1412);box-shadow:0 -30px 30px -10px #0F1412}
 .pt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline;margin:0}
 .pt dt{color:#AEB8B2;white-space:nowrap}
+.pt dt:first-child{align-self:end;display:grid;align-content:end;height:2.700rem;padding-bottom:.32rem;line-height:1.2}
 .pt dd{margin:0;font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pt dd.big{height:2.700rem;font:800 2.700rem/2.700rem "Bricolage Grotesque",Archivo,sans-serif;font-stretch:112%;letter-spacing:-.045em;color:var(--lime,#D8FF5A)}
 .pt .btn{width:100%;margin-top:18px;border-color:var(--lime,#D8FF5A)}
-.pt p{margin:13px 0 0;color:#8E9A93;font-size:.87rem;line-height:1.45}
+.pt p{margin:13px 0 0;color:#8E9A93;font-size:.87rem;line-height:1.45;text-wrap:pretty}
+.pt p span{white-space:nowrap}
+/* a year's total is a longer number: where the panel is narrow, the old price sits above the new one */
+@media (max-width:440px),(min-width:701px) and (max-width:850px){.pay-r .pt{padding-top:30px}.pt dd.big{position:relative}.pt dd.big s{position:absolute;right:0;bottom:100%;margin:0 0 -3px;font-size:1.1rem;line-height:1;letter-spacing:-.02em}}
+@media (max-width:350px){.k .pt dd.big{font-size:2rem}.kk .pt dd.big{font-size:1.700rem}}
 .pay-s{display:none}
 @media (max-width:1040px){
 .pay-g{grid-template-columns:minmax(0,1fr)}
