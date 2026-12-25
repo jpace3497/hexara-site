@@ -98,14 +98,14 @@
   }
   function row(ul, a, b) { var li = el('li'); li.appendChild(el('span', '', a)); if (b) li.appendChild(el('span', '', b)); ul.appendChild(li); }
   function update() {
-    var items = [], keep = false; year = cfg.querySelector('[value=year]').checked; pay.classList.toggle('yr', year);
+    var items = [], keep = false; pay.classList.toggle('yr', year);
     each(pay.querySelectorAll('[data-m]'), function (e) { e.textContent = money(mo(+e.dataset.m)); });
-    each(cfg.querySelectorAll('input:not([name=plan])'), function (c) { var k = c.value; if (k === 'keep') { keep = c.checked; return; } alertFor(k, c.checked); if (c.checked) items.push(P[k]); });
+    each(cfg.querySelectorAll('input'), function (c) { var k = c.value; if (k === 'keep') { keep = c.checked; return; } alertFor(k, c.checked); if (c.checked) items.push(P[k]); });
     items.sort(function (a, b) { return (b.b || 0) - (a.b || 0); });
     var build = 0, month = 0, full = 0, less = 0, from = false; items.forEach(function (i) { build += i.b || 0; month += mo(i.m); full += i.m; less += Math.floor(i.m * (100 - OFF) / 100); if (i.from) from = true; }); var save = (full - less) * 12, plus = from ? '+' : '';
     var any = items.length > 0, bt = build ? range(build, from) : any ? '$0' : '—', dt = build ? (from ? 'from ' + money(build / 2) : money(build / 2) + '–' + money(top(build) / 2)) : any ? '$0' : '—', mt = (from ? 'from ' : '') + money(bill(month)), biggest = bill(full);
     $('ps').textContent = money(biggest); pay.classList.toggle('k', biggest >= 1000); pay.classList.toggle('kk', biggest >= 10000); $('pt-l').innerHTML = year ? '12 months,<br>paid once' : 'Every month'; $('pk-l').textContent = year ? '12 months, paid once' : 'Every month'; $('sw12').setAttribute('aria-checked', year);
-    $('sw-t').textContent = !any ? 'Paid once for the year' : year ? money(month) + '/mo. You save ' + money(save) + plus + '.' : 'Paid once, saves ' + money(save) + plus;
+    $('sw-t').textContent = !any ? 'Paid once for the year' : (year ? money(month) + '/mo' : items.indexOf(P.seo) > -1 ? 'Best for SEO' : 'Paid once') + ', saves ' + money(save) + plus;
     count(bill(month)); $('pb').textContent = bt; $('pd').textContent = dt;
     $('ps-t').textContent = !any ? 'Pick what you want fixed' : build ? '+ ' + bt + ' to build' : year ? 'Paid once, 20% off' : items.length === 1 ? items[0].n : 'for ' + items.length + ' tools';
     var ul = $('pick-lines'); ul.innerHTML = ''; if (!any) row(ul, 'Nothing picked yet'); items.forEach(function (i) { row(ul, i.n, line(i)); }); if (any && keep) row(ul, 'Your current website', 'Stays'); if (any && year) row(ul, '12-month plan, renews yearly', '20% off');
@@ -117,17 +117,16 @@
   /* coming from another page with something already picked: hexara.net/#pick=textback,reviews */
   function pre() {
     var m = /^#pick=([a-z,]+)$/.exec(location.hash); if (!m) return false;
-    m[1].split(',').forEach(function (k) { var c = cfg.querySelector('input[value="' + k + '"]'); if (!c) return; c.checked = true; if (c.closest('details')) c.closest('details').open = true; });
+    m[1].split(',').forEach(function (k) { if (k === 'year') year = true; var c = cfg.querySelector('input[value="' + k + '"]'); if (!c) return; c.checked = true; if (c.closest('details')) c.closest('details').open = true; });
     var go = function () { document.getElementById('price').scrollIntoView({ behavior: 'instant', block: 'start' }); }; go(); addEventListener('load', go); return true;
   }
   addEventListener('hashchange', function () { if (pre()) update(); }); pre();
   cfg.addEventListener('change', update); cfg.addEventListener('submit', function (e) { e.preventDefault(); }); update();
-  /* the 12-month switch by the total and the two cards are the same choice */
-  $('sw12').addEventListener('click', function () { cfg.querySelector('[value=' + (year ? 'month' : 'year') + ']').checked = true; update(); });
-  each(cfg.querySelectorAll('.bars'), function (b) { if (reduce || !('IntersectionObserver' in window)) return; watch(b, function (v) { if (v) b.classList.add('go'); }, .4); });
-  /* on a phone the alerts follow you while you pick, then step aside for the 12-month choice */
-  var lk = pay.querySelector('.lk'), plan = pay.querySelector('.pay-t'), small = matchMedia('(max-width:700px)'), due = false;
-  function aside() { due = false; lk.classList.toggle('off', small.matches && plan.getBoundingClientRect().top < 330); }
+  /* 12 months or month to month: one switch, right under the total */
+  $('sw12').addEventListener('click', function () { year = !year; update(); });
+  /* on a phone the alerts follow you while you pick, then step aside for the total */
+  var lk = pay.querySelector('.lk'), total = pay.querySelector('.pt'), small = matchMedia('(max-width:700px)'), due = false;
+  function aside() { due = false; lk.classList.toggle('off', small.matches && total.getBoundingClientRect().top < 330); }
   addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(aside); } }, { passive: true });
   /* the small total at the bottom of a phone steps aside while the full one is on screen */
   if (bar && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { var r = e[e.length - 1].intersectionRatio; if (r >= .35) bar.classList.add('off'); else if (r <= .04) bar.classList.remove('off'); }, { threshold: [0, .04, .35, 1] }).observe(pay.querySelector('.pt'));
