@@ -31,6 +31,11 @@
   .li-b{padding:10px 16px 16px;border:0;align-content:end}.li-m b{font-size:1.55rem}.li-m{font-size:.95rem}.li-d{grid-template-columns:auto 1fr;margin-top:3px;font-size:.92rem;gap:0 6px}.li-d dt,.li-d dd{display:none}.li-d .k1{display:block;text-align:left;font-weight:450;color:var(--soft)}
   .li-a{margin-top:11px;grid-template-columns:minmax(0,1fr) auto;gap:6px}.li-a .btn{min-height:44px;padding:8px 10px;font-size:.97rem}.li-a .more{min-height:44px;padding:0 2px 0 8px;font-size:.97rem;white-space:nowrap}
   .li.ownx .li-p svg{width:66px}}
+/* the price side on a computer: price, two facts, one full button, a quiet link under it */
+@media (min-width:861px){.li-b{padding-top:18px;padding-bottom:8px}.li-d{margin-top:10px;gap:3px 12px}
+  .li-a{grid-template-columns:minmax(0,1fr);gap:0;margin-top:13px}.li-a .btn{width:100%}
+  .li-a .more{justify-content:center;min-height:40px;font-size:.95rem;color:var(--soft);text-decoration:none}.li.ownx .li-a .more{color:#3B4722}}
+@media (min-width:861px) and (hover:hover){.li-a .more:hover,.li.ownx .li-a .more:hover{color:var(--ink);text-decoration:underline}}
 /* a listing's own page */
 .it{padding:clamp(18px,2.4vw,30px) 0 clamp(40px,6vw,84px)}
 .it-g{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);grid-template-areas:"a b" "c b";grid-template-rows:auto 1fr;gap:0 clamp(26px,3.6vw,54px);align-items:start;margin-top:16px}.it-1{grid-area:a}.it-i{grid-area:b;position:sticky;top:92px}.it-2{grid-area:c;padding-top:clamp(28px,3vw,42px)}
@@ -53,4 +58,13 @@
 @media (max-width:960px){.it-g{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c";grid-template-rows:none}.it-i{position:static;margin-top:22px}}
 @media (max-width:760px){.it-p.solo{height:430px}.it-p.solo .hp{width:248px;margin-left:-124px;top:26px}.it-p.duo{padding:26px 0 0;height:470px}.it-p.duo .ex-p{width:272px;padding:7px;border-radius:43px}.it-p.duo .ex-p .ex-v{border-radius:36px}.it-p.duo .ex-dots{display:none}.it-b{padding:18px 18px 20px;border-radius:22px}.dy{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px}.dy li{padding:0 0 22px 34px}.dy li::before{top:4px}.dy li::after{left:6.5px;right:auto;top:14px;bottom:-14px;width:2px;height:auto}}
 @media (max-width:560px){.wh{grid-template-columns:minmax(0,1fr);gap:18px}.csx{grid-template-columns:minmax(0,1fr)}}
+/* on a computer every section comes in a little, the same as the homepage */
+@media (min-width:1041px){.nav,.in{max-width:calc(1024px + 2*max(5vw,18px))}.band{padding:clamp(56px,6.2vw,96px) 0}.lt h1{font-size:clamp(2.15rem,3.8vw,3.1rem)}}
+/* and the listings are shorter, so more of them fit on one screen */
+@media (min-width:861px){.ls,.mo{gap:10px}.li{border-radius:22px}.li-p{min-height:172px}.li-p .hp{top:16px;width:128px;margin-left:-64px}
+  .li-i{padding:14px 24px}.li h2{font-size:1.45rem}.li-i p{margin-top:6px;font-size:.98rem;line-height:1.4}.li-f{gap:6px;margin-top:11px}.li-f li{padding:5px 10px;font-size:.87rem}
+  .li-b{padding:14px 22px}.li-m b{font-size:1.85rem}.li-d{margin-top:7px;gap:2px 12px;font-size:.92rem}.li-a{margin-top:10px}.li-a .btn,.li-a .more{min-height:44px}
+  .li.ownx .li-p{min-height:0}.li.ownx .li-p svg{width:66px}}
+@media (min-width:1041px){.li{grid-template-columns:176px minmax(0,1fr) 268px}.li.ownx{grid-template-columns:176px minmax(0,1fr) 400px}
+  .li.ownx .li-b{grid-template-columns:minmax(0,1fr) auto;column-gap:22px}.li.ownx .li-a{grid-column:2;grid-row:1/3;grid-template-columns:auto;justify-items:center;align-self:center;gap:2px;margin:0}.li.ownx .li-a .btn{width:100%}.li.ownx .li-a .more{white-space:nowrap}}
 @media (max-width:360px){.li-a .btn,.it-b .btn{padding-inline:10px;font-size:.94rem;white-space:nowrap}}

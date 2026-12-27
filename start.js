@@ -16,7 +16,7 @@
     { k: 'goals', t: 'What do you want from your website?', s: 'Pick all that fit', many: 1, need: 1, o: ['More calls', 'More quote requests', 'Online bookings', 'To be found on Google', 'To show off our work', 'To look more professional', 'To hire people', 'Online orders'] },
     { k: 'needs', t: 'What does it need?', s: 'Skip any you\'re not sure about', many: 1, o: ['Photo gallery', 'Before and after photos', 'Google reviews', 'Quote request form', 'b:Online booking', 'Price list or menu', 'Map of towns you serve', 'Videos', 'Job applications', 'x:Second language', 'x:Payments or deposits', 'x:Online store', 'x:Customer login', 'x:Price calculator'], hint: 'A plus means it can cost extra. We call you with a price before we build it.' }
   ];
-  function made(needs, goals) { return [{ k: 'goals', t: 'What do you want from it?', s: 'Pick all that fit', many: 1, need: 1, o: goals }, { k: 'needs', t: 'What does it need?', s: 'Skip any you\'re not sure about', many: 1, o: needs, hint: SITE[1].hint }]; }
+  function made(needs, goals) { return [{ k: 'goals', t: 'What do you want from it?', s: 'Pick all that fit', many: 1, need: 1, o: goals }, { k: 'needs', t: 'What does it need?', s: 'Skip any you\'re not sure about', many: 1, o: needs }]; }
   var ASK = {
     front: [
       { k: 'goals', t: 'What do you want handled first?', s: 'Pick all that fit', many: 1, need: 1, o: ['Missed calls', 'Online booking', 'Reminders', 'Quotes that go quiet', 'More Google reviews'] },
@@ -28,10 +28,10 @@
       { k: 'paynow', t: 'How do tenants pay you now?', s: 'Pick all that fit', many: 1, need: 1, o: ['Zelle or Venmo', 'Checks', 'Cash', 'Another website'] },
       { k: 'goals', t: 'What do you want it to fix?', s: 'Pick all that fit', many: 1, need: 1, o: ['Late rent', 'Lost repair requests', 'Too many texts', 'No company website', 'Too much paperwork'] }
     ],
-    food: made(['Menu with photos', 'Pickup orders', 'x:Delivery orders', 'Tips', 'Catering requests', 'x:Table booking', 'Coupons', 'x:Gift cards'], ['Online orders', 'Fewer order app fees', 'To be found on Google', 'To show off the food', 'Repeat customers', 'Busier slow nights']),
-    hair: made(['Pick a stylist', 'Text reminders', 'x:Deposits', 'Price list', 'Before and after photos', 'Google reviews', 'x:Gift cards', 'x:Sell products'], ['Online bookings', 'Fewer no-shows', 'Fuller chairs', 'To be found on Google', 'To show off our work', 'To hire people']),
-    gym: made(['Class schedule', 'Class sign-up', 'Monthly payments', 'Free trial sign-up', 'Trainer pages', 'Waivers', 'x:Check-in', 'x:Sell products'], ['New members', 'Fuller classes', 'Easier payments', 'To be found on Google', 'To show off the gym', 'To hire people']),
-    car: made(['Packages and prices', 'Pickup texts', 'x:Deposits', 'Review requests', 'Before and after photos', 'x:Memberships', 'Map of towns you serve', 'x:Gift cards'], ['Online bookings', 'Bigger packages sold', 'More reviews', 'To be found on Google', 'To show off our work', 'Repeat customers'])
+    food: made(['Menu with photos', 'Pickup orders', 'Delivery orders', 'Tips', 'Catering requests', 'Table booking', 'Coupons', 'Gift cards'], ['Online orders', 'Fewer order app fees', 'To be found on Google', 'To show off the food', 'Repeat customers', 'Busier slow nights']),
+    hair: made(['Pick a stylist', 'Text reminders', 'Deposits', 'Price list', 'Before and after photos', 'Google reviews', 'Gift cards', 'Sell products'], ['Online bookings', 'Fewer no-shows', 'Fuller chairs', 'To be found on Google', 'To show off our work', 'To hire people']),
+    gym: made(['Class schedule', 'Class sign-up', 'Monthly payments', 'Free trial sign-up', 'Trainer pages', 'Waivers', 'Check-in', 'Sell products'], ['New members', 'Fuller classes', 'Easier payments', 'To be found on Google', 'To show off the gym', 'To hire people']),
+    car: made(['Packages and prices', 'Pickup texts', 'Deposits', 'Review requests', 'Before and after photos', 'Memberships', 'Map of towns you serve', 'Gift cards'], ['Online bookings', 'Bigger packages sold', 'More reviews', 'To be found on Google', 'To show off our work', 'Repeat customers'])
   };
   var LOOKS = [['clean', 'Clean and simple'], ['bold', 'Bold and modern'], ['dark', 'Dark and premium'], ['warm', 'Warm and homey'], ['classic', 'Classic and trusted'], ['pick', 'You decide']];
   /* a: buttons, d: dark, t: tint, l: on black */

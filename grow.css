@@ -120,6 +120,33 @@
 .oc-s{padding-top:16px;font-size:.92rem}
 .oc-s strong{font-size:2.3rem}
 .gr-x{margin-top:16px}}
+/* on a computer the whole thing sits closer together, so more of it fits on a laptop screen */
+@media (min-width:1041px){
+.band.gr{padding:clamp(36px,3.4vw,52px) 0 clamp(30px,2.8vw,42px)}
+.band.gr .gr-h h2{font-size:clamp(2rem,2.7vw,2.6rem)}
+.band.gr .gr-g{margin-top:26px}
+.band.gr .gr-g{grid-template-columns:minmax(0,1.1fr) 228px minmax(0,1.12fr)}
+.band.gr .gr-g .dev{width:228px}
+.band.gr .gr-g .phone{zoom:.8}
+.band.gr .gr-l{padding-right:32px}
+.band.gr .gr-l button{gap:4px;padding:14px 0 15px 26px}
+.band.gr .gr-l button::before{top:20px}
+.band.gr .gr-l b{font-size:1.12rem}
+.band.gr .gr-l button span{font-size:.93rem;line-height:1.4}
+.band.gr .oc{padding-top:24px;padding-bottom:22px}
+.band.gr .oc h3{font-size:1.5rem}
+.band.gr .oc-v{margin-top:14px}
+.band.gr .oc-s{padding-top:16px}
+.band.gr .oc-s strong{font-size:2.3rem}
+.band.gr .gr-x{margin-top:18px}}
+/* on a computer every section comes in a little: narrower, smaller titles, less space between */
+@media (min-width:1041px){
+.nav,.in{max-width:calc(1024px + 2*max(5vw,18px))}
+.band{padding:clamp(56px,6.2vw,96px) 0}
+h2{font-size:clamp(2rem,3.7vw,3.2rem)}
+.hero h1{font-size:clamp(2.1rem,4.9vw,4.4rem)}
+.quick~main .hero{padding-top:clamp(36px,4.6vw,66px)}
+.stage{padding-top:clamp(24px,3vw,44px)}}
 @media (prefers-reduced-motion:reduce){.gr-l button[aria-pressed=true]::after{transform:none}}
 
 /* ---- real results ---- */
@@ -459,6 +486,8 @@ a.px:hover .px-a{background:var(--lime,#D8FF5A);transform:translateX(3px)}
 .ad-r a:hover{background:rgba(255,255,255,.15)}
 .ad-r b{display:block;font-weight:700;font-size:1.08rem;line-height:1.25}.ad-r span small{display:block;margin-top:2px;color:#AEB8B2;font-size:.95rem;line-height:1.35}
 .ad-r em{font-style:normal;font-weight:780;font-stretch:110%;font-size:1.35rem;letter-spacing:-.03em;line-height:1.05;text-align:right;color:var(--lime,#D8FF5A);white-space:nowrap}.ad-r em small{display:block;margin-top:3px;color:#AEB8B2;font-weight:500;font-size:.84rem;letter-spacing:0}
+.gr .gr-h:has(.ad-r){grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:701px){.gr .gr-h:has(.ad-r) h2{max-width:none;font-size:clamp(2rem,3.4vw,2.6rem);line-height:1.05}.gr .gr-h:has(.ad-r) .lead{max-width:none;margin:0}.gr .gr-h .ad-r{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:700px){.ad{margin-bottom:12px}.ad-r{margin-top:16px}.ad-r a{padding:12px 15px 13px}}
 /* what it did for him: who reaches out, who hires him, what it's worth */
 .gr .oc h3{color:#0F1412}
@@ -472,4 +501,17 @@ a.px:hover .px-a{background:var(--lime,#D8FF5A);transform:translateX(3px)}
 .ppl{display:flex;gap:7px;margin-top:11px}.ppl svg{width:21px;height:auto;fill:var(--lime,#D8FF5A)}.ppl svg:nth-child(-n+2){fill:#6F9385}
 .js-res .ppl svg:nth-child(n+3){transition:opacity .5s calc(.3s + var(--d,0s))}.js-res:not(.go) .ppl svg:nth-child(n+3){opacity:.15}
 .ppl svg:nth-child(4){--d:.15s}.ppl svg:nth-child(5){--d:.3s}.ppl svg:nth-child(6){--d:.45s}
+/* on a computer the client's website leads and the numbers sit beside it, smaller */
+@media (min-width:1181px){
+#work .res-g{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:18px;margin-top:28px}
+#work .res-t{gap:38px;padding:20px 20px 22px}
+#work .res-t .res-f1{margin-right:5%}
+#work .res-go p{flex:1 1 200px}
+#work .res-n{grid-template-rows:auto 1fr;gap:18px;padding:24px;align-content:stretch}
+#work .res-n .res-l{font-size:1.6rem}
+#work .fun li{grid-template-columns:minmax(0,1fr);gap:7px;align-content:center;padding:14px 0}
+#work .fun li:last-child{padding-bottom:0}
+#work .fun b,#work .fun li:last-child b{font-size:2.6rem;line-height:.95}
+#work .fun strong{font-size:1rem}#work .fun span{font-size:.9rem}
+#work .ppl svg{width:20px}}
 @media (max-width:700px){.fun li{grid-template-columns:112px minmax(0,1fr);gap:0 12px;padding:15px 0}.fun b{font-size:2.600rem}.fun li:last-child b{font-size:1.700rem}}
