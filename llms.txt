@@ -1,18 +1,24 @@
 # Hexara
 
-> Hexara is a web design and software development studio based in North Attleboro, Massachusetts. It builds custom websites, automations and apps for local businesses in Massachusetts, Greater Boston, Rhode Island and New England. Phone: 774-266-3739. Hours: Monday to Friday, 9am to 5pm Eastern. Not to be confused with the Hexara puzzle video game.
+> Hexara is a web design and software development studio based in North Attleboro, Massachusetts. It builds custom websites, automations and apps for local businesses in Massachusetts, Greater Boston, Rhode Island and New England. Phone: 774-266-3739. Hours: Monday to Friday 8am to 7pm, Sunday 9am to 9pm Eastern. Not to be confused with the Hexara puzzle video game.
 
 ## Pricing
-- Basic website (one landing page): starting at $1,500 to build, then $99 a month
-- Premium website (up to 8 pages): starting at $4,500 to build, then $199 a month
-- Automations, setup included: missed-call text back $149 a month, quote follow-ups $129 a month, online booking $99 a month, review requests $99 a month
-- Tools and customer portals: from $7,500 to build, then $300 a month
-- Custom apps: from $15,000 to build, then $500 a month
-- Quotes show a range up to 50% above the starting price to cover scope found on the call. The final price is fixed in writing before work starts. 50% deposit to start; the remaining 50% is due before launch. Two rounds of revisions within scope before launch, then unlimited in-scope revisions for 30 days after launch once paid in full. Work outside the agreed scope is quoted separately.
+Every website is one monthly price with nothing to pay for the build. Website plans are a 12-month agreement, then month to month. Leave in the first 30 days and owe nothing more. Pay for the year and save 20%.
+- Basic, $179 a month: a custom website with up to 5 pages, hosted and looked after, with small changes included
+- Growth, $299 a month: Basic with 8 pages, a new page every month and weekly local SEO work
+- Autopilot, $399 a month: Growth plus missed-call text back, online booking, reminders, quote follow-ups and Google review requests
+- Front Desk, $149 a month, cancel any month: missed-call text back, online booking, reminders, quote follow-ups and Google review requests on a website the business already has
+- Customer portals, quoting tools and app ideas: priced on a call, in writing, before any work starts
+- Two rounds of changes before a website goes live. Most websites take about two weeks; ones with online ordering, booking or memberships take 3 to 4 weeks.
+- [Start online](https://hexara.net/start.html) or [read the plan terms](https://hexara.net/plan-terms.html)
 
 ## Marketplace
-- [Marketplace](https://hexara.net/marketplace.html): finished websites and platforms a business can buy outright, changed to fit after purchase
-- [Custom Rent Platform](https://hexara.net/marketplace-custom-rent-platform.html): a rent app and company website for property managers with 20 units or more. $9,500 one time, half to start and half before it goes live, then $300 a month for hosting and support. No cut of the rent.
+- [Marketplace](https://hexara.net/marketplace.html): websites by the month. Pick one that is close to your business and Hexara puts your name, photos and prices on it.
+- $249 a month: [Restaurant ordering](https://hexara.net/marketplace-restaurant-ordering.html), [Salon booking](https://hexara.net/marketplace-salon-booking.html), [Gym memberships](https://hexara.net/marketplace-gym-memberships.html), [Detailing bookings](https://hexara.net/marketplace-detailing-bookings.html), [Custom Rent Platform](https://hexara.net/marketplace-custom-rent-platform.html)
+- From $179 a month: [Roofing website](https://hexara.net/marketplace-roofing-website.html), [Landscaping website](https://hexara.net/marketplace-landscaping-website.html), [Remodeling website](https://hexara.net/marketplace-remodeling-website.html), [Barbershop website](https://hexara.net/marketplace-barbershop-website.html)
+
+## Results
+- [Pace General Contracting, Norton, MA](https://hexara.net/pace-general-contracting.html): about 2 leads a month became about 6, and 15 jobs closed from website inquiries in the first five months (owner's estimates). Includes the before and after of his website.
 
 ## Services
 - [Home](https://hexara.net/): example websites, software, pricing, how it works, reviews, FAQ

@@ -92,9 +92,16 @@
     if (calm) { row(0, 'paid', 'Paid'); row(1, 'paid', 'Paid'); row(2, 'late', '3 days late'); n = 2; count(3850); face(2, true); return; }
     var begun = false; ck.seen = function (v) { if (v && !begun) { begun = true; auto(); } }; if (!('IntersectionObserver' in window)) auto(); box.HX = { stop: function () { ck.stop(); clearTimeout(idle); }, r: r };
   });
-  /* ---- what's coming next, on the Marketplace page: one phone at a time plays its part ---- */
+  /* ---- the big phone on a listing's own page: it plays by itself until someone taps it ---- */
+  all('[data-one]').forEach(function (box) {
+    var p = Phone(box.querySelector('.hp')), ck = Clock(box), idle; if (calm) { p.end(); return; }
+    async function auto() { var id = ck.start(), W = function (ms) { return ck.wait(ms, id); }; try { for (;;) { p.reset(); await W(700); await PLAY[p.k](p, W, function () {}); await W(900); } } catch (x) {} }
+    p.onhand = async function () { clearTimeout(idle); var id = ck.start(), W = function (ms) { return ck.wait(ms, id); }, n = +(p.s.dataset.s || 0); if (n >= 2) { p.reset(); idle = setTimeout(auto, 9000); return; } p.tap(); p.at(n + 1); try { if (p.k === 'gym') { await W(600); p.at(2); } if (p.k === 'hair' && n === 1) { await W(1100); p.s.classList.add('sent'); } } catch (x) { return; } idle = setTimeout(auto, 9000); };
+    var begun = false; ck.seen = function (v) { if (v && !begun) { begun = true; auto(); } }; if (!('IntersectionObserver' in window)) auto();
+  });
+  /* ---- the listings on the Marketplace page: one phone at a time plays its part ---- */
   all('[data-next]').forEach(function (box) {
-    var P = all('.hp', box).map(Phone), ck = Clock(box), i = 0; P.forEach(function (p) { p.live(false); if (calm) p.end(); else p.reset(); }); if (calm) return;
+    var P = all('.hp[data-p]', box).map(Phone), ck = Clock(box), i = 0; P.forEach(function (p) { p.live(false); if (calm) p.end(); else p.reset(); }); if (calm) return;
     var begun = false; ck.seen = async function (v) { if (!v || begun) return; begun = true; var id = ck.start(), W = function (ms) { return ck.wait(ms, id); }; try { for (;;) { var p = P[i % P.length]; await PLAY[p.k](p, W, function () {}); i++; (function (o) { setTimeout(o.reset, 2600); })(p); await W(500); } } catch (x) {} };
   });
 })();

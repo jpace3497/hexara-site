@@ -1,9 +1,4 @@
-/* Marketplace: the feature clips, the purchase form and the form after it. */
-
-/* Paste the Stripe payment link for the first half here to switch payments on. While it's empty, Purchase sends Joe the order and he calls. */
-var STRIPE_LINK = '';
-/* Massachusetts sales tax: until ready, a Massachusetts order gets an invoice with the tax on it instead of a charge on the spot. */
-var TAX = { state: 'MA', rate: .0625, ready: false };
+/* The rent platform's page: the feature clips, the sign-in film and the 14 days. The order form is in start.js. */
 
 /* ---- video: plays while it's on screen, stops when you press it, and its frame never changes size ---- */
 function player(box, button, src) {
@@ -47,7 +42,7 @@ function player(box, button, src) {
   function id(x) { return document.getElementById(x); }
   var line = id('line'), five = [].slice.call(document.querySelectorAll('#five li')), dots = [].slice.call(line.querySelectorAll('.dot')), DAY = [1, 3, 6, 9, 14], REST = [3000, 4200, 5200, 6400, 7000];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, pos = 0, step = -1, seen = false, mine = false, run = 0, held = false, late = [], today = new Date();
-  function on(n, o) { return new Date(today.getFullYear(), today.getMonth(), today.getDate() + n - 1).toLocaleDateString('en-US', o || { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function on(n, o) { return new Date(today.getFullYear(), today.getMonth(), today.getDate() + (n > 1 ? n : 0)).toLocaleDateString('en-US', o || { weekday: 'short', month: 'short', day: 'numeric' }); }
   var DATE = ['Today', 'By ' + on(3), on(4, { month: 'short', day: 'numeric' }) + ' to ' + on(8, { month: 'short', day: 'numeric' }), on(9), on(14)];
   id('live').textContent = on(14, { weekday: 'long', month: 'long', day: 'numeric' });
   function show(k) {
@@ -100,66 +95,4 @@ function player(box, button, src) {
 (function () {
   var b = [].slice.call(document.querySelectorAll('#spin b')), i = 0; if (!b.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function () { if (document.hidden) return; b[i].classList.remove('on'); i = (i + 1) % b.length; b[i].classList.add('on'); }, 3400);
-})();
-
-/* ---- both forms send to the same place as the quote form on the home page ---- */
-var MK = {
-  live: /(^|\.)hexara\.net$/.test(location.hostname),
-  post: function (d) { return fetch('https://script.google.com/macros/s/AKfycby3kZE0D5HBame-M38abITuFzu_fLoEqwYOR_tJ56TzE-RdixMKmtMkoQMUZs0PARncEA/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw 0; }); },
-  val: function (f, n) { return (f.elements[n] && f.elements[n].value || '').trim(); },
-  // Marks what's missing and puts the cursor in the first one.
-  check: function (f, note, text) {
-    var bad = [].filter.call(f.elements, function (e) { var no = e.willValidate && !e.checkValidity(); e.classList.toggle('bad', no); return no; });
-    note.classList.toggle('err', !!bad.length); note.textContent = bad.length ? text : ''; if (bad[0]) bad[0].focus(); return !bad.length;
-  },
-  say: function (note, text, err) { note.classList.toggle('err', !!err); note.textContent = text; }
-};
-[].forEach.call(document.querySelectorAll('.form'), function (f) { f.addEventListener('input', function (e) { if (e.target.classList.contains('bad') && e.target.checkValidity()) e.target.classList.remove('bad'); }); });
-
-/* ---- purchase ---- */
-(function () {
-  var f = document.getElementById('order'); if (!f) return; var note = document.getElementById('o-note'), after = document.getElementById('o-after'), state = f.elements.state, b = f.querySelector('button[type=submit]'), HALF = 4750, PAYS = after.textContent;
-  function money(n) { return '$' + n.toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
-  function taxed() { return state.value === TAX.state; }
-  function here() { return !!STRIPE_LINK && (!taxed() || TAX.ready); } // can they pay on the spot?
-  var tax = Math.round(HALF * TAX.rate * 100) / 100;
-  function due() { b.textContent = here() ? 'Pay ' + money(HALF + (taxed() ? tax : 0)) : 'Place my order'; after.textContent = here() ? PAYS : 'Nothing is charged on this page. ' + (taxed() ? 'Joe emails your invoice with the Massachusetts sales tax on it.' : 'Joe calls you to take the first half and get started.'); }
-  state.addEventListener('change', due); due();
-  function code() { var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', d = new Date(), o = 'PR-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-'; for (var i = 0; i < 4; i++) o += c.charAt(Math.floor(Math.random() * c.length)); return o; }
-  f.addEventListener('submit', function (e) {
-    e.preventDefault(); if (f.elements._honey.value) return;
-    if (!MK.check(f, note, f.elements.ok.checked ? 'Fill in the boxes marked in red.' : 'Fill in every box, then tick the last one.')) return;
-    if (!MK.live) { MK.say(note, here() ? 'Preview only. On hexara.net, this is where Stripe takes the $4,750.' : 'Preview only. On hexara.net, this sends Joe the order.'); return; }
-    var ref = code(), pay = here() && STRIPE_LINK, owes = money(HALF) + (taxed() ? ' + ' + money(tax) + ' MA sales tax' : ''); b.disabled = true; MK.say(note, pay ? 'Taking you to Stripe...' : 'Sending...');
-    MK.post({ action: 'quote', contact: { name: MK.val(f, 'name'), business: MK.val(f, 'company'), industry: 'Property management', phone: MK.val(f, 'phone'), email: MK.val(f, 'email'), message: 'MARKETPLACE PURCHASE ' + ref + '. State: ' + state.value + '. Units: ' + MK.val(f, 'units') + '. First half: ' + owes + '. ' + (pay ? 'Went to Stripe to pay.' : 'Not paid yet.') },
-      quote: { summary: 'Marketplace: Custom Rent Platform', range: '$9,500', start: '$9,500', deposit: owes, monthly: '$300/mo', lines: 'Custom Rent Platform, rent app and company website: $9,500 | Hosting and support: $300/mo', files: '' }, files: [] })
-      .then(function () {
-        if (pay) { location.href = STRIPE_LINK + (STRIPE_LINK.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref; return; }
-        var d = document.createElement('div'); d.className = 'got'; d.tabIndex = -1; d.innerHTML = '<h2>We have your order.</h2><p>Your order number is ' + ref + '. Nothing has been charged yet. ' + (taxed() ? 'Joe will email your invoice with the sales tax on it.' : 'Joe will call you to take the first half and get started.') + '</p><p>Rather call now? <a href="tel:+17742663739">774-266-3739</a></p>'; f.replaceWith(d); d.focus({ preventScroll: true });
-      }).catch(function () { b.disabled = false; MK.say(note, "That didn't send. Call or text us at 774-266-3739.", true); });
-  });
-})();
-
-/* ---- after paying: logo, colors, photos and changes ---- */
-(function () {
-  var f = document.getElementById('start'); if (!f) return; var note = document.getElementById('s-note'), b = f.querySelector('button[type=submit]'), pickr = document.getElementById('s-files'), list = document.getElementById('s-list'), files = [];
-  function draw() { list.innerHTML = ''; files.forEach(function (x, i) { var li = document.createElement('li'), s = document.createElement('span'), r = document.createElement('button'); s.textContent = x.name; r.type = 'button'; r.textContent = 'Remove'; r.setAttribute('aria-label', 'Remove ' + x.name); r.onclick = function () { files.splice(i, 1); draw(); }; li.appendChild(s); li.appendChild(r); list.appendChild(li); }); }
-  pickr.addEventListener('change', function () {
-    var m = ''; [].forEach.call(pickr.files, function (x) {
-      if (files.some(function (y) { return y.name === x.name && y.size === x.size; })) return;
-      if (files.length >= 5) { m = 'You can add up to 5 files. Email the rest to joe@gethexara.com.'; return; }
-      if (files.reduce(function (a, y) { return a + y.size; }, x.size) > 10485760) { m = 'Those files are over 10MB together. Email the big ones to joe@gethexara.com.'; return; }
-      files.push(x); });
-    pickr.value = ''; MK.say(note, m, !!m); draw();
-  });
-  function read() { return Promise.all(files.map(function (x) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok({ name: x.name, type: x.type, data: String(r.result).split(',')[1] || '' }); }; r.onerror = no; r.readAsDataURL(x); }); })); }
-  f.addEventListener('submit', function (e) {
-    e.preventDefault(); if (f.elements._honey.value) return; if (!MK.check(f, note, 'Add your company name and email, then send it again.')) return;
-    if (!MK.live) { MK.say(note, 'Preview only. On hexara.net, this goes to joe@gethexara.com.'); return; }
-    b.disabled = true; MK.say(note, files.length ? 'Sending your files...' : 'Sending...');
-    read().then(function (fs) { return MK.post({ action: 'quote', contact: { name: MK.val(f, 'company'), business: MK.val(f, 'company'), industry: 'Property management', phone: '', email: MK.val(f, 'email'), message: 'MARKETPLACE DETAILS. Web address: ' + (MK.val(f, 'web') || 'none') + '. Colors: ' + (MK.val(f, 'colors') || 'none given') + '. Changes: ' + (MK.val(f, 'changes') || 'none yet') },
-      quote: { summary: 'Marketplace: details for Custom Rent Platform', range: '', start: '', deposit: '', monthly: '', lines: '', files: files.map(function (x) { return x.name; }).join(', ') }, files: fs }); })
-      .then(function () { var d = document.createElement('div'); d.className = 'got'; d.tabIndex = -1; d.innerHTML = '<h2>Got it.</h2><p>We have your details. We\'ll email you when there\'s something to look at.</p>'; f.replaceWith(d); d.focus({ preventScroll: true }); })
-      .catch(function () { b.disabled = false; MK.say(note, "That didn't send. Email it to joe@gethexara.com or call 774-266-3739.", true); });
-  });
 })();

@@ -316,8 +316,9 @@ tour:async function(T){
 }};
 
 
-var ORDER=['roof','barber','yard','remodel'].filter(function(k){return S[k];}),box=document.getElementById('scene'),tabs=document.getElementById('trades');
+var box=document.getElementById('scene'),tabs=document.getElementById('trades');
 if(!box||!tabs)return;
+var ORDER=['roof','barber','yard','remodel'].filter(function(k){return S[k]&&tabs.querySelector('[data-t='+k+']');}); /* a page can show just one */
 var dw=document.getElementById('ex-d'),pw=document.getElementById('ex-m'),url=document.getElementById('t-url'),note=document.getElementById('note'),dots=document.getElementById('ex-dots'),cur=null,auto=!reduce,seen=false,on={d:null,p:null},seq=0,nt;
 function small(){return !dw.offsetParent;}
 function mark(k){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.t===k)+'');});}

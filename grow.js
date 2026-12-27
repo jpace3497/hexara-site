@@ -39,7 +39,7 @@
   });
 
   /* ---- results: the bars grow and the numbers count up once ---- */
-  each(document.querySelectorAll('.res-n'), function (r) {
+  each(document.querySelectorAll('.res-n,.pj-n'), function (r) {
     if (reduce || !('IntersectionObserver' in window)) return;
     r.classList.add('js-res'); var nums = r.querySelectorAll('[data-n]'), ran = false;
     function show(e, v) { e.textContent = (e.dataset.f || '') + Math.round(v).toLocaleString('en-US'); }
@@ -47,6 +47,27 @@
       if (!v || ran) return; ran = true; r.classList.add('go');
       each(nums, function (e) { var to = +e.dataset.n, s = performance.now(), ms = to > 100 ? 1700 : 1300; (function f(t) { var p = Math.min(1, Math.max(0, (t - s) / ms)), q = 1 - Math.pow(1 - p, 3); show(e, to * q); if (p < 1) requestAnimationFrame(f); })(s); });
     }, .35);
+  });
+
+  /* ---- a client's website, filmed: it plays while it's on screen, and the round button stops it ---- */
+  function film(v) {
+    var saved = false, want = false;
+    function go() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    // Some hosts can't send part of a video, and iPhones won't play one without that. Fetch the whole film instead.
+    v.addEventListener('error', function () {
+      if (saved || !v.getAttribute('src')) return; saved = true;
+      fetch(v.dataset.src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); if (want) go(); }).catch(function () {});
+    });
+    return { v: v, play: function () { want = true; if (!v.getAttribute('src')) v.src = v.dataset.src; go(); }, pause: function () { want = false; v.pause(); } };
+  }
+  window.HXFilm = film;
+  each(document.querySelectorAll('[data-tour]'), function (box) {
+    var fs = [].map.call(box.querySelectorAll('video'), film), b = box.querySelector('.res-p'), seen = false, stop = reduce || !!(navigator.connection && navigator.connection.saveData);
+    function run() { var on = seen && !stop; fs.forEach(function (f) { if (on) f.play(); else f.pause(); }); b.querySelector('path').setAttribute('d', stop ? 'M8 5v14l11-7z' : 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z'); b.setAttribute('aria-label', stop ? 'Play the video' : 'Pause the video'); }
+    if (fs[1]) fs[1].v.addEventListener('playing', function () { var a = fs[0].v, c = fs[1].v; if (!a.paused && Math.abs(a.currentTime - c.currentTime) > .35) try { c.currentTime = a.currentTime; } catch (e) {} });
+    b.addEventListener('click', function () { stop = !stop; seen = true; run(); });
+    if ('IntersectionObserver' in window) watch(box, function (v) { seen = v; run(); }, .3); else { stop = true; run(); }
   });
 
   /* ---- header alerts on the trade, town and service pages: each new one slides in and lifts the rest ---- */
