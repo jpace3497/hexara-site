@@ -161,6 +161,9 @@
 .rb-r b{position:absolute;left:calc(var(--w) - 46px);top:0;width:34px;line-height:58px;text-align:right;font:800 1.9rem/58px "Bricolage Grotesque",Archivo,sans-serif;font-stretch:112%;color:#fff}
 .rb-r.on b{color:#0F1412}
 .js-res:not(.go) .rb-r i::before{transform:scaleX(0)}
+.res-n .res-l{font-size:clamp(1.5rem,2.1vw,1.85rem);line-height:1.08}
+.rb-c{color:#C5D8CF;font-size:.96rem;line-height:1.4}
+.rb.us .rb-r{grid-template-columns:80px minmax(0,1fr)}.rb.us .rb-r span{white-space:nowrap}
 .rn{padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
 .rn b{display:block;font:800 clamp(1.85rem,2.900vw,2.55rem)/1 "Bricolage Grotesque",Archivo,sans-serif;font-stretch:112%;letter-spacing:-.045em;color:var(--lime,#D8FF5A);font-variant-numeric:tabular-nums}
 .rn span{display:block;margin-top:9px;color:#C5D8CF;font-size:.96rem;line-height:1.4}
