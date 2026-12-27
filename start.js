@@ -76,8 +76,10 @@
     var T = '<span class="m-t"><span class="m-n">' + n + '</span></span>', H = '<span class="m-h">' + n + '</span><span class="m-s">' + w + '</span><span class="m-b">' + cta + '</span>', I = '<span class="m-i"></span>';
     return '<span class="mk mk-' + k + '" style="' + st + '">' + (k === 'dark' || k === 'classic' ? (k === 'dark' ? I + T : T + I) + '<span class="m-g">' + H + '</span>' + (k === 'classic' ? '<span class="m-r"><span>Our work</span><span>Reviews</span><span>Call us</span></span>' : '') : T + H + I) + '</span>';
   }
+  /* the photo that goes on the sample websites: the first real picture they add, never the logo */
+  function mine() { var x = FILES.filter(function (f) { return f.pic && !/logo/i.test(f.name) && f.type !== 'image/png' && f.type !== 'image/svg+xml'; })[0]; return x ? x.view : ''; }
   function looks() {
-    if (S.k === 'rent') { $('stys').parentNode.hidden = true; } else { $('stys').parentNode.hidden = false; $('stys').innerHTML = LOOKS.map(function (l) { return '<label class="sty"><input type="radio" name="style" value="' + l[0] + '"' + (S.a.style === l[0] ? ' checked' : '') + '>' + mock(l[0]) + '<b>' + l[1] + '</b></label>'; }).join(''); }
+    if (S.k === 'rent') { $('stys').parentNode.hidden = true; } else { $('stys').parentNode.hidden = false; $('stys').innerHTML = LOOKS.map(function (l) { return '<label class="sty"><input type="radio" name="style" value="' + l[0] + '"' + (S.a.style === l[0] ? ' checked' : '') + '>' + mock(l[0], mine()) + '<b>' + l[1] + '</b></label>'; }).join(''); }
     if (!$('cols').children.length) $('cols').innerHTML = COLORS.map(function (c) { return '<label class="col"><input type="radio" name="color" value="' + c[0] + '"' + (S.a.color === c[0] ? ' checked' : '') + '><i style="--s:' + c[2] + '"></i><span>' + c[1] + '</span></label>'; }).join('');
   }
   $('stys').addEventListener('change', function (e) { S.a.style = e.target.value; $('e-style').textContent = ''; save(); });
@@ -86,6 +88,55 @@
     var c = COLORS.filter(function (x) { return x[0] === S.a.color; })[0];
     all('#stys .mk').forEach(function (m) { ['--a', '--d', '--t', '--l'].forEach(function (v, i) { if (c[3]) m.style.setProperty(v, c[3 + i]); else m.style.removeProperty(v); }); });
   });
+
+  /* ---- their logo, photos and files: sent along when they get to the last step ---- */
+  var FILES = [], sending = Promise.resolve(), OKX = /\.(png|jpe?g|gif|webp|heic|heif|svg|pdf|docx?|xlsx?|csv|txt|pptx?)$/i, MOST = 10, ROOM = 10485760;
+  function read(f) { return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok({ name: f.name, type: f.type, size: f.size, url: r.result }); }; r.onerror = function () { ok(null); }; r.readAsDataURL(f); }); }
+  /* big phone photos are made smaller first, so ten of them still go through */
+  function ready(f) {
+    var big = /^image\/(jpeg|webp|heic|heif)$/.test(f.type) ? 1300000 : f.type === 'image/png' ? 4000000 : 0; if (!big || f.size < big) return read(f);
+    return new Promise(function (ok) {
+      var im = new Image(), u = URL.createObjectURL(f); im.onerror = function () { read(f).then(ok); };
+      im.onload = function () { var k = Math.min(1, 2200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'), x; c.width = im.naturalWidth * k; c.height = im.naturalHeight * k; x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); var d = c.toDataURL('image/jpeg', .86); ok({ name: f.name.replace(/\.\w+$/, '') + '.jpg', type: 'image/jpeg', size: Math.round(d.length * .75), url: d }); };
+      im.src = u;
+    });
+  }
+  function take(list) {
+    var bad = '', fs = [].filter.call(list, function (f) { if (OKX.test(f.name) || /^image\//.test(f.type)) return true; bad = 'Pictures, PDFs and documents only.'; return false; });
+    return Promise.all(fs.map(function (f) { return ready(f).then(function (x) { if (x) { x.pic = /^image\//.test(f.type); x.view = x.pic ? URL.createObjectURL(f) : ''; } return x; }); })).then(function (a) { return { files: a.filter(Boolean), bad: bad }; });
+  }
+  function drawFiles(note) {
+    var u = $('fll'); u.innerHTML = '';
+    FILES.forEach(function (x) {
+      var li = document.createElement('li'), th = document.createElement('i'), n = document.createElement('span'), b = document.createElement('button'), ext = (x.name.split('.').pop() || 'file').slice(0, 4).toUpperCase();
+      if (x.pic) { var im = new Image(); im.alt = ''; im.onerror = function () { th.textContent = ext; }; im.src = x.view; th.appendChild(im); } else th.textContent = ext;
+      n.textContent = x.name; b.type = 'button'; b.textContent = 'Remove'; b.setAttribute('aria-label', 'Remove ' + x.name); b.addEventListener('click', function () { FILES.splice(FILES.indexOf(x), 1); drawFiles(); if (S.v === 'look') looks(); $('files').focus({ preventScroll: true }); });
+      li.appendChild(th); li.appendChild(n); li.appendChild(b); u.appendChild(li);
+    });
+    $('fu-n').textContent = note || (FILES.length ? FILES.length === 1 ? 'Got it. Add more if you like.' : 'Got ' + FILES.length + '. Add more if you like.' : 'Nothing handy? You can send them after you order.');
+  }
+  function addFiles(list) {
+    if (!list.length) return; $('fu-n').textContent = 'Adding...';
+    take(list).then(function (r) {
+      var note = r.bad; r.files.forEach(function (x) {
+        if (FILES.some(function (y) { return y.name === x.name && y.size === x.size; })) return;
+        if (FILES.length >= MOST) { note = 'That\'s ten. You can send the rest after you order.'; return; }
+        if (FILES.reduce(function (n, y) { return n + y.size; }, 0) + x.size > ROOM) { note = 'That\'s as much as we can take here. Send the rest after you order.'; return; }
+        FILES.push(x);
+      }); drawFiles(note); if (S.v === 'look') looks();
+    });
+  }
+  $('files').addEventListener('change', function (e) { var l = [].slice.call(e.target.files); e.target.value = ''; addFiles(l); });
+  ['dragover', 'dragleave', 'drop'].forEach(function (t) { $('dz').addEventListener(t, function (e) { e.preventDefault(); $('dz').classList.toggle('over', t === 'dragover'); if (t === 'drop') addFiles(e.dataTransfer.files); }); });
+  /* five at a time, the way the inbox likes them */
+  function mail(list, head) {
+    if (!LIVE) return Promise.resolve();
+    var p = Promise.resolve(); for (var i = 0; i < list.length; i += 5) (function (part) { p = p.then(function () { var d = letter(head, S.ref); d.files = part.map(function (x) { return { name: x.name, type: x.type, data: x.url.split(',')[1] || '' }; }); d.quote.files = part.map(function (x) { return x.name; }).join(', '); return post(d); }); })(list.slice(i, i + 5)); return p;
+  }
+  function sendFiles() {
+    var l = FILES.filter(function (x) { return !x.sent; }); if (!l.length) return; l.forEach(function (x) { x.sent = 1; });
+    sending = sending.then(function () { return mail(l, 'FILES from the checkout'); }).then(function () { S.got = (S.got || 0) + l.length; save(); }, function () { l.forEach(function (x) { x.sent = 0; }); });
+  }
 
   /* ---- the order ---- */
   function day(n) { var d = new Date(); d.setDate(d.getDate() + n); return d; }
@@ -109,12 +160,13 @@
     if (can) { var nx = CHAIN[i + 1]; $('ub').textContent = i ? (bk ? 'Booking comes with Autopilot' : 'Catch the calls you miss too') : 'Get found on Google too'; $('us').innerHTML = '<u>+' + usd(HXU.mo(nx, S.y) - HXU.mo(b, S.y)) + ' a month</u>, ' + (i && bk ? 'missed calls too' : 'makes it ' + HXP[nx].n); }
     $('ys').textContent = (S.y ? 'You save ' : 'Save ') + usd(HXU.save(k));
     var work = k === 'growth' || k === 'autopilot', keep = { growth: 'A new page every month and Google work every week.', autopilot: 'Google work every week, and missed calls get a text back.', front: 'Missed calls get a text back and finished jobs ask for a review.' }[k] || 'We host it, keep it running and make your updates.';
-    var L = web() ? [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], ['By ' + sd(D[0]), 'You send your logo and photos', 'The page for that opens right after you pay.'], ['Around ' + sd(D[1]), 'You look it over on your phone', 'Tell us what to change. You get two rounds.'], ['Around ' + sd(D[2]), 'Your website goes live', work ? 'The Google work starts the same day.' : 'We connect your web address for you.', 1], ['After that', 'It keeps working for you', keep]]
+    var L = web() ? [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], FILES.length || S.got ? ['By ' + sd(D[0]), 'You send anything we\'re missing', 'We have what you added already.'] : ['By ' + sd(D[0]), 'You send your logo and photos', 'The page for that opens right after you pay.'], ['Around ' + sd(D[1]), 'You look it over on your phone', 'Tell us what to change. You get two rounds.'], ['Around ' + sd(D[2]), 'Your website goes live', work ? 'The Google work starts the same day.' : 'We connect your web address for you.', 1], ['After that', 'It keeps working for you', keep]]
       : [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], ['This week', 'We set it up with you', 'One call to connect your number, calendar and Google reviews.'], ['Around ' + sd(7), 'Front Desk is on', 'The next call you miss gets a text back.', 1], ['After that', 'It keeps working for you', keep]];
     $('tl').innerHTML = L.map(function (x) { return '<li' + (x[3] ? ' class="go"' : '') + '><time>' + x[0] + '</time><div><b>' + x[1] + '</b><p>' + x[2] + '</p></div></li>'; }).join('');
     var X = plus(), H = [[S.k === 'rent' ? 'To fix' : S.k === 'front' ? 'First' : 'You want', list(S.a.goals, 4)]]; if (S.a.units) H.unshift(['Units', S.a.units[0]]); if (S.a.calendar) H.push(['Schedule', list(S.a.calendar, 2)]); if (S.a.answers) H.push(['Phone', list(S.a.answers, 2)]);
     if (web()) { var lk = [S.k === 'rent' ? '' : named(LOOKS, S.a.style), S.a.color === 'any' ? '' : named(COLORS, S.a.color).toLowerCase()].filter(Boolean).join(', '); H.push(['The look', lk || 'You decide']); }
     var nd = (S.a.needs || []).filter(function (o) { return X.indexOf(o) < 0; }); if (nd.length) H.push(['It needs', list(nd, 4)]); X = X.filter(function (o) { return o !== 'Online booking'; }); if (X.length) H.push(['On a call', list(X, 3) + ', priced before we build']);
+    if (FILES.length || S.got) H.push(['Files', (FILES.length || S.got) + (FILES.length ? ' added' : ' sent')]);
     $('heard').innerHTML = H.map(function (h) { return '<dt>' + h[0] + '</dt><dd>' + esc(h[1]) + '</dd>'; }).join('');
     $('ok-t').innerHTML = (S.y ? 'I agree to pay ' + usd(due) + ' today for 12 months. It renews each year until I cancel.' : k === 'front' ? 'I agree to pay ' + usd(p.m) + ' a month. I can cancel any month.' : 'I agree to pay ' + usd(p.m) + ' a month for 12 months (' + usd(p.m * 12) + '). After that it\'s month to month.') + ' <a href="plan-terms.html" target="_blank" rel="noopener">Terms</a>';
     $('f3').textContent = S.y ? 'Leave within 30 days and get 11 months back.' : k === 'front' ? 'Cancel any month.' : 'Leave within 30 days and owe nothing more.';
@@ -123,11 +175,11 @@
     var biz = (S.f.biz || '').trim() || 'Your website'; $('w-n').textContent = first(S.f.name) || 'thank you'; $('w-b').textContent = web() ? biz : 'Front Desk'; $('w-d').textContent = web() ? 'goes live around ' + ld(D[2]) : 'will be on around ' + ld(7);
     $('w-r').textContent = web() ? 'Two quick things and we\'ll take it from here.' : 'Pick a time and we\'ll set it up together.'; $('w-k').textContent = web() ? '15 minutes to get it right.' : 'One call to connect everything.'; $('w-p').hidden = !web(); $('mn').hidden = web(); $('mk').hidden = !web(); $('w-note').hidden = !web();
   }
-  function shown() { if (web()) $('mk').innerHTML = mock(S.a.style && S.a.style !== 'pick' ? S.a.style : 'bold', pics[0]); }
+  function shown() { if (web()) $('mk').innerHTML = mock(S.a.style && S.a.style !== 'pick' ? S.a.style : 'bold', mine()); var n = S.got || FILES.length; if (n) { $('w-l').textContent = 'Add more photos or files'; $('w-c').textContent = n === 1 ? 'We have the one you added.' : 'We have the ' + n + ' you added.'; } }
 
   /* ---- moving through the steps ---- */
   function show(v, quiet) {
-    if (v !== 'welcome' && steps().indexOf(v) < 0) v = 'business'; S.v = v; save(); all('.view').forEach(function (e) { e.hidden = e.id !== 'v-' + v; }); if (v === 'want') ask(); if (v === 'look') looks(); draw(); if (v === 'welcome') shown();
+    if (v !== 'welcome' && steps().indexOf(v) < 0) v = 'business'; S.v = v; save(); all('.view').forEach(function (e) { e.hidden = e.id !== 'v-' + v; }); if (v === 'want') ask(); if (v === 'look') looks(); if (v === 'next') sendFiles(); draw(); if (v === 'welcome') shown();
     if (!quiet) { scrollTo(0, 0); document.querySelector('#v-' + v + ' h2').focus({ preventScroll: true }); }
     try { if (location.hash.slice(1) !== v) history[quiet ? 'replaceState' : 'pushState'](null, '', location.pathname + location.search + '#' + v); } catch (e) {}
   }
@@ -174,8 +226,8 @@
   $('pay').addEventListener('click', function () {
     if (!S.ok) { err(true); $('c-ok').focus({ preventScroll: true }); return; }
     if (!LIVE) { $('card').showModal(); return; }
-    var b = $('pay'), ref = code(), l = payLink(); b.disabled = true; $('e-ok').textContent = l ? 'Taking you to Stripe...' : 'Sending...'; S.ref = ref; save();
-    post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () {
+    var b = $('pay'), ref = code(), l = payLink(); b.disabled = true; $('e-ok').textContent = FILES.length && !S.got ? 'Sending your files...' : l ? 'Taking you to Stripe...' : 'Sending...'; S.ref = ref; save();
+    post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () { return sending; }).then(function () {
       if (l) { location.href = l + (l.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref + '&prefilled_email=' + encodeURIComponent(S.f.mail); return; }
       b.disabled = false; $('w-r').dataset.owe = 1; show('welcome'); $('w-r').textContent = taxed() ? 'Nothing is charged yet. Joe will email your invoice with the Massachusetts sales tax on it.' : 'Nothing is charged yet. Joe will text you a secure link to pay.';
     }).catch(function () { b.disabled = false; $('order').classList.add('no'); $('e-ok').textContent = 'That didn\'t send. Call or text 774-266-3739.'; });
@@ -183,14 +235,13 @@
   $('nope').addEventListener('click', function () { $('card').close(); });
   $('paid').addEventListener('click', function () { $('card').close(); show('welcome'); });
 
-  /* ---- after paying: their logo and photos ---- */
-  var pics = [];
+  /* ---- after paying: anything else they want to send ---- */
   $('pics').addEventListener('change', function (e) {
-    var fs = [].filter.call(e.target.files, function (f) { return /^image\//.test(f.type); }).slice(0, 5); e.target.value = ''; if (!fs.length) return; $('w-c').textContent = 'Adding...';
-    Promise.all(fs.map(function (f) { return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok({ name: f.name, type: f.type, size: f.size, url: r.result }); }; r.onerror = function () { ok(null); }; r.readAsDataURL(f); }); })).then(function (a) {
-      a = a.filter(Boolean); pics = a.map(function (x) { return x.url; }).concat(pics); shown(); var done = function () { $('w-c').textContent = pics.length === 1 ? 'Got it. Add more any time.' : 'Got ' + pics.length + '. Add more any time.'; }, sorry = function () { $('w-c').textContent = 'That didn\'t send. Email them to joe@gethexara.com.'; };
-      if (!LIVE) return done(); if (a.reduce(function (n, x) { return n + x.size; }, 0) > 10485760) { $('w-c').textContent = 'Those are over 10MB. Email them to joe@gethexara.com.'; return; }
-      var d = letter('PHOTOS for order', S.ref); d.files = a.map(function (x) { return { name: x.name, type: x.type, data: x.url.split(',')[1] || '' }; }); d.quote.files = a.map(function (x) { return x.name; }).join(', '); post(d).then(done, sorry);
+    var l = [].slice.call(e.target.files, 0, MOST); e.target.value = ''; if (!l.length) return; $('w-c').textContent = 'Adding...';
+    take(l).then(function (r) {
+      var sorry = 'That didn\'t send. Email them to joe@gethexara.com.'; if (!r.files.length) { $('w-c').textContent = r.bad || sorry; return; }
+      if (r.files.reduce(function (n, x) { return n + x.size; }, 0) > ROOM * 2) { $('w-c').textContent = 'Those are too big to send here. Email them to joe@gethexara.com.'; return; }
+      FILES = r.files.concat(FILES); mail(r.files, 'FILES for order').then(function () { S.got = (S.got || 0) + r.files.length; save(); shown(); $('w-c').textContent = r.files.length === 1 ? 'Got it. Add more any time.' : 'Got ' + r.files.length + '. Add more any time.'; }, function () { $('w-c').textContent = sorry; });
     });
   });
 
@@ -199,5 +250,6 @@
   if (!LIVE && !S.f.name) { S.f = Object.assign({}, DEMO); var sm = SAMPLE[site()]; if (sm) { S.f.biz = sm[0]; S.f.what = sm[1]; } if (S.k === 'rent') S.f.state = 'RI'; if (S.k === 'front') S.f.web = 'northlineroofing.com'; }
   F.forEach(function (k) { if (S.f[k]) $('c-' + k).value = S.f[k]; }); if (S.f.state) $('c-state').value = S.f.state;
   $('row-state').hidden = S.k !== 'rent'; $('web-s').textContent = S.k === 'front' ? '' : 'if you have one'; if (S.k === 'rent') { $('l-look').textContent = 'Make it look like yours.'; $('p-look').textContent = 'Your logo comes after you pay. For now, just the colors.'; }
+  if (!web()) { $('fu-want').appendChild($('fu')); $('fu-t').textContent = 'Your logo and price list'; $('fu-s').textContent = 'It helps us word the texts. A photo or a PDF is fine.'; } if (S.k === 'rent') { $('fu-t').textContent = 'Your logo and house photos'; $('fu-s').textContent = 'Phone pictures are fine. A list of your units works too.'; $('p-look').textContent = 'Add your logo if you have it, then pick the colors.'; }
   save(); show(q.get('paid') ? 'welcome' : location.hash.slice(1) || 'business', true);
 })();

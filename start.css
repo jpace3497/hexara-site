@@ -132,3 +132,14 @@ dialog::backdrop{background:rgba(15,20,18,.62)}dialog h3{font-size:1.5rem;margin
   .sum{padding:22px 20px 24px;border-radius:28px}.sum h3{font-size:1.5rem}.heard{margin-top:18px;padding:16px 18px 18px;border-radius:22px}.heard dl{grid-template-columns:76px minmax(0,1fr);gap:6px 12px}}
 @media (max-width:374px){.wp .pl-ph{width:270px;margin-left:-135px}.do>*{grid-template-columns:minmax(0,1fr)}.do i{grid-column:1;grid-row:auto;margin-top:10px}.c{font-size:.9rem}.col{font-size:.92rem;gap:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* their files */
+.fu legend b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.fu em{padding:4px 11px;border-radius:99px;background:#D8FF5A;color:#0F1412;font:650 .84rem/1.2 "Instrument Sans",Archivo,sans-serif;letter-spacing:0}
+.dz{position:relative;display:flex;align-items:center;gap:15px;min-height:84px;padding:14px 20px;border:1.500px dashed #9AA59D;border-radius:20px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.dz:hover,.dz.over{border-color:#0F1412;background:#F3F8E4}.dz:focus-within{outline:3px solid #1F7A5C;outline-offset:3px}
+.dz input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.dz i{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#EDF1EA}.dz i svg{width:24px;height:24px}
+.dz b{display:block;font-weight:650;font-size:1.08rem}.dz small{display:block;color:var(--soft);font-size:.95rem}
+.fll{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}.fll:empty{display:none}
+.fll li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:13px;padding:7px 6px 7px 7px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.fll i{display:grid;place-items:center;width:52px;height:52px;border-radius:11px;overflow:hidden;background:#EDF1EA;color:#3E4843;font:700 .8rem/1 "Instrument Sans",Archivo,sans-serif}.fll img{width:100%;height:100%;object-fit:cover}
+.fll span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fll button{min-height:44px;padding:0 13px;border:0;background:none;color:var(--soft);font:600 .95rem/1 "Instrument Sans",Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

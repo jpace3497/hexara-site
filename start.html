@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://hexara.net/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="plans.css?v=4b7095fc">
-<link rel="stylesheet" href="start.css?v=73dd52b6">
+<link rel="stylesheet" href="start.css?v=1f59c500">
 </head>
 <body>
 <h1 class="vh">Get started with Hexara</h1>
@@ -38,7 +38,7 @@
     <form id="f-want" novalidate>
       <h2 id="h-want" tabindex="-1">What do you want out of it?</h2>
       <p class="lead">The more we know now, the less we have to change later.</p>
-      <div class="gs"><div class="gs" id="ask" style="margin:0"></div><div class="f"><label for="c-notes">Anything else we should know? <small>optional</small></label><span class="er" id="e-notes" aria-live="polite"></span><textarea id="c-notes"  aria-describedby="e-notes"></textarea></div></div>
+      <div class="gs"><div class="gs" id="ask" style="margin:0"></div><div id="fu-want"></div><div class="f"><label for="c-notes">Anything else we should know? <small>optional</small></label><span class="er" id="e-notes" aria-live="polite"></span><textarea id="c-notes"  aria-describedby="e-notes"></textarea></div></div>
       <div class="act"><button class="btn" type="submit">Next</button><button type="button" class="bk" data-back>Back</button></div>
     </form>
     <aside class="sum mini" aria-label="Your plan"><h3><span data-t></span><a href="./#price" data-change>Change</a></h3><p class="sb" data-b></p><dl><dt class="l" data-k></dt><dd class="l">$0</dd><dt class="now">Due today<small data-then></small></dt><dd class="now" data-due></dd></dl></aside>
@@ -50,7 +50,7 @@
     <form id="f-look" novalidate>
       <h2 id="l-look" tabindex="-1">Pick a look.</h2>
       <p class="lead" id="p-look">Your name is already on them. Tap the one that feels like you.</p>
-      <div class="gs"><fieldset class="g" aria-label="Pick a look"><span class="er" id="e-style" aria-live="polite" style="display:block;margin:0 0 8px;text-align:left"></span><div class="stys" id="stys"></div></fieldset><fieldset class="g"><legend><span><b>Any colors?</b></span><span class="er" id="e-color" aria-live="polite"></span></legend><div class="cols" id="cols"></div></fieldset><div class="f"><label for="c-like">A website you like <small>optional, any business</small></label><span class="er" id="e-like" aria-live="polite"></span><input id="c-like" inputmode="url" aria-describedby="e-like"></div><div class="f"><label for="c-avoid">Anything you don't want? <small>optional</small></label><span class="er" id="e-avoid" aria-live="polite"></span><input id="c-avoid"  aria-describedby="e-avoid"></div></div>
+      <div class="gs"><div id="fu-look"><fieldset class="g fu" id="fu"><legend><span><b><span id="fu-t">Your logo and photos</span> <em>Recommended</em></b><small id="fu-s">Phone pictures are fine. A menu, a price list or a PDF works too.</small></span></legend><label class="dz" id="dz"><input type="file" id="files" multiple accept="image/*,.heic,.heif,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx"><i aria-hidden="true"><svg class="pl-ic" viewBox="0 0 24 24"><path d="M12 16V4.500M7 9l5-5 5 5M4.500 15v3a2.500 2.500 0 0 0 2.500 2.500h10a2.500 2.500 0 0 0 2.500-2.500v-3"/></svg></i><span><b>Add files</b><small>Pictures, PDFs or documents</small></span></label><ul class="fll" id="fll"></ul><p class="hint" id="fu-n" role="status">Nothing handy? You can send them after you order.</p></fieldset></div><fieldset class="g" aria-label="Pick a look"><span class="er" id="e-style" aria-live="polite" style="display:block;margin:0 0 8px;text-align:left"></span><div class="stys" id="stys"></div></fieldset><fieldset class="g"><legend><span><b>Any colors?</b></span><span class="er" id="e-color" aria-live="polite"></span></legend><div class="cols" id="cols"></div></fieldset><div class="f"><label for="c-like">A website you like <small>optional, any business</small></label><span class="er" id="e-like" aria-live="polite"></span><input id="c-like" inputmode="url" aria-describedby="e-like"></div><div class="f"><label for="c-avoid">Anything you don't want? <small>optional</small></label><span class="er" id="e-avoid" aria-live="polite"></span><input id="c-avoid"  aria-describedby="e-avoid"></div></div>
       <div class="act"><button class="btn" type="submit">See what happens next</button><button type="button" class="bk" data-back>Back</button></div>
     </form>
     <aside class="sum mini" aria-label="Your plan"><h3><span data-t></span><a href="./#price" data-change>Change</a></h3><p class="sb" data-b></p><dl><dt class="l" data-k></dt><dd class="l">$0</dd><dt class="now">Due today<small data-then></small></dt><dd class="now" data-due></dd></dl></aside>
@@ -84,7 +84,7 @@
       <h2 id="h-w" tabindex="-1">You're in, <span id="w-n"></span>.</h2>
       <p><span id="w-b"></span> <b id="w-d"></b>. <span id="w-r"></span></p>
       <div class="do">
-        <label id="w-p"><input type="file" accept="image/*" multiple id="pics"><b>Send your logo and photos</b><span id="w-c" role="status">Phone pictures are fine.</span><i class="btn">Add photos</i></label>
+        <label id="w-p"><input type="file" accept="image/*,.heic,.heif,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx" multiple id="pics"><b id="w-l">Send your logo and photos</b><span id="w-c" role="status">Phone pictures are fine.</span><i class="btn">Add files</i></label>
         <a href="./#call"><b>Pick a time to talk</b><span id="w-k"></span><i class="btn">See times</i></a>
       </div>
     </div>
@@ -98,6 +98,6 @@
 </main>
 <footer class="ft"><div class="in"><span>&copy; 2026 Hexara, North Attleboro, MA</span><span><a href="mailto:joe@gethexara.com">joe@gethexara.com</a></span></div></footer>
 <script defer src="plans.js?v=a8fa5bd3"></script>
-<script defer src="start.js?v=ebe5c390"></script>
+<script defer src="start.js?v=d0827c25"></script>
 </body>
 </html>
