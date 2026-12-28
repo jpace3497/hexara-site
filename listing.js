@@ -49,7 +49,7 @@
   function url(p) { return (name ? site(name) + '.com' : S.url) + (p ? '/' + p : ''); }
   function made(t) { live.push(t); if (name) t.brand(name); return t; }
   function gone(t) { live = live.filter(function (x) { return x !== t; }); t.end(); }
-  if (S) { hero(); tour(); }
+  if (S) { hero(); tour(); zoom(); }
   function hero() {
     var box = $('scene'), dw = $('ex-d'), pw = $('ex-m'), bar = $('t-url'), note = $('note'), tabs = all('.pgs button'), on = [], seen = false, seq = 0, nt, was;
     function small() { return !dw.offsetParent; }
@@ -69,6 +69,24 @@
     new IntersectionObserver(function (e) { seen = e[0].isIntersecting; on.forEach(function (t) { t.see(seen); }); }, { threshold: .12 }).observe(box);
     var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (small() !== was) build(); }, 260); });
     build(); window.HXL = { on: function () { return on; }, live: function () { return live; } };
+  }
+  /* enlarge: the same website, as big as the screen allows, with their name on it */
+  function zoom() {
+    var dl = $('zm'), v = $('z-v'), bar = $('z-url'), tabs = all('.zm-g button'), Z = null, from = null; if (!dl || !dl.showModal) { all('[data-zoom],.nm .btn').forEach(function (b) { b.hidden = true; }); return; }
+    function mark(i) { tabs.forEach(function (b, n) { b.setAttribute('aria-pressed', (n === i) + ''); }); bar.textContent = url(tabs[i].dataset.u); }
+    function rest(on) { HXL.live().forEach(function (t) { if (t !== Z) t.see(on); }); }
+    function open(i, b) {
+      if (Z) return; from = b; D.body.style.setProperty('--sb', innerWidth - D.documentElement.clientWidth + 'px'); D.documentElement.classList.add('zmd'); dl.showModal(); rest(false); dl.scrollTop = 0;
+      var t = Z = made(HX.mount(v, K, matchMedia('(max-width:760px)').matches, function () {}, true)); t.onsec = mark; t.go(i, true); mark(i); t.see(true);
+      t.ready.then(function () { if (Z !== t) return; void t.el.offsetWidth; t.el.classList.add('live'); t.one(i, true); });
+    }
+    function done() { D.documentElement.classList.remove('zmd'); if (Z) { gone(Z); Z = null; } v.textContent = ''; rest(true); if (from) from.focus({ preventScroll: true }); dispatchEvent(new Event('scroll')); }
+    function at() { var n = 0; all('.pgs button').forEach(function (b, i) { if (b.getAttribute('aria-pressed') === 'true') n = i; }); return n; }
+    all('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { var h = b.classList.contains('tz') ? all('.tr-t li').indexOf(D.querySelector('.tr-t li.here')) : at(); open(Math.max(0, h), b); }); });
+    window.HXZ = open; dl.addEventListener('close', done); $('zx').addEventListener('click', function () { dl.close(); });
+    dl.addEventListener('click', function (e) { if (e.target === dl || e.target.classList.contains('zm-i')) dl.close(); });
+    ['wheel', 'touchmove'].forEach(function (n) { dl.addEventListener(n, function (e) { if (dl.scrollHeight <= dl.clientHeight + 1 && e.cancelable) e.preventDefault(); }, { passive: false }); });
+    tabs.forEach(function (b, i) { b.addEventListener('click', function () { if (Z) { mark(i); Z.one(i); } }); });
   }
   /* look inside: on a computer one window turns its pages as they scroll, on a phone each page has its own */
   function tour() {
@@ -94,9 +112,10 @@
   }
 
   /* ---- their own name on it ---- */
-  var nm = $('nm');
-  function call(v) { name = v.replace(/\s+/g, ' ').trim(); live.forEach(function (t) { t.brand(name); }); all('[data-ini]').forEach(function (e) { e.textContent = (name || (S ? S.name : e.dataset.ini)).charAt(0).toUpperCase(); }); if (S) { var n = all('.pgs [aria-pressed=true]')[0]; $('t-url').textContent = url(n && n.dataset.u); var o = all('.tr-t li.here')[0]; $('tr-url').textContent = url(o && o.dataset.u); } try { sessionStorage.setItem('hx-name', name); } catch (e) {} }
-  if (nm) { nm.addEventListener('input', function () { call(nm.value); }); nm.form.addEventListener('submit', function (e) { e.preventDefault(); nm.blur(); }); try { var was = sessionStorage.getItem('hx-name'); if (was) { nm.value = was; call(was); } } catch (e) {} }
+  var nm = $('nm'), n2 = $('nm2');
+  function call(v) { name = v.replace(/\s+/g, ' ').trim(); live.forEach(function (t) { t.brand(name); }); all('[data-ini]').forEach(function (e) { e.textContent = (name || (S ? S.name : e.dataset.ini)).charAt(0).toUpperCase(); }); if (S) { var n = all('.pgs [aria-pressed=true]')[0]; $('t-url').textContent = url(n && n.dataset.u); var o = all('.tr-t li.here')[0]; $('tr-url').textContent = url(o && o.dataset.u); var z = all('.zm-g [aria-pressed=true]')[0]; $('z-url').textContent = url(z && z.dataset.u); } try { sessionStorage.setItem('hx-name', name); } catch (e) {} }
+  if (nm) { nm.addEventListener('input', function () { call(nm.value); if (n2) n2.value = nm.value; }); if (n2) { n2.addEventListener('input', function () { nm.value = n2.value; call(n2.value); }); n2.addEventListener('keydown', function (e) { if (e.key === 'Enter') n2.blur(); }); }
+    nm.form.addEventListener('submit', function (e) { e.preventDefault(); nm.blur(); if (window.HXZ) HXZ(0, nm.form.querySelector('.btn')); }); try { var was = sessionStorage.getItem('hx-name'); if (was) { nm.value = was; if (n2) n2.value = was; call(was); } } catch (e) {} }
 
   /* ---- the bar with the price, once the box is out of sight ---- */
   var bar = $('bar'), buy = $('buy'), foot = D.querySelector('.ft') || D.querySelector('footer'), end = $('buy2');
