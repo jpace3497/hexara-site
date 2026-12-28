@@ -319,8 +319,8 @@ if(!box||!tabs)return;
 var ORDER=Object.keys(S).filter(function(k){return tabs.querySelector('[data-t='+k+']');}); /* a page can show just one */
 var dw=document.getElementById('ex-d'),pw=document.getElementById('ex-m'),url=document.getElementById('t-url'),note=document.getElementById('note'),dots=document.getElementById('ex-dots'),cur=null,auto=!reduce,seen=false,on={d:null,p:null},seq=0,nt;
 function small(){return !dw.offsetParent;}
-var ba=document.getElementById('buy-a'),bb=document.getElementById('buy-b'),PG={roof:'roofing',barber:'barbershop',yard:'landscaping',remodel:'remodeling'}; /* the two buttons under the homepage demo follow the website that's showing */
-function mark(k){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.t===k)+'');});if(ba&&PG[k]){ba.href='start.html?plan=basic&site='+k;bb.href='marketplace-'+PG[k]+'-website.html';}}
+var ba=document.getElementById('buy-a'),PG={roof:'roofing',barber:'barbershop',yard:'landscaping',remodel:'remodeling'}; /* the button under the homepage demo opens the full page of the website that's showing */
+function mark(k){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.t===k)+'');});if(ba&&PG[k]){ba.href='marketplace-'+PG[k]+'-website.html';}}
 function toast(d,a,b){clearTimeout(nt);note.classList.remove('up');document.getElementById('n-ini').textContent=d.name.charAt(0);document.getElementById('n-app').textContent=d.name;document.getElementById('n-title').textContent=a;document.getElementById('n-sub').textContent=b;note.dataset.t=cur;void note.offsetWidth;note.classList.add('up');nt=setTimeout(function(){note.classList.remove('up');},5200);}
 function show(k,user){
   if(user)auto=false;if(k===cur&&user){return;}
