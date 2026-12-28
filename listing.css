@@ -61,6 +61,7 @@
 .ad input:checked+i{background:var(--lime);border-color:#9DC416}.ad input:checked+i svg{stroke-dashoffset:0}
 .ad input:focus-visible+i{outline:3px solid #5B7A00;outline-offset:2px}
 .ad b{display:block;font-weight:680;line-height:1.3}.ad small{display:block;margin-top:2px;color:var(--soft);font-size:.92rem;line-height:1.4}
+.ad-l{position:relative;z-index:1;display:inline-block;margin-top:3px;padding:4px 0;font-size:.95rem;font-weight:650;line-height:1.3;text-underline-offset:3px}.ad-l:hover{color:#4A6B12}
 .ad em{font-style:normal;font-weight:650;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ad-s{padding-top:12px;font-size:.95rem;line-height:1.4;color:#4A6B12;font-weight:600}
 .lk .it-b>.btn.lime{margin-top:18px}

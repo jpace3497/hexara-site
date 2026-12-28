@@ -1,7 +1,7 @@
 /* Plans and prices. Change a price here and in the page text, and the checkout and the Marketplace follow. m: paying monthly. y: a month when the year is paid at once. */
 window.HXP = {
   basic: { n: 'Basic', m: 179, y: 143, s: 'Your website, built and looked after' },
-  growth: { n: 'Growth', m: 299, y: 239, s: 'Basic, plus we get you found on Google' },
+  growth: { n: 'Growth', m: 299, y: 239, s: 'Basic, plus SEO every week' },
   autopilot: { n: 'Autopilot', m: 399, y: 319, s: 'Growth, plus we catch the calls you miss' },
   front: { n: 'Front Desk', m: 149, y: 119, s: 'For the website you already have' },
   rent: { n: 'Custom Rent Platform', m: 249, y: 199, s: 'Rent app and website for property managers' },
@@ -12,7 +12,7 @@ window.HXP = {
 };
 /* What they can add to a website. Google and Front Desk together cost less, which is what makes Growth and Autopilot add up. */
 window.HXA = {
-  google: { n: 'Found on Google', m: 120, y: 96 },
+  google: { n: 'Weekly SEO', m: 120, y: 96 },
   front: { n: 'Front Desk', m: 149, y: 119 },
   book: { n: 'Booking built in', m: 70, y: 56 },
   both: { m: -49, y: -39 }

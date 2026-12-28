@@ -54,7 +54,7 @@
   var SHOP = { roof: 'Roofing website', yard: 'Landscaping website', remodel: 'Remodeling website', barber: 'Barbershop website' };
   /* what we call the order: the website they picked, or the plan */
   function title() { return SHOP[S.site] || HXP[S.k].n; }
-  function about() { if (S.x.length) return 'With ' + (S.site === 'barber' && S.k === 'hair' ? ['the booking built in'] : []).concat(S.x.map(function (a) { return HXA[a].n; })).join(', ').replace(/, ([^,]*)$/, ' and $1'); return !SHOP[S.site] ? HXP[S.k].s : S.k === 'growth' ? 'With Found on Google' : S.k === 'autopilot' ? 'With Found on Google and Front Desk' : S.k === 'hair' ? 'With the booking built in' : 'With your name, photos and prices on it'; }
+  function about() { if (S.x.length) return 'With ' + (S.site === 'barber' && S.k === 'hair' ? ['the booking built in'] : []).concat(S.x.map(function (a) { return HXA[a].n; })).join(', ').replace(/, ([^,]*)$/, ' and $1'); return !SHOP[S.site] ? HXP[S.k].s : S.k === 'growth' ? 'With Weekly SEO' : S.k === 'autopilot' ? 'With Weekly SEO and Front Desk' : S.k === 'hair' ? 'With the booking built in' : 'With your name, photos and prices on it'; }
   function order() { return title() + (S.k === 'growth' || S.k === 'autopilot' ? SHOP[S.site] ? ' (' + HXP[S.k].n + ')' : '' : '') + S.x.map(function (a) { return ' + ' + HXA[a].n; }).join(''); }
   var CHAIN = ['basic', 'growth', 'autopilot'];
   function site() { return S.site || (LOOK_OF[S.k] ? S.k : ''); }
@@ -169,7 +169,7 @@
     put('[data-t]', title()); put('[data-b]', about()); put('[data-k]', web() ? 'To build your website' : 'To set it up'); put('[data-then]', S.y ? 'covers 12 months' : 'then ' + usd(pm) + ' a month'); all('[data-due]').forEach(function (e) { HXU.roll(e, due); });
     all('[data-change]').forEach(function (a) { a.href = ASK[k] && web() || S.site ? 'marketplace.html' : './#price'; });
     $('tg-u').hidden = !can; $('up').checked = !!S.up; $('yy').checked = !!S.y;
-    if (can) { var nx = CHAIN[i + 1]; $('ub').textContent = i ? (bk ? 'Booking comes with Autopilot' : 'Catch the calls you miss too') : 'Get found on Google too'; $('us').innerHTML = '<u>+' + usd(S.fd && nx !== 'growth' || S.x.length && !S.up ? HXU.mo('autopilot', S.y) - HXU.sum('basic', ['front'], S.y) : HXU.mo(nx, S.y) - HXU.mo(b, S.y)) + ' a month</u>, ' + (S.site ? i ? 'texts them back in seconds' : 'weekly work to move you up' : i && bk ? 'missed calls too' : 'makes it ' + HXP[nx].n); }
+    if (can) { var nx = CHAIN[i + 1]; $('ub').textContent = i ? (bk ? 'Booking comes with Autopilot' : 'Catch the calls you miss too') : 'Add SEO every week'; $('us').innerHTML = '<u>+' + usd(S.fd && nx !== 'growth' || S.x.length && !S.up ? HXU.mo('autopilot', S.y) - HXU.sum('basic', ['front'], S.y) : HXU.mo(nx, S.y) - HXU.mo(b, S.y)) + ' a month</u>, ' + (S.site ? i ? 'texts them back in seconds' : 'weekly work to move you up' : i && bk ? 'missed calls too' : 'makes it ' + HXP[nx].n); }
     extras();
     $('ys').textContent = (S.y ? 'You save ' : 'Save ') + usd((per(0) - per(1)) * 12);
     var work = k === 'growth' || k === 'autopilot' || S.x.indexOf('google') > -1, keep = { growth: 'A new page every month and Google work every week.', autopilot: 'Google work every week, and missed calls get a text back.', front: 'Missed calls get a text back and finished jobs ask for a review.' }[k] || 'We host it, keep it running and make your updates.';

@@ -8,7 +8,7 @@
   D.documentElement.classList.add('js');
 
   /* ---- the price, with whatever they added ---- */
-  var adds = [], ORDER = ['book', 'google', 'front'];
+  var ORDER = ['book', 'google', 'front'], asked = (new URLSearchParams(location.search).get('add') || '').split(','), adds = ORDER.filter(function (a) { return asked.indexOf(a) > -1 && D.querySelector('.ad input[value=' + a + ']'); });
   function yr() { return D.body.classList.contains('pl-yr'); }
   function link() { var p = U.as(PLAN, adds), y = yr(); return 'start.html?plan=' + p[0] + (PLAN === 'basic' || p[0] !== PLAN ? '&site=' + K : '') + (p[1].length ? '&add=' + p[1].join(',') : '') + (y ? '&pay=year' : ''); }
   function price() {
