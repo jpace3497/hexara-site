@@ -1,8 +1,8 @@
 /* The checkout. Loads after plans.js, which holds the prices. */
 (function () {
   'use strict';
-  /* Paste each Stripe payment link here to take cards: [paid monthly, paid for the year]. While one is empty, the order goes to Joe and nothing is charged. */
-  var PAY = { basic: ['', ''], growth: ['', ''], autopilot: ['', ''], front: ['', ''], site: ['', ''] };
+  /* Stripe payment links: [paid monthly, paid for the year]. If one is emptied, the order goes to Joe and nothing is charged. */
+  var PAY = { basic: ['https://buy.stripe.com/9B69AT57085I2Kx5cK0Fi07', 'https://buy.stripe.com/4gM8wPbvo1Hkbh3eNk0Fi08'], growth: ['https://buy.stripe.com/bJe7sLeHAdq2gBn7kS0Fi09', 'https://buy.stripe.com/6oUcN5ark4Tw70NbB80Fi0a'], autopilot: ['https://buy.stripe.com/dRm3cv7f81Hkcl70Wu0Fi0b', 'https://buy.stripe.com/aFadR942W71E3OBcFc0Fi0c'], front: ['https://buy.stripe.com/3cI28r2YS99MdpbeNk0Fi0d', 'https://buy.stripe.com/fZu4gz2YSclY98V8oW0Fi0e'], site: ['https://buy.stripe.com/8x2fZhbvo0Dg3OB34C0Fi0f', 'https://buy.stripe.com/eVq4gz7f8clY3OBcFc0Fi0g'], rent: ['https://buy.stripe.com/28EdR9dDw4Tw3OBcFc0Fi0h', 'https://buy.stripe.com/6oUdR92YSgCecl748G0Fi0i'] };
   /* Massachusetts sales tax on the rent platform. Until ready, a Massachusetts order gets an invoice with the tax on it. */
   var TAX = { ready: false, rate: .0625 };
   var LIVE = /(^|\.)hexara\.net$/.test(location.hostname);
