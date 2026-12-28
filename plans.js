@@ -5,10 +5,10 @@ window.HXP = {
   autopilot: { n: 'Autopilot', m: 399, y: 319, s: 'Growth, plus we catch the calls you miss' },
   front: { n: 'Front Desk', m: 149, y: 119, s: 'For the website you already have' },
   rent: { n: 'Custom Rent Platform', m: 249, y: 199, s: 'Rent app and website for property managers' },
-  food: { n: 'Restaurant ordering', m: 249, y: 199, s: 'Your menu, orders and pickup times' },
-  hair: { n: 'Salon booking', m: 249, y: 199, s: 'Stylists, open chairs and reminders' },
-  gym: { n: 'Gym memberships', m: 249, y: 199, s: 'Classes, members and monthly payments' },
-  car: { n: 'Detailing bookings', m: 249, y: 199, s: 'Packages, booking and pickup texts' }
+  food: { n: 'Restaurant website', m: 249, y: 199, s: 'Your menu, orders and pickup times' },
+  hair: { n: 'Salon website', m: 249, y: 199, s: 'Stylists, open chairs and reminders' },
+  gym: { n: 'Gym website', m: 249, y: 199, s: 'Classes, members and monthly payments' },
+  car: { n: 'Car detailing website', m: 249, y: 199, s: 'Packages, booking and pickup texts' }
 };
 window.HXU = {
   usd: function (n) { return '$' + Math.round(n).toLocaleString('en-US'); },
@@ -37,7 +37,7 @@ window.HXU = {
     $('pl-tk').innerHTML = rows[p].querySelector('.pl-tick').innerHTML;
     $('pl-go').textContent = 'Start with ' + HXP[k].n; $('pl-go').href = $('pl-go2').href = link(k); $('pl-fdl').href = link('front');
     $('pl-f1').textContent = usd(U.due(k, y)) + (y ? ' today for the whole year.' : ' today, then monthly for 12 months.');
-    $('pl-f2').textContent = y ? 'Leave within 30 days and get 11 months back.' : 'Leave within 30 days and owe nothing more.';
+    $('pl-f2').textContent = 'Most websites are live in about two weeks.';
     $('pl-qm').textContent = usd(U.mo(k, y)) + ' a month'; $('pl-qn').textContent = HXP[k].n + (y ? ', ' + usd(U.due(k, 1)) + ' today' : ', $0 to build');
     /* if they'd rather talk, the call form tells Joe which plan they were looking at */
     if (touched) window.HXQ = { picked: true, summary: 'Looking at ' + HXP[k].n + (y ? ', paid for the year' : ', paid monthly'), range: '', start: '—', deposit: '—', monthly: y ? usd(U.due(k, 1)) + ' for the year' : usd(HXP[k].m) + '/mo', lines: HXP[k].n + ': ' + (y ? usd(U.due(k, 1)) + '/yr' : usd(HXP[k].m) + '/mo') };

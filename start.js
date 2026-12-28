@@ -169,7 +169,7 @@
     if (FILES.length || S.got) H.push(['Files', (FILES.length || S.got) + (FILES.length ? ' added' : ' sent')]);
     $('heard').innerHTML = H.map(function (h) { return '<dt>' + h[0] + '</dt><dd>' + esc(h[1]) + '</dd>'; }).join('');
     $('ok-t').innerHTML = (S.y ? 'I agree to pay ' + usd(due) + ' today for 12 months. It renews each year until I cancel.' : k === 'front' ? 'I agree to pay ' + usd(p.m) + ' a month. I can cancel any month.' : 'I agree to pay ' + usd(p.m) + ' a month for 12 months (' + usd(p.m * 12) + '). After that it\'s month to month.') + ' <a href="plan-terms.html" target="_blank" rel="noopener">Terms</a>';
-    $('f3').textContent = S.y ? 'Leave within 30 days and get 11 months back.' : k === 'front' ? 'Cancel any month.' : 'Leave within 30 days and owe nothing more.';
+    $('f3').textContent = 'We start on it the day you order.';
     $('c-ok').checked = S.ok; $('pay').textContent = !LIVE || payLink() ? 'Pay ' + usd(due) : 'Place my order'; $('cd').textContent = usd(due); err(false);
     /* after paying */
     var biz = (S.f.biz || '').trim() || 'Your website'; $('w-n').textContent = first(S.f.name) || 'thank you'; $('w-b').textContent = web() ? biz : 'Front Desk'; $('w-d').textContent = web() ? 'goes live around ' + ld(D[2]) : 'will be on around ' + ld(7);

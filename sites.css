@@ -22,6 +22,9 @@
 .note[data-t=barber] i{background:#8E1F1B;color:#F2E7D3}.note[data-t=yard] i{background:#2F4524;color:#F4E8B8}.note[data-t=remodel] i{background:#0E4A52;color:#fff}
 .ex-dots{display:none}
 .eg{margin-top:0}
+.buy{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:clamp(22px,2.6vw,34px);padding-bottom:clamp(30px,3.6vw,52px);text-align:center}.buy .btn{min-width:178px;min-height:54px}.buy .btn.out{background:none;color:#fff;border-color:rgba(255,255,255,.42)}.buy p{flex:0 0 100%;margin-top:4px;color:rgba(255,255,255,.8);font-size:1.03rem;line-height:1.45}.buy p b{color:#fff;font-weight:650}
+@media (hover:hover){.buy .btn.out:hover{background:none;border-color:#fff}}
+@media (max-width:480px){.buy .btn{flex:1 1 140px;min-width:0;padding-inline:12px}}
 @media (max-width:760px){
  .ex{margin-top:26px}.ex-w{display:none}.ex-r{padding:0}
  .ex-p{position:relative;right:auto;margin:0 auto;width:min(100%,336px);padding:9px;border-radius:52px;box-shadow:0 34px 60px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 1px rgba(0,0,0,.6)}
