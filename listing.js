@@ -1,0 +1,108 @@
+/* A website's own page on the Marketplace. The demo itself is in look-<name>.js, the prices are in plans.js. */
+(function () {
+  'use strict';
+  var D = document, main = D.querySelector('main[data-k]'); if (!main) return;
+  var K = main.dataset.k, PLAN = main.dataset.plan, U = HXU, calm = U.calm.matches, HX = window.HXD, S = HX && HX.S[K];
+  var all = function (q, r) { return [].slice.call((r || D).querySelectorAll(q)); }, $ = function (i) { return D.getElementById(i); };
+  var name = '', live = []; /* every demo that's running, so a typed name reaches all of them */
+  D.documentElement.classList.add('js');
+
+  /* ---- the price, with whatever they added ---- */
+  var adds = [], ORDER = ['book', 'google', 'front'];
+  function yr() { return D.body.classList.contains('pl-yr'); }
+  function link() { var p = U.as(PLAN, adds), y = yr(); return 'start.html?plan=' + p[0] + (PLAN === 'basic' || p[0] !== PLAN ? '&site=' + K : '') + (p[1].length ? '&add=' + p[1].join(',') : '') + (y ? '&pay=year' : ''); }
+  function price() {
+    var y = yr(), t = U.sum(PLAN, adds, y), g = adds.indexOf('google') > -1, f = adds.indexOf('front') > -1;
+    all('[data-sum]').forEach(function (e) { U.roll(e, t); });
+    all('[data-due]').forEach(function (e) { e.textContent = U.usd(y ? t * 12 : t) + (y ? ', for 12 months' : ''); });
+    all('[data-buy]').forEach(function (a) { a.href = link(); });
+    all('[data-plus]').forEach(function (e) { e.textContent = '+' + U.usd(HXA[e.dataset.plus][y ? 'y' : 'm']); });
+    all('[data-save-both]').forEach(function (e) { var s = U.usd(-HXA.both[y ? 'y' : 'm']); e.textContent = g && f ? 'You save ' + s + ' a month with both.' : 'Add both and save ' + s + ' a month.'; });
+    all('.ad input').forEach(function (i) { i.checked = adds.indexOf(i.value) > -1; });
+    all('.sw').forEach(function (b) { b.setAttribute('aria-checked', (adds.indexOf(b.dataset.a) > -1) + ''); });
+    all('.jr-l li[data-a]').forEach(function (l) { l.classList.toggle('off', adds.indexOf(l.dataset.a) < 0); });
+    all('[data-list]').forEach(function (e) { e.textContent = adds.length ? 'Website with ' + adds.map(function (a) { return HXA[a].n; }).join(' and ') : 'Just the website'; });
+    phone();
+  }
+  function flip(a, on) { adds = ORDER.filter(function (x) { return x === a ? on : adds.indexOf(x) > -1; }); price(); }
+  all('.ad input').forEach(function (i) { i.addEventListener('change', function () { flip(i.value, i.checked); }); });
+  all('.sw').forEach(function (b) { b.addEventListener('click', function () { flip(b.dataset.a, adds.indexOf(b.dataset.a) < 0); }); });
+  all('.pl-sw button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(price, 0); }); });
+
+  /* ---- the owner's phone: what lands on it as they read down the list ---- */
+  var steps = all('.jr-l li'), cards = all('.ow-c'), now = -1;
+  function phone() {
+    if (!cards.length) return; var at = 0;
+    for (var i = steps.length - 1; i >= 0; i--) cards.forEach(function (c) { /* a missed call shows up either way: with the text back, or just missed */
+      if (+c.dataset.s !== i) return; var off = steps[i].classList.contains('off'), on = i <= now && off === c.classList.contains('no'); c.classList.toggle('in', on);
+      if (on) { c.style.setProperty('--at', at); if (at > 3) c.setAttribute('data-far', ''); else c.removeAttribute('data-far'); at++; }
+    });
+    var t = steps[Math.max(0, now)]; $('ow-t').textContent = t.dataset.t; $('ow-d').textContent = t.dataset.d;
+  }
+  if (cards.length && 'IntersectionObserver' in window) {
+    var pick = function () { var m = innerHeight * .62, n = 0; steps.forEach(function (l, i) { if (l.getBoundingClientRect().top < m) n = i; }); if (n !== now) { now = n; phone(); } };
+    var watch = false; new IntersectionObserver(function (e) { watch = e[0].isIntersecting; if (watch) pick(); }).observe($('jobs')); addEventListener('scroll', function () { if (watch) requestAnimationFrame(pick); }, { passive: true });
+  }
+
+  /* ---- the demos ---- */
+  function site(n) { return (n || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '') || ''; }
+  function url(p) { return (name ? site(name) + '.com' : S.url) + (p ? '/' + p : ''); }
+  function made(t) { live.push(t); if (name) t.brand(name); return t; }
+  function gone(t) { live = live.filter(function (x) { return x !== t; }); t.end(); }
+  if (S) { hero(); tour(); }
+  function hero() {
+    var box = $('scene'), dw = $('ex-d'), pw = $('ex-m'), bar = $('t-url'), note = $('note'), tabs = all('.pgs button'), on = [], seen = false, seq = 0, nt, was;
+    function small() { return !dw.offsetParent; }
+    function mark(n) { tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', (i === n) + ''); }); bar.textContent = url(tabs[n] && tabs[n].dataset.u); }
+    function toast(d, a, b) { clearTimeout(nt); note.classList.remove('up'); $('n-ini').textContent = (name || d.name).charAt(0).toUpperCase(); $('n-app').textContent = name || d.name; $('n-title').textContent = a; $('n-sub').textContent = b; void note.offsetWidth; note.classList.add('up'); nt = setTimeout(function () { note.classList.remove('up'); }, 5200); }
+    function build() {
+      var id = ++seq, old = on, sm = small(), T = []; was = sm;
+      function next() { if (id === seq) T.forEach(function (t) { t.go(0); t.play(); }); }
+      function add(host, ph, lead) { var t = made(HX.mount(host, K, ph, lead ? next : function () {})); if (lead) { t.onnote = toast; t.onsec = mark; } t.onhand = function () { T.forEach(function (o) { if (o !== t) o.stop(); }); }; t.see(seen); T.push(t); }
+      if (!sm) add(dw, false, true); add(pw, true, sm); on = T;
+      Promise.all(T.map(function (t) { return t.ready; })).then(function () {
+        if (id !== seq) return; T.forEach(function (t) { void t.el.offsetWidth; t.el.classList.add('live'); t.play(); });
+        setTimeout(function () { old.forEach(gone); all('.ex-pre', box).forEach(function (x) { x.remove(); }); }, 900);
+      });
+    }
+    tabs.forEach(function (b, i) { b.addEventListener('click', function () { note.classList.remove('up'); mark(i); on.forEach(function (t) { t.one(i); }); }); });
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; on.forEach(function (t) { t.see(seen); }); }, { threshold: .12 }).observe(box);
+    var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (small() !== was) build(); }, 260); });
+    build(); window.HXL = { on: function () { return on; }, live: function () { return live; } };
+  }
+  /* look inside: on a computer one window turns its pages as they scroll, on a phone each page has its own */
+  function tour() {
+    var li = all('.tr-t li'), host = $('tr-v'), bar = $('tr-url'), T = null, at = -1, seen = false, tm;
+    function wide() { return host.offsetParent !== null; }
+    function set(i) {
+      if (i === at) return; at = i; li.forEach(function (l, n) { l.classList.toggle('here', n === i); }); if (i < 0) return;
+      if (wide()) { bar.textContent = url(li[i].dataset.u); if (T && T.big) T.one(i); return; }
+      clearTimeout(tm); var o = T; T = null; if (o) { o.el.classList.remove('live'); setTimeout(function () { gone(o); }, 500); }
+      tm = setTimeout(function () { /* they stopped here: bring this page to life */
+        var h = li[i].querySelector('.ph-v'), t = made(HX.mount(h, K, true, function () {}, true)); T = t; t.go(i, true); t.see(true); t.ready.then(function () { if (T !== t) return; void t.el.offsetWidth; t.el.classList.add('live'); t.one(i, true); });
+      }, 260);
+    }
+    function pick() {
+      if (wide()) { var m = innerHeight / 2, n = 0; li.forEach(function (l, i) { if (l.getBoundingClientRect().top < m) n = i; }); return set(n); }
+      var best = -1, d = innerHeight * .62; li.forEach(function (l, i) { var r = l.querySelector('.ph').getBoundingClientRect(), c = Math.abs((r.top + r.bottom) / 2 - innerHeight / 2); if (c < d) { d = c; best = i; } }); if (best > -1) set(best);
+    }
+    function start() { if (T || !wide()) return; T = made(HX.mount(host, K, false, function () {}, true)); T.big = true; var t = T; t.go(Math.max(0, at), true); t.see(seen); t.ready.then(function () { if (T !== t) return; void t.el.offsetWidth; t.el.classList.add('live'); t.one(Math.max(0, at), true); }); }
+    var sec = $('inside');
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (T) T.see(seen); if (seen) { start(); pick(); } }, { rootMargin: '120px 0px' }).observe(sec);
+    addEventListener('scroll', function () { if (seen) requestAnimationFrame(pick); }, { passive: true });
+    var was = wide(), rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (wide() !== was) { was = wide(); if (T) { gone(T); T = null; } at = -1; if (seen) { start(); pick(); } } }, 300); });
+  }
+
+  /* ---- their own name on it ---- */
+  var nm = $('nm');
+  function call(v) { name = v.replace(/\s+/g, ' ').trim(); live.forEach(function (t) { t.brand(name); }); all('[data-ini]').forEach(function (e) { e.textContent = (name || (S ? S.name : e.dataset.ini)).charAt(0).toUpperCase(); }); if (S) { var n = all('.pgs [aria-pressed=true]')[0]; $('t-url').textContent = url(n && n.dataset.u); var o = all('.tr-t li.here')[0]; $('tr-url').textContent = url(o && o.dataset.u); } try { sessionStorage.setItem('hx-name', name); } catch (e) {} }
+  if (nm) { nm.addEventListener('input', function () { call(nm.value); }); nm.form.addEventListener('submit', function (e) { e.preventDefault(); nm.blur(); }); try { var was = sessionStorage.getItem('hx-name'); if (was) { nm.value = was; call(was); } } catch (e) {} }
+
+  /* ---- the bar with the price, once the box is out of sight ---- */
+  var bar = $('bar'), buy = $('buy'), foot = D.querySelector('.ft') || D.querySelector('footer'), end = $('buy2');
+  if ('IntersectionObserver' in window) {
+    var above = false, low = false, mid = false, io = new IntersectionObserver(function (a) { a.forEach(function (x) { if (x.target === buy) above = !x.isIntersecting && x.boundingClientRect.top < 0; else if (x.target === foot) low = x.isIntersecting; else mid = x.isIntersecting; }); var s = above && !low && !mid; bar.classList.toggle('show', s); bar.setAttribute('aria-hidden', (!s) + ''); bar.querySelector('a').tabIndex = s ? 0 : -1; }, { rootMargin: '-70px 0px 0px 0px' });
+    [buy, foot, end].forEach(function (e) { if (e) io.observe(e); });
+  }
+  price();
+})();

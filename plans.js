@@ -10,7 +10,18 @@ window.HXP = {
   gym: { n: 'Gym website', m: 249, y: 199, s: 'Classes, members and monthly payments' },
   car: { n: 'Car detailing website', m: 249, y: 199, s: 'Packages, booking and pickup texts' }
 };
+/* What they can add to a website. Google and Front Desk together cost less, which is what makes Growth and Autopilot add up. */
+window.HXA = {
+  google: { n: 'Found on Google', m: 120, y: 96 },
+  front: { n: 'Front Desk', m: 149, y: 119 },
+  book: { n: 'Booking built in', m: 70, y: 56 },
+  both: { m: -49, y: -39 }
+};
 window.HXU = {
+  /* a plan plus what they added, by the month */
+  sum: function (k, a, y) { var f = y ? 'y' : 'm', t = HXP[k][f]; (a || []).forEach(function (x) { t += HXA[x][f]; }); return a && a.indexOf('google') > -1 && a.indexOf('front') > -1 ? t + HXA.both[f] : t; },
+  /* the same thing as a plan, when there is one: a website and Google is Growth */
+  as: function (k, a) { a = a.slice(); if (k === 'basic' && a.indexOf('book') > -1) { k = 'hair'; a.splice(a.indexOf('book'), 1); } if (k === 'basic' && a.indexOf('google') > -1) { if (a.indexOf('front') > -1) return ['autopilot', []]; return ['growth', []]; } return [k, a]; },
   usd: function (n) { return '$' + Math.round(n).toLocaleString('en-US'); },
   mo: function (k, y) { var p = HXP[k]; return y ? p.y : p.m; },
   due: function (k, y) { var p = HXP[k]; return y ? p.y * 12 : p.m; },

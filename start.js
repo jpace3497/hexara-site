@@ -29,6 +29,10 @@
       { k: 'goals', t: 'What do you want it to fix?', s: 'Pick all that fit', many: 1, need: 1, o: ['Late rent', 'Lost repair requests', 'Too many texts', 'No company website', 'Too much paperwork'] }
     ],
     food: made(['Menu with photos', 'Pickup orders', 'Delivery orders', 'Tips', 'Catering requests', 'Table booking', 'Coupons', 'Gift cards'], ['Online orders', 'Fewer order app fees', 'To be found on Google', 'To show off the food', 'Repeat customers', 'Busier slow nights']),
+    roof: made(['Price tool', 'Visit booking', 'Storm message', 'Photos of our jobs', 'Google reviews', 'Map of towns you serve', 'Financing info', 'Job applications'], ['More calls', 'More quote requests', 'Better jobs', 'To be found on Google', 'To show off our work', 'To hire people']),
+    yard: made(['Yard designer', 'Visit booking', 'Weekly mowing sign-up', 'Snow plowing page', 'Before and after photos', 'Google reviews', 'Map of towns you serve', 'Job applications'], ['More calls', 'Bigger jobs', 'Weekly customers', 'To be found on Google', 'Work in the slow months', 'To hire people']),
+    remodel: made(['Week-by-week build', 'Color picker', 'Visit booking', 'Before and after photos', 'Google reviews', 'Map of towns you serve', 'Financing info', 'Job applications'], ['More calls', 'Bigger jobs', 'Better jobs', 'To be found on Google', 'To show off our work', 'To hire people']),
+    barber: made(['Meet the barbers', 'Price list', 'Book button', 'Hours and directions', 'Photos of the cuts', 'Google reviews', 'Gift cards', 'Sell products'], ['Fuller chairs', 'Fewer calls to answer', 'New customers', 'To be found on Google', 'To show off our cuts', 'To hire barbers']),
     hair: made(['Pick a stylist', 'Text reminders', 'Deposits', 'Price list', 'Before and after photos', 'Google reviews', 'Gift cards', 'Sell products'], ['Online bookings', 'Fewer no-shows', 'Fuller chairs', 'To be found on Google', 'To show off our work', 'To hire people']),
     gym: made(['Class schedule', 'Class sign-up', 'Monthly payments', 'Free trial sign-up', 'Trainer pages', 'Waivers', 'Check-in', 'Sell products'], ['New members', 'Fuller classes', 'Easier payments', 'To be found on Google', 'To show off the gym', 'To hire people']),
     car: made(['Packages and prices', 'Pickup texts', 'Deposits', 'Review requests', 'Before and after photos', 'Memberships', 'Map of towns you serve', 'Gift cards'], ['Online bookings', 'Bigger packages sold', 'More reviews', 'To be found on Google', 'To show off our work', 'Repeat customers'])
@@ -41,20 +45,28 @@
   var LOOK_OF = { food: 'food', hair: 'salon', gym: 'gym', car: 'auto', roof: 'roof', yard: 'yard', remodel: 'room', barber: 'barber', rent: 'home' };
 
   /* ---- what they've told us so far, kept in this browser until they're done ---- */
-  var q = new URLSearchParams(location.search), F = ['name', 'biz', 'tel', 'mail', 'what', 'web', 'like', 'avoid', 'notes'], S = { k: 'growth', y: 0, up: 0, site: '', a: {}, f: {}, ok: false, v: 'business' };
+  var q = new URLSearchParams(location.search), F = ['name', 'biz', 'tel', 'mail', 'what', 'web', 'like', 'avoid', 'notes'], S = { k: 'growth', y: 0, up: 0, site: '', x: [], a: {}, f: {}, ok: false, v: 'business' };
   try { var old = JSON.parse(sessionStorage.getItem('hx-start') || 'null'); if (old && old.k) S = Object.assign(S, old, { ok: false }); } catch (e) {}
-  if (HXP[q.get('plan')]) { if (S.k !== q.get('plan')) S.up = 0; S.k = q.get('plan'); S.y = q.get('pay') === 'year' ? 1 : 0; S.site = TRADE[q.get('site')] ? q.get('site') : ''; }
+  if (HXP[q.get('plan')]) { if (S.k !== q.get('plan')) S.up = 0; S.k = q.get('plan'); S.y = q.get('pay') === 'year' ? 1 : 0; S.site = TRADE[q.get('site')] ? q.get('site') : ''; S.x = (q.get('add') || '').split(',').filter(function (a) { return a === 'google' || a === 'front'; }); }
+  if (!S.x || S.k === 'front') S.x = [];
+  function per(y) { return HXU.sum(S.k, S.x, y); }
+  function total() { return S.y ? per(1) * 12 : per(0); }
+  var SHOP = { roof: 'Roofing website', yard: 'Landscaping website', remodel: 'Remodeling website', barber: 'Barbershop website' };
+  /* what we call the order: the website they picked, or the plan */
+  function title() { return SHOP[S.site] || HXP[S.k].n; }
+  function about() { if (S.x.length) return 'With ' + (S.site === 'barber' && S.k === 'hair' ? ['the booking built in'] : []).concat(S.x.map(function (a) { return HXA[a].n; })).join(', ').replace(/, ([^,]*)$/, ' and $1'); return !SHOP[S.site] ? HXP[S.k].s : S.k === 'growth' ? 'With Found on Google' : S.k === 'autopilot' ? 'With Found on Google and Front Desk' : S.k === 'hair' ? 'With the booking built in' : 'With your name, photos and prices on it'; }
+  function order() { return title() + (S.k === 'growth' || S.k === 'autopilot' ? SHOP[S.site] ? ' (' + HXP[S.k].n + ')' : '' : '') + S.x.map(function (a) { return ' + ' + HXA[a].n; }).join(''); }
   var CHAIN = ['basic', 'growth', 'autopilot'];
   function site() { return S.site || (LOOK_OF[S.k] ? S.k : ''); }
   function web() { return S.k !== 'front'; }
-  function base() { return S.up ? CHAIN[CHAIN.indexOf(S.k) - 1] : S.k; }
+  function base() { return S.up ? S.fd ? 'basic' : CHAIN[CHAIN.indexOf(S.k) - 1] : S.k; }
   function steps() { return web() ? ['business', 'want', 'look', 'next'] : ['business', 'want', 'next']; }
   var NAMES = { business: 'Business', want: 'Goals', look: 'Look', next: 'Pay' };
   function save() { try { F.forEach(function (k) { S.f[k] = $('c-' + k).value; }); S.f.state = $('c-state').value; sessionStorage.setItem('hx-start', JSON.stringify(S)); } catch (e) {} }
 
   /* ---- the questions ---- */
   var TICK = '<svg class="pl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.800 4.600 4.700L19 7.500"/></svg>';
-  function groups() { return ASK[S.k] || SITE; }
+  function groups() { return S.site === 'barber' && S.k === 'hair' ? ASK.barber : ASK[S.k] || ASK[S.site] || SITE; }
   function bare(o) { return o.replace(/^[xb]:/, ''); }
   function extra(o) { return o[0] === 'x' && o[1] === ':' || (o.slice(0, 2) === 'b:' && S.k !== 'autopilot'); }
   function ask() {
@@ -149,26 +161,28 @@
   function named(L, k) { var x = L.filter(function (l) { return l[0] === k; })[0]; return x ? x[1] : ''; }
   function plus() { var g = groups().filter(function (x) { return x.k === 'needs'; })[0]; return g ? g.o.filter(function (o) { return extra(o) && (S.a.needs || []).indexOf(bare(o)) > -1; }).map(bare) : []; }
   function taxed() { return S.k === 'rent' && $('c-state').value === 'MA'; }
-  function payLink() { var l = (PAY[S.k] || PAY.site)[S.y]; return taxed() && !TAX.ready ? '' : l; }
+  function payLink() { if (S.x.length) return ''; /* no payment page for a website plus one add-on yet: Joe sends the link */ var l = (PAY[S.k] || PAY.site)[S.y]; return taxed() && !TAX.ready ? '' : l; }
   function err(on) { $('order').classList.toggle('no', on); $('e-ok').textContent = on ? 'Tick the box first.' : !LIVE || payLink() ? 'Your card goes in on Stripe\'s secure page.' : 'Nothing is charged on this page.'; }
   function draw() {
-    var k = S.k, p = HXP[k], due = HXU.due(k, S.y), D = days(), st = steps(), at = st.indexOf(S.v), b = base(), i = CHAIN.indexOf(b), can = i > -1 && i < 2, bk = (S.a.needs || []).indexOf('Online booking') > -1;
+    var k = S.k, p = HXP[k], due = total(), pm = per(0), D = days(), st = steps(), at = st.indexOf(S.v), b = base(), i = CHAIN.indexOf(b), can = i > -1 && i < 2, bk = (S.a.needs || []).indexOf('Online booking') > -1;
     all('.pro').forEach(function (o) { o.innerHTML = st.map(function (x, n) { return '<li' + (n <= at ? ' class="y"' : '') + (n === at ? ' aria-current="step"' : '') + '>' + NAMES[x] + '</li>'; }).join(''); });
-    put('[data-t]', p.n); put('[data-b]', p.s); put('[data-k]', web() ? 'To build your website' : 'To set it up'); put('[data-then]', S.y ? 'covers 12 months' : 'then ' + usd(p.m) + ' a month'); all('[data-due]').forEach(function (e) { HXU.roll(e, due); });
+    put('[data-t]', title()); put('[data-b]', about()); put('[data-k]', web() ? 'To build your website' : 'To set it up'); put('[data-then]', S.y ? 'covers 12 months' : 'then ' + usd(pm) + ' a month'); all('[data-due]').forEach(function (e) { HXU.roll(e, due); });
     all('[data-change]').forEach(function (a) { a.href = ASK[k] && web() || S.site ? 'marketplace.html' : './#price'; });
     $('tg-u').hidden = !can; $('up').checked = !!S.up; $('yy').checked = !!S.y;
-    if (can) { var nx = CHAIN[i + 1]; $('ub').textContent = i ? (bk ? 'Booking comes with Autopilot' : 'Catch the calls you miss too') : 'Get found on Google too'; $('us').innerHTML = '<u>+' + usd(HXU.mo(nx, S.y) - HXU.mo(b, S.y)) + ' a month</u>, ' + (i && bk ? 'missed calls too' : 'makes it ' + HXP[nx].n); }
-    $('ys').textContent = (S.y ? 'You save ' : 'Save ') + usd(HXU.save(k));
-    var work = k === 'growth' || k === 'autopilot', keep = { growth: 'A new page every month and Google work every week.', autopilot: 'Google work every week, and missed calls get a text back.', front: 'Missed calls get a text back and finished jobs ask for a review.' }[k] || 'We host it, keep it running and make your updates.';
+    if (can) { var nx = CHAIN[i + 1]; $('ub').textContent = i ? (bk ? 'Booking comes with Autopilot' : 'Catch the calls you miss too') : 'Get found on Google too'; $('us').innerHTML = '<u>+' + usd(S.fd && nx !== 'growth' || S.x.length && !S.up ? HXU.mo('autopilot', S.y) - HXU.sum('basic', ['front'], S.y) : HXU.mo(nx, S.y) - HXU.mo(b, S.y)) + ' a month</u>, ' + (S.site ? i ? 'texts them back in seconds' : 'weekly work to move you up' : i && bk ? 'missed calls too' : 'makes it ' + HXP[nx].n); }
+    extras();
+    $('ys').textContent = (S.y ? 'You save ' : 'Save ') + usd((per(0) - per(1)) * 12);
+    var work = k === 'growth' || k === 'autopilot' || S.x.indexOf('google') > -1, keep = { growth: 'A new page every month and Google work every week.', autopilot: 'Google work every week, and missed calls get a text back.', front: 'Missed calls get a text back and finished jobs ask for a review.' }[k] || 'We host it, keep it running and make your updates.';
     var L = web() ? [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], FILES.length || S.got ? ['By ' + sd(D[0]), 'You send anything we\'re missing', 'We have what you added already.'] : ['By ' + sd(D[0]), 'You send your logo and photos', 'The page for that opens right after you pay.'], ['Around ' + sd(D[1]), 'You look it over on your phone', 'Tell us what to change. You get two rounds.'], ['Around ' + sd(D[2]), 'Your website goes live', work ? 'The Google work starts the same day.' : 'We connect your web address for you.', 1], ['After that', 'It keeps working for you', keep]]
       : [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], ['This week', 'We set it up with you', 'One call to connect your number, calendar and Google reviews.'], ['Around ' + sd(7), 'Front Desk is on', 'The next call you miss gets a text back.', 1], ['After that', 'It keeps working for you', keep]];
+    if (LIVE && !payLink()) L[0] = ['Today', 'You send us your order', 'Joe texts you a secure link to pay. It\'s ' + usd(due) + (S.y ? ' for the year.' : ' for the first month.')];
     $('tl').innerHTML = L.map(function (x) { return '<li' + (x[3] ? ' class="go"' : '') + '><time>' + x[0] + '</time><div><b>' + x[1] + '</b><p>' + x[2] + '</p></div></li>'; }).join('');
     var X = plus(), H = [[S.k === 'rent' ? 'To fix' : S.k === 'front' ? 'First' : 'You want', list(S.a.goals, 4)]]; if (S.a.units) H.unshift(['Units', S.a.units[0]]); if (S.a.calendar) H.push(['Schedule', list(S.a.calendar, 2)]); if (S.a.answers) H.push(['Phone', list(S.a.answers, 2)]);
     if (web()) { var lk = [S.k === 'rent' ? '' : named(LOOKS, S.a.style), S.a.color === 'any' ? '' : named(COLORS, S.a.color).toLowerCase()].filter(Boolean).join(', '); H.push(['The look', lk || 'You decide']); }
     var nd = (S.a.needs || []).filter(function (o) { return X.indexOf(o) < 0; }); if (nd.length) H.push(['It needs', list(nd, 4)]); X = X.filter(function (o) { return o !== 'Online booking'; }); if (X.length) H.push(['On a call', list(X, 3) + ', priced before we build']);
     if (FILES.length || S.got) H.push(['Files', (FILES.length || S.got) + (FILES.length ? ' added' : ' sent')]);
-    $('heard').innerHTML = H.map(function (h) { return '<dt>' + h[0] + '</dt><dd>' + esc(h[1]) + '</dd>'; }).join('');
-    $('ok-t').innerHTML = (S.y ? 'I agree to pay ' + usd(due) + ' today for 12 months. It renews each year until I cancel.' : k === 'front' ? 'I agree to pay ' + usd(p.m) + ' a month. I can cancel any month.' : 'I agree to pay ' + usd(p.m) + ' a month for 12 months (' + usd(p.m * 12) + '). After that it\'s month to month.') + ' <a href="plan-terms.html" target="_blank" rel="noopener">Terms</a>';
+    $('heard').innerHTML = H.filter(function (h) { return h[1]; }).map(function (h) { return '<dt>' + h[0] + '</dt><dd>' + esc(h[1]) + '</dd>'; }).join('');
+    $('ok-t').innerHTML = (S.y ? 'I agree to pay ' + usd(due) + ' today for 12 months. It renews each year until I cancel.' : k === 'front' ? 'I agree to pay ' + usd(p.m) + ' a month. I can cancel any month.' : 'I agree to pay ' + usd(pm) + ' a month for 12 months (' + usd(pm * 12) + '). After that it\'s month to month.') + ' <a href="plan-terms.html" target="_blank" rel="noopener">Terms</a>';
     $('f3').textContent = 'We start on it the day you order.';
     $('c-ok').checked = S.ok; $('pay').textContent = !LIVE || payLink() ? 'Pay ' + usd(due) : 'Place my order'; $('cd').textContent = usd(due); err(false);
     /* after paying */
@@ -176,6 +190,13 @@
     $('w-r').textContent = web() ? 'Two quick things and we\'ll take it from here.' : 'Pick a time and we\'ll set it up together.'; $('w-k').textContent = web() ? '15 minutes to get it right.' : 'One call to connect everything.'; $('w-p').hidden = !web(); $('mn').hidden = web(); $('mk').hidden = !web(); $('w-note').hidden = !web();
   }
   function shown() { if (web()) $('mk').innerHTML = mock(S.a.style && S.a.style !== 'pick' ? S.a.style : 'bold', mine()); var n = S.got || FILES.length; if (n) { $('w-l').textContent = 'Add more photos or files'; $('w-c').textContent = n === 1 ? 'We have the one you added.' : 'We have the ' + n + ' you added.'; } }
+
+  /* ---- add-ons on a Marketplace website: Google work and Front Desk, each with its own switch ---- */
+  function extras() {
+    var on = site() && S.k !== 'front' && CHAIN.indexOf(S.k) < 0, f = S.y ? 'y' : 'm', both = S.x.length > 1; $('xs').hidden = !on; if (!on) return;
+    all('#xs input').forEach(function (i) { i.checked = S.x.indexOf(i.value) > -1; }); $('x-g').textContent = '+' + usd(HXA.google[f]) + ' a month'; $('x-f').textContent = '+' + usd(HXA.front[f]) + ' a month'; $('x-b').textContent = both ? 'You save ' + usd(-HXA.both[f]) + ' a month with both.' : 'Add both and save ' + usd(-HXA.both[f]) + ' a month.';
+  }
+  all('#xs input').forEach(function (i) { i.addEventListener('change', function () { S.x = ['google', 'front'].filter(function (a) { return a === i.value ? i.checked : S.x.indexOf(a) > -1; }); S.ok = false; save(); draw(); }); });
 
   /* ---- moving through the steps ---- */
   function show(v, quiet) {
@@ -204,7 +225,9 @@
     if (S.k !== 'rent' && !S.a.style) { $('e-style').textContent = 'Pick one'; no.push($('stys')); } if (!S.a.color) { $('e-color').textContent = 'Pick one'; no.push($('cols')); }
     if (no[0]) { no[0].parentNode.scrollIntoView({ block: 'start', behavior: HXU.calm.matches ? 'auto' : 'smooth' }); no[0].querySelector('input').focus({ preventScroll: true }); return; } onward();
   });
-  $('up').addEventListener('change', function (e) { var i = CHAIN.indexOf(S.k); S.up = e.target.checked ? 1 : 0; S.k = CHAIN[i + (S.up ? 1 : -1)]; S.ok = false; save(); draw(); });
+  $('up').addEventListener('change', function (e) { var i = CHAIN.indexOf(S.k); S.up = e.target.checked ? 1 : 0;
+    if (S.up && S.x.length) { S.k = 'autopilot'; S.x = []; S.fd = 1; } else if (!S.up && S.fd) { S.k = 'basic'; S.x = ['front']; S.fd = 0; } /* they came with Front Desk: Google on top of it is Autopilot */
+    else S.k = CHAIN[i + (S.up ? 1 : -1)]; S.ok = false; save(); draw(); });
   $('yy').addEventListener('change', function (e) { S.y = e.target.checked ? 1 : 0; S.ok = false; save(); draw(); });
   $('c-ok').addEventListener('change', function (e) { S.ok = e.target.checked; err(false); });
 
@@ -213,12 +236,12 @@
   function answers() {
     var o = []; groups().forEach(function (g) { if ((S.a[g.k] || []).length) o.push(g.t.replace(/\?$/, '') + ': ' + S.a[g.k].join(', ')); });
     if (web()) { if (S.k !== 'rent') o.push('Look: ' + (named(LOOKS, S.a.style) || 'not picked')); o.push('Colors: ' + (named(COLORS, S.a.color) || 'not picked')); if (S.f.like) o.push('Likes: ' + S.f.like); if (S.f.avoid) o.push('Doesn\'t want: ' + S.f.avoid); }
-    if (plus().length) o.push('TO PRICE ON A CALL: ' + plus().join(', ')); if (S.f.notes) o.push('Notes: ' + S.f.notes); if (site()) o.push('Picked from the Marketplace: ' + (TRADE[site()] || site())); return o;
+    if (plus().length) o.push('TO PRICE ON A CALL: ' + plus().join(', ')); if (S.f.notes) o.push('Notes: ' + S.f.notes); if (site()) o.push('Picked from the Marketplace: ' + (TRADE[site()] || site())); if (S.x.length) o.push('ADDED: ' + S.x.map(function (a) { return HXA[a].n; }).join(' and ')); return o;
   }
   function letter(head, ref) {
-    var p = HXP[S.k], due = HXU.due(S.k, S.y);
+    var pm = per(0), due = total();
     return { action: 'quote', contact: { name: S.f.name, business: S.f.biz, industry: S.f.what, phone: S.f.tel, email: S.f.mail, message: head + (ref ? ' ' + ref : '') + '. Website now: ' + (S.f.web || 'none') + (S.f.state ? '. State: ' + S.f.state : '') + '. ' + answers().join('. ') },
-      quote: { summary: p.n + (S.y ? ', paid for the year' : ', paid monthly'), range: S.y ? usd(due) + ' for the year' : usd(p.m) + '/mo', start: '$0 to build', deposit: usd(due) + ' today', monthly: S.y ? usd(due) + '/yr, renews each year' : S.k === 'front' ? usd(p.m) + '/mo, month to month' : usd(p.m) + '/mo for 12 months, then month to month', lines: answers().join(' | '), files: '' }, files: [] };
+      quote: { summary: order() + (S.y ? ', paid for the year' : ', paid monthly'), range: S.y ? usd(due) + ' for the year' : usd(pm) + '/mo', start: '$0 to build', deposit: usd(due) + ' today', monthly: S.y ? usd(due) + '/yr, renews each year' : S.k === 'front' ? usd(pm) + '/mo, month to month' : usd(pm) + '/mo for 12 months, then month to month', lines: answers().join(' | '), files: '' }, files: [] };
   }
   /* once per visit, so Joe can reach someone who fills in the first page and stops */
   function started() { if (!LIVE || S.sent) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); }
@@ -248,6 +271,7 @@
   /* ---- start ---- */
   var DEMO = { name: 'Mike Alves', biz: 'Northline Roofing', tel: '508-555-0142', mail: 'mike@example.com', what: 'Roofing in the Attleboro area' }, SAMPLE = { yard: ['Fieldstone Yards', 'Landscaping in Mansfield'], remodel: ['Harbor Remodeling', 'Kitchens and baths in Norton'], barber: ['Fade House', 'Barbershop in Attleboro'], food: ['Two Ovens', 'Pizza in Plainville'], hair: ['Lune', 'Hair salon in Wrentham'], gym: ['Anvil', 'Gym in Foxborough'], car: ['Gloss Bay', 'Auto detailing in Seekonk'], rent: ['Elm & Park Realty', 'Rentals in Pawtucket'] };
   if (!LIVE && !S.f.name) { S.f = Object.assign({}, DEMO); var sm = SAMPLE[site()]; if (sm) { S.f.biz = sm[0]; S.f.what = sm[1]; } if (S.k === 'rent') S.f.state = 'RI'; if (S.k === 'front') S.f.web = 'northlineroofing.com'; }
+  try { var nm = sessionStorage.getItem('hx-name'); if (nm && LIVE && !S.f.biz) S.f.biz = nm; } catch (e) {} /* the name they tried on the demo */
   F.forEach(function (k) { if (S.f[k]) $('c-' + k).value = S.f[k]; }); if (S.f.state) $('c-state').value = S.f.state;
   $('row-state').hidden = S.k !== 'rent'; $('web-s').textContent = S.k === 'front' ? '' : 'if you have one'; if (S.k === 'rent') { $('l-look').textContent = 'Make it look like yours.'; $('p-look').textContent = 'Your logo comes after you pay. For now, just the colors.'; }
   if (!web()) { $('fu-want').appendChild($('fu')); $('fu-t').textContent = 'Your logo and price list'; $('fu-s').textContent = 'It helps us word the texts. A photo or a PDF is fine.'; } if (S.k === 'rent') { $('fu-t').textContent = 'Your logo and house photos'; $('fu-s').textContent = 'Phone pictures are fine. A list of your units works too.'; $('p-look').textContent = 'Add your logo if you have it, then pick the colors.'; }
