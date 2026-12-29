@@ -4,7 +4,7 @@ window.HXSCAN = (A) => {
   const { h, Raw, ic, IC, U, one, ask, save, say, open, shut, draw, swap, keepCopy, top, pick, NOW, HOUR, fDay, called, ACT, SEND, SHEET } = A;
   Object.assign(IC, { again: 'M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.500 4v4h-4' });
   const PART = [['Speed', 'How fast it opens'], ['Phones', 'How it works on a phone'], ['Google', 'How easy it is for Google to read'], ['Look', 'What people see when they land on it'], ['Contact', 'How easy it is to reach them']], tone = (n) => n < 50 ? 'lo' : n < 80 ? 'mid' : 'hi', busy = {}, tried = {};
-  const NOPE = { gone: 'There\'s no website to score. It\'s gone.', soon: 'Nothing to score yet. It just says it\'s coming soon.', blocked: 'Their website didn\'t let the computer in, so there\'s no score.', shut: 'It wouldn\'t open for the computer, so there\'s no score.' };
+  const NOPE = { taken: 'There\'s no website to score. The address opens a gambling website now.', gone: 'There\'s no website to score. It\'s gone.', soon: 'Nothing to score yet. It just says it\'s coming soon.', blocked: 'Their website didn\'t let the computer in, so there\'s no score.', shut: 'It wouldn\'t open for the computer, so there\'s no score.' };
   const bare = (r) => !!r.web && !r.sc && /^(cold|new|talk|link)$/.test(r.st) && !(r.ok && /^(new|again)$/.test(r.ok.s)), all = (r) => r.sc && r.sc.a != null ? r.sc.a : null;
 
   /* ---- what somebody would type to find them ---- */
@@ -19,7 +19,7 @@ window.HXSCAN = (A) => {
       ${a != null ? h`<p class="sn-a"><strong class="${tone(a)}">${a}</strong><span>${tiny ? 'Their website' : 'out of 100'}<small>${tiny ? 'Out of 100' : `Scanned ${A.on(c.t)}`}</small></span></p><ul class="sn-l">${PART.map(row)}</ul>${tiny ? h`<ul class="sn-y">${(c.w[at] || []).map((x) => h`<li>${x}</li>`)}</ul>` : ''}`
         : h`<p class="sn-n">${c && c.x ? NOPE[c.x] || 'No score.' : h`<i class="spin"></i>Scanning it`}</p>`}
       <p class="sn-g">${r.rk ? h`<span><b>${spot(r.rk.p)}</b> on Google for "${r.rk.q}", ${A.on(r.rk.t)}</span><button class="lk" type="button" data-do="snrank" data-id="${r.id}">Check again</button>` : h`<span>Where do they come up on Google?</span><button class="lk" type="button" data-do="snrank" data-id="${r.id}">Check</button>`}</p>
-      <p class="lks"><a class="lk" href="${web}" target="_blank" rel="noopener noreferrer">${ic('out', 17)}Open it</a>${c && !/^(gone|soon)$/.test(c.x || '') ? h`<a class="lk" href="https://pagespeed.web.dev/analysis?url=${encodeURIComponent(web)}&form_factor=mobile" target="_blank" rel="noopener noreferrer">${ic('out', 17)}Google's own test</a>` : ''}</p></section>`;
+      <p class="lks"><a class="lk" href="${web}" target="_blank" rel="noopener noreferrer">${ic('out', 17)}Open it</a>${c && !/^(taken|gone|soon)$/.test(c.x || '') ? h`<a class="lk" href="https://pagespeed.web.dev/analysis?url=${encodeURIComponent(web)}&form_factor=mobile" target="_blank" rel="noopener noreferrer">${ic('out', 17)}Google's own test</a>` : ''}</p></section>`;
   }
   async function scan(id, quiet) {
     if (busy[id] || quiet && tried[id] > NOW() - HOUR) return; busy[id] = 1; tried[id] = NOW(); if (!quiet) draw(); let j; try { j = await ask({ do: 'lookscan', id }); } catch { j = null; } delete busy[id];
