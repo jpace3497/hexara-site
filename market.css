@@ -45,3 +45,4 @@
 @media (max-width:560px){.wh{grid-template-columns:minmax(0,1fr);gap:18px}.csx{grid-template-columns:minmax(0,1fr)}}
 /* on a computer every section comes in a little, the same as the homepage */
 @media (min-width:1041px){.nav,.in{max-width:calc(1024px + 2*max(5vw,18px))}.band{padding:clamp(56px,6.2vw,96px) 0}.lt h1{font-size:clamp(2.15rem,3.8vw,3.1rem)}}
+@media (max-width:350px){.it-d{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}

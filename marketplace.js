@@ -84,7 +84,7 @@ function player(box, button, src) {
   var name = id('co'), signs = porch.querySelectorAll('.pic text');
   function put() {
     var n = name.value.replace(/\s+/g, ' ').trim().slice(0, 26) || 'Your Company', web = n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '').slice(0, 22) || 'yourcompany';
-    [].forEach.call(signs, function (t) { t.textContent = n; t.setAttribute('font-size', 70); }); var w = 0; try { w = signs[0].getComputedTextLength(); } catch (e) {} var s = Math.min(70, w ? 70 * 700 / w : 1080 / n.length);
+    [].forEach.call(signs, function (t) { t.textContent = n; t.setAttribute('font-size', 70); }); var w = 0, up = [].filter.call(signs, function (t) { return t.getClientRects().length; })[0] || signs[0]; try { w = up.getComputedTextLength(); } catch (e) {} var s = Math.min(70, w ? 70 * 700 / w : 1080 / n.length);
     [].forEach.call(signs, function (t) { t.setAttribute('font-size', s.toFixed(1)); t.setAttribute('y', (50 + s * .35).toFixed(1)); });
     [].forEach.call(porch.querySelectorAll('.yn'), function (e) { e.textContent = n; }); [].forEach.call(porch.querySelectorAll('.adr'), function (e) { e.textContent = web + '.com'; }); porch.querySelector('.y1').textContent = n.charAt(0).toUpperCase();
     var one = porch.querySelector('.cd-n.one'), t = one.firstElementChild; t.style.fontSize = ''; if (t.offsetWidth > one.clientWidth) t.style.fontSize = Math.floor(one.clientWidth / t.offsetWidth * 98) / 100 + 'em'; // a long name shrinks to fit, so the card never changes size
