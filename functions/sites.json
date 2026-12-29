@@ -1,0 +1,58 @@
+{
+ "roofing": {
+  "k": "roof",
+  "f": "marketplace-roofing-website.html",
+  "t": "Roofing website",
+  "d": "Homeowners try a new roof on, see your price and book a visit.",
+  "v": "cba530"
+ },
+ "landscaping": {
+  "k": "yard",
+  "f": "marketplace-landscaping-website.html",
+  "t": "Landscaping website",
+  "d": "People build their new yard, see the price and send you the plan.",
+  "v": "f793e4"
+ },
+ "remodeling": {
+  "k": "remodel",
+  "f": "marketplace-remodeling-website.html",
+  "t": "Remodeling website",
+  "d": "Watch a kitchen get built, week by week, then book the home visit.",
+  "v": "75ce19"
+ },
+ "barbershop": {
+  "k": "barber",
+  "f": "marketplace-barbershop-website.html",
+  "t": "Barbershop website",
+  "d": "Your barbers, your prices and a chair they can book in under a minute.",
+  "v": "a0a656"
+ },
+ "restaurant": {
+  "k": "food",
+  "f": "marketplace-restaurant-ordering.html",
+  "t": "Restaurant website",
+  "d": "People build their order, pay and get a pickup time.",
+  "v": "12c649"
+ },
+ "salon": {
+  "k": "hair",
+  "f": "marketplace-salon-booking.html",
+  "t": "Salon website",
+  "d": "Clients watch your work, pick a stylist and book.",
+  "v": "68afdf"
+ },
+ "gym": {
+  "k": "gym",
+  "f": "marketplace-gym-memberships.html",
+  "t": "Gym website",
+  "d": "Members pick a class and a spot, and pay every month.",
+  "v": "c4d861"
+ },
+ "detailing": {
+  "k": "car",
+  "f": "marketplace-car-detailing-website.html",
+  "t": "Car detailing website",
+  "d": "Customers see the before and after, pick a package and book a day.",
+  "v": "81045d"
+ }
+}
