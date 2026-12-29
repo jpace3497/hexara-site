@@ -119,14 +119,17 @@
     nm.form.addEventListener('submit', function (e) { e.preventDefault(); nm.blur(); if (window.HXZ) HXZ(0, nm.form.querySelector('.btn')); }); try { var was = forr || sessionStorage.getItem('hx-name'); if (was) { nm.value = was; if (n2) n2.value = was; call(was); } } catch (e) {} }
 
   /* somebody sent them this page with their name on it */
-  if (forr) { var h1 = main.querySelector('h1'); h1.textContent = 'Here\u2019s your website, ' + forr + '.'; h1.style.textWrap = 'balance'; D.title = forr + ' | ' + D.title; }
+  if (forr) { var h1 = main.querySelector('h1'); h1.textContent = 'Here\u2019s your website, ' + forr.replace(/\.$/, '') + '.'; h1.style.textWrap = 'balance'; D.title = forr + ' | ' + D.title; }
 
   /* ---- the share window: type a name, see the picture that goes with it, send it ---- */
   (function () {
     var dl = $('sh'), b = $('shr'); if (!dl || !dl.showModal || !b) { if (b) b.hidden = true; return; }
-    var inp = $('sh-n'), img = $('sh-p'), t = $('sh-t'), uu = $('sh-u'), go = $('sh-go'), cp = $('sh-cp'), em = $('sh-em'), KEY = dl.dataset.k, SLUG = dl.dataset.s, Q = JSON.parse(dl.dataset.og), plain = img.getAttribute('src'), kind = t.textContent, base = null, ft = null, file = null, seq = 0, tm, ct;
+    var inp = $('sh-n'), img = $('sh-p'), t = $('sh-t'), uu = $('sh-u'), go = $('sh-go'), cp = $('sh-cp'), em = $('sh-em'), KEY = dl.dataset.k, SLUG = dl.dataset.s, Q = JSON.parse(dl.dataset.og), plain = img.getAttribute('src'), kind = t.textContent, base = null, ft = null, file = null, seq = 0, tm, ct, HOST = 'gethexara.pages.dev', up = false, asked = false, pre;
     var touch = matchMedia('(pointer:coarse)').matches && !!navigator.share; if (touch) em.hidden = true; else go.hidden = true;
-    function link() { var n = clean(inp.value); return 'https://hexara.net/' + SLUG + '/' + (n ? '?for=' + encodeURIComponent(n).replace(/%20/g, '+').replace(/'/g, '%27') : ''); }
+    // the link server draws the same picture with their name on it. if it doesn't answer, the picture goes along as a photo instead
+    function ask() { if (asked || !window.fetch) return; asked = true; fetch('https://' + HOST + '/ok', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (x) { if (x === 'hexara links') { up = true; draw(); } }).catch(function () {}); }
+    function seg(n) { return encodeURIComponent(n.replace(/~/g, '').replace(/-/g, '~').replace(/ /g, '-')).replace(/[!'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }).replace(/\.$/, '%2E'); }
+    function link() { var n = clean(inp.value); if (n && up) return 'https://' + HOST + '/' + SLUG + '/' + seg(n); return 'https://hexara.net/' + SLUG + '/' + (n ? '?for=' + encodeURIComponent(n).replace(/%20/g, '+').replace(/'/g, '%27') : ''); }
     function words() { var n = clean(inp.value); return n ? 'Take a look at this website for ' + n + '.' : 'Take a look at this ' + kind.toLowerCase() + '.'; }
     function load() {
       if (!base) base = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = 'img/og/' + KEY + '-base.jpg'; });
@@ -134,8 +137,9 @@
       return Promise.all([base, ft]).then(function (a) { return a[0]; });
     }
     function draw() {
-      var n = clean(inp.value), id = ++seq; t.textContent = n || kind; uu.textContent = 'hexara.net/' + SLUG + (n ? '?for=' + n.replace(/ /g, '+') : ''); em.href = 'mailto:?subject=' + encodeURIComponent(n ? 'A website for ' + n : kind) + '&body=' + encodeURIComponent(words() + '\n\n' + link()); cp.textContent = 'Copy the link'; cp.classList.remove('ok');
-      if (!n) { img.src = plain; file = null; return; }
+      var n = clean(inp.value), id = ++seq; t.textContent = n || kind; uu.textContent = n && up ? HOST + '/' + SLUG + '/' + n.replace(/-/g, '~').replace(/ /g, '-') : 'hexara.net/' + SLUG + (n ? '?for=' + n.replace(/ /g, '+') : ''); t.nextElementSibling.textContent = n && up ? HOST : 'hexara.net'; em.href = 'mailto:?subject=' + encodeURIComponent(n ? 'A website for ' + n : kind) + '&body=' + encodeURIComponent(words() + '\n\n' + link()); cp.textContent = 'Copy the link'; cp.classList.remove('ok');
+      clearTimeout(pre); if (!n) { img.src = plain; file = null; return; }
+      if (up) pre = setTimeout(function () { new Image().src = 'https://' + HOST + '/i/' + SLUG + '/' + seg(n) + '.jpg'; }, 500); // so it's ready before they send it
       load().then(function (im) {
         if (id !== seq) return; var c = D.createElement('canvas'), x = c.getContext('2d'), z = Q.size; c.width = 1200; c.height = 630; x.drawImage(im, 0, 0, 1200, 630); x.fillStyle = Q.color; x.textBaseline = 'alphabetic'; x.textAlign = Q.align;
         function set() { x.font = '400 ' + z + 'px "OG ' + KEY + '"'; if ('letterSpacing' in x) x.letterSpacing = Q.ls * z + 'px'; return x.measureText(n).width; } while (set() > Q.max && z > 24) z--;
@@ -145,11 +149,11 @@
     }
     function type() { clearTimeout(tm); tm = setTimeout(draw, 140); }
     function lab() { var n = nm ? clean(nm.value) : ''; b.querySelector('span').textContent = n ? 'Share it as ' + n : 'Share this website'; }
-    b.addEventListener('click', function () { inp.value = nm ? clean(nm.value) : ''; D.body.style.setProperty('--sb', innerWidth - D.documentElement.clientWidth + 'px'); D.documentElement.classList.add('zmd'); dl.showModal(); dl.scrollTop = 0; draw(); if (!inp.value && !touch) inp.focus(); });
+    b.addEventListener('click', function () { inp.value = nm ? clean(nm.value) : ''; D.body.style.setProperty('--sb', innerWidth - D.documentElement.clientWidth + 'px'); D.documentElement.classList.add('zmd'); dl.showModal(); dl.scrollTop = 0; draw(); ask(); if (!inp.value && !touch) inp.focus(); });
     inp.addEventListener('input', function () { if (nm) { nm.value = inp.value; if (n2) n2.value = inp.value; call(inp.value); lab(); } type(); }); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
     if (nm) nm.addEventListener('input', lab); if (n2) n2.addEventListener('input', lab); lab();
     $('sh-x').addEventListener('click', function () { dl.close(); }); dl.addEventListener('click', function (e) { if (e.target === dl) dl.close(); }); dl.addEventListener('close', function () { D.documentElement.classList.remove('zmd'); b.focus({ preventScroll: true }); });
-    go.addEventListener('click', function () { var d = { text: words() + ' ' + link() }; if (file && navigator.canShare && navigator.canShare({ files: [file] })) d.files = [file]; navigator.share(d).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); });
+    go.addEventListener('click', function () { var d = { text: words(), url: link() }; if (!up && file && navigator.canShare && navigator.canShare({ files: [file] })) d = { text: words() + ' ' + link(), files: [file] }; navigator.share(d).catch(function (e) { if (e && e.name !== 'AbortError') copy(); }); });
     function copy() { var u = link(), ok = function () { cp.textContent = 'Copied'; cp.classList.add('ok'); clearTimeout(ct); ct = setTimeout(function () { cp.textContent = 'Copy the link'; cp.classList.remove('ok'); }, 2400); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, old); else old();
       function old() { var a = D.createElement('textarea'); a.value = u; a.style.cssText = 'position:fixed;opacity:0'; dl.appendChild(a); a.select(); try { D.execCommand('copy'); ok(); } catch (e) {} a.remove(); } }
