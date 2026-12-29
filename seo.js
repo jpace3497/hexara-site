@@ -30,7 +30,7 @@
     var m = TOWNS.filter(function (t) { var n = t.n.toLowerCase(); return (n === w || n.replace('borough', 'boro') === w || n === w.replace(/boro$/, 'borough')) && (!ri || t.s === 'RI'); }); return m[0] || null; }
 
   /* the list you climb */
-  var RUN = [[1, 14], [3, 12], [6, 9], [8, 10], [12, 8], [16, 6], [21, 5], [26, 3]], rows = [], ct = 0;
+  var RUN = [[1, 14], [3, 11], [5, 8], [7, 9], [10, 6], [14, 4], [19, 2], [26, 1]], rows = [], ct = 0;
   function board() {
     var k = K[trade], co = k[2], O = ['A directory site', 'A ' + co + ' in ' + N[1].n, 'A national chain', 'A ' + co + ' in ' + town.n, 'Another directory site', 'A ' + co + ' in ' + N[0].n, 'A site that sells leads', 'A ' + co + ' in ' + N[2].n, 'A ' + co + ' in ' + N[3].n, 'Another national chain'];
     $('so-q0').textContent = low(k[3][0][0]);
@@ -45,9 +45,26 @@
     if (!play || calm) { L.forEach(function (l) { l.classList.add('on'); }); q.textContent = low(k[3][0][0]); return; }
     (function next(i) { if (i >= L.length) return; var s = low(k[3][i][0]), c = 0; (function ty() { q.textContent = s.slice(0, c); if (c++ < s.length) tt = setTimeout(ty, 34); else { L[i].classList.add('on'); tt = setTimeout(function () { next(i + 1); }, 520); } })(); })(0); }
 
-  /* 2: who's above you */
-  var CMP = [['Pages on the site', 34, 21, 5, 11], ['Towns with their own page', 11, 6, 0, 6], ['Google reviews', 128, 64, 19, 24], ['Seconds to open on a phone', 3.4, 2.6, 5.1, 1.4], ['Last time it changed', '4 months', '2 weeks', '2 years', 'This week']], six = false;
-  function cmp() { $('so-cb').innerHTML = CMP.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="u ' + (six ? 'go' : 'lo') + '">' + r[six ? 4 : 3] + '</td></tr>'; }).join(''); all('#so-sw button').forEach(function (b, i) { b.setAttribute('aria-pressed', (i === (six ? 1 : 0)) + ''); }); $('so-uh').textContent = six ? 'You, in 6 months' : 'You, today'; }
+  /* 2: one picture: your reviews passing the company in first place. what you finish in a month is yours to move
+     label, start, low, high, step, today, first place, 1 in x new, 1 in y asked again, how we say it */
+  var J = 'Jobs you finish in a month', A1 = ['customers leave a review when they get a text the day you finish', 'of last year\u2019s customers when we ask them too'], A2 = ['visits turns into a review when they get a text that day', 'when we ask your regulars once'];
+  var GR = { roof: [J, 25, 5, 60, 5, 9, 61, 4, 10, A1], yard: [J, 40, 10, 120, 10, 11, 96, 4, 10, A1], remodel: [J, 8, 2, 24, 2, 7, 27, 3, 6, A1], food: ['Online orders in a month', 900, 100, 2400, 100, 38, 184, 30, 0, A2], hair: ['Appointments in a month', 200, 40, 500, 20, 22, 149, 10, 60, A2], gym: ['Members and drop-ins in a month', 180, 40, 500, 20, 14, 74, 30, 48, A2], barber: ['Cuts in a month', 300, 60, 800, 20, 31, 158, 14, 90, A2], car: [J, 45, 10, 120, 5, 9, 104, 4, 10, A1], plumb: [J, 60, 10, 150, 10, 12, 139, 4, 10, A1], elec: [J, 40, 10, 120, 10, 10, 92, 4, 10, A1], paint: [J, 10, 2, 30, 2, 8, 38, 3, 6, A1], clean: [J, 70, 10, 200, 10, 10, 112, 6, 14, A1] }, gj = 0, gv = 0;
+  function count(m, g) { var past = g[8] ? gj * 12 / g[8] : 0; return Math.round(g[5] + gj * m / g[7] + past * Math.min(1, m / 2)); }
+  function grow(play) {
+    var g = GR[trade], sv = $('so-cv'), w = sv.parentNode.clientWidth || 560, sm = w < 460, W = sm ? 340 : 600, H = sm ? 300 : 350, L = 4, R = W - 6, T = sm ? 92 : 112, B = H - 34, pts = [], end = count(6, g), top = Math.max(end, g[6]) * 1.02, X = function (m) { return L + (R - L) * m / 6; }, Y = function (v) { return B - (B - T) * v / top; }, m, pass = -1;
+    for (m = 0; m <= 6.001; m += .25) { pts.push([X(m), Y(count(m, g))]); if (pass < 0 && count(m, g) >= g[6]) pass = m; }
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(''), fy = Y(g[6]), px = X(pass), late = pass > (sm ? 2.9 : 4.1), tx = late ? R : px + 12;
+    sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H); sv.style.aspectRatio = W + '/' + H;
+    sv.innerHTML = '<defs><linearGradient id="so-gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8FF5A" stop-opacity=".42"/><stop offset="1" stop-color="#D8FF5A" stop-opacity=".02"/></linearGradient><clipPath id="so-gc"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>'
+      + (sm ? [0, 2, 4, 6] : [0, 1, 2, 3, 4, 5, 6]).map(function (i) { return '<text class="ax" x="' + (i ? i === 6 ? R : X(i) : L) + '" y="' + (H - 8) + '" text-anchor="' + (i ? i === 6 ? 'end' : 'middle' : 'start') + '">' + (i ? (i === 6 ? 'Month 6' : i) : 'Today') + '</text>'; }).join('')
+      + '<g clip-path="url(#so-gc)"><path d="' + d + 'L' + R + ' ' + B + 'L' + L + ' ' + B + 'Z" fill="url(#so-gf)"/><path class="cu" d="' + d + '"/></g>'
+      + '<line class="fp" x1="' + L + '" x2="' + R + '" y1="' + fy + '" y2="' + fy + '"/><text class="fl" x="' + L + '" y="' + (fy - 9) + '">First place has ' + g[6] + '</text>'
+      + (pass >= 0 ? '<g class="ps"><circle cx="' + px + '" cy="' + fy + '" r="7"/><text x="' + tx + '" y="' + (fy + (late ? 30 : 26)) + '" text-anchor="' + (late ? 'end' : 'start') + '">You pass them in month ' + Math.max(1, Math.ceil(pass)) + '</text></g>' : '');
+    $('so-jl').textContent = g[0]; $('so-jn').textContent = gj.toLocaleString('en-US'); $('so-as').innerHTML = 'Our estimate, not a promise: about 1 in ' + g[7] + ' ' + g[9][0] + (g[8] ? ', plus ' + (g[9] === A1 ? '1 in ' + g[8] + ' ' : '') + g[9][1] : '') + '.';
+    var n = $('so-gn'), from = play ? g[5] : gv || g[5]; gv = end; clearInterval(grow.t); sv.classList.toggle('go', false); if (!play || calm) { n.textContent = end; sv.classList.add('in'); return; }
+    sv.classList.remove('in'); void sv.getBoundingClientRect(); sv.classList.add('go'); var t0 = performance.now(), c = sv.querySelector('#so-gc rect'); (function f(t) { var p = Math.min(1, (t - t0) / 2200), e = 1 - Math.pow(1 - p, 2); c.setAttribute('width', (W * e).toFixed(1)); n.textContent = Math.round(from + (end - from) * e); if (p < 1) requestAnimationFrame(f); else sv.classList.add('in'); })(t0);
+  }
+  function jobs() { var g = GR[trade], r = $('so-jb'); r.min = g[2]; r.max = g[3]; r.step = g[4]; r.value = gj = g[1]; }
 
   /* 3: where the words go */
   function put() { var k = K[trade], t = slug(town.n); $('so-dl').innerHTML = [['What Google shows as your title', 'Home', '<i>' + esc(fill(k[5])) + ', ' + town.s + '</i> | Your business'], ['The first line on the page', k[4], '<i>' + esc(fill(k[5])) + '</i>'], ['The name of a photo', 'IMG_4471.jpg', '<i>' + k[7] + '-' + t + '</i>.jpg'], ['A question, answered', 'Nothing there yet', '<i>' + esc(fill(k[6])) + '</i>']].map(function (r) { return '<div class="w"><dt>' + r[0] + '</dt><dd><s>' + esc(r[1]) + '</s><b>' + r[2] + '</b></dd></div>'; }).join(''); }
@@ -65,28 +82,57 @@
   function week(i) { wk = i; all('#so-wk button').forEach(function (b, n) { b.setAttribute('aria-pressed', (n === i) + ''); }); all('#so-ps4 section').forEach(function (s, n) { s.classList.toggle('on', n === i); }); $('so-u4').textContent = 'yourbusiness.com' + (i === 3 ? '/' + slug(K[trade][8]) + '-' + slug(N[0].n) : ''); }
   function turn() { clearTimeout(wt); if (hand || calm) return; wt = setTimeout(function () { if (seen4) week((wk + 1) % 4); turn(); }, 3600); }
 
-  /* 5: the map */
-  function map() { var small = $('so-mp').parentNode.clientWidth < 480, W = small ? 380 : 640, H = small ? 440 : 430, P = N.concat([{ x: 0, y: 0 }]), lo = function (k) { return Math.min.apply(0, P.map(function (n) { return n[k]; })); }, hi = function (k) { return Math.max.apply(0, P.map(function (n) { return n[k]; })); }, x0 = lo('x'), x1 = hi('x'), y0 = lo('y'), y1 = hi('y'), z = Math.min((W - (small ? 150 : 230)) / Math.max(4, x1 - x0), (H - 74) / Math.max(4, y1 - y0)), cx = W / 2 - (x0 + x1) / 2 * z, cy = H / 2 + (y0 + y1) / 2 * z, used = [[cx - 78, cy - 17, cx + 78, cy + 17]], g = '';
-    [5, 10, 15, 20].forEach(function (m) { if (m * z < 420 && m * z > 44) g += '<circle class="rg" cx="' + cx + '" cy="' + cy + '" r="' + m * z + '"/>' + (cy - m * z > 6 ? '<text class="rt" x="' + cx + '" y="' + (cy - m * z + 14) + '" text-anchor="middle">' + m + ' miles</text>' : ''); });
-    N.forEach(function (n, i) { var x = cx + n.x * z, y = cy - n.y * z, w = n.n.length * 7.9 + 6, best = null; x = Math.max(16, Math.min(W - 16, x)); y = Math.max(16, Math.min(H - 16, y));
-      [[11, 5, 0], [-11, 5, 2], [0, -13, 1], [0, 23, 1], [11, -7, 0], [-11, -7, 2], [11, 17, 0], [-11, 17, 2]].forEach(function (o) { var l = x + o[0] - (o[2] === 2 ? w : o[2] ? w / 2 : 0), b = [l, y + o[1] - 13, l + w, y + o[1] + 4]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 2 || b[3] > H - 2) return; var c = used.reduce(function (a, u) { return a + Math.max(0, Math.min(u[2], b[2]) - Math.max(u[0], b[0])) * Math.max(0, Math.min(u[3], b[3]) - Math.max(u[1], b[1])); }, 0); if (!best || c < best.c - .5) best = { c: c, b: b, o: o }; });
-      if (!best) best = { b: [0, 0, 0, 0], o: [11, 5, 0] }; used.push(best.b, [x - 8, y - 8, x + 8, y + 8]);
-      g += '<g data-i="' + i + '"><line class="ln" x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '"/><circle class="dt" cx="' + x + '" cy="' + y + '" r="5"/><text class="nm" x="' + (x + best.o[0]) + '" y="' + (y + best.o[1]) + '" text-anchor="' + ['start', 'middle', 'end'][best.o[2]] + '">' + esc(n.n) + '</text></g>'; });
-    var tw = Math.max(92, town.n.length * 8.2 + 30); g += '<rect class="me" x="' + (cx - tw / 2) + '" y="' + (cy - 16) + '" width="' + tw + '" height="32" rx="16"/><text class="mn" x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle">' + esc(town.n) + '</text>';
-    $('so-mp').setAttribute('viewBox', '0 0 ' + W + ' ' + H); $('so-mp').innerHTML = g; month(+$('so-mi').value); }
-  function month(m) { $('so-mi').value = m; $('so-mn').textContent = 'Month ' + m; all('#so-mp g').forEach(function (g) { g.classList.toggle('on', +g.dataset.i < m); }); var n = N[m - 1]; $('so-ml').innerHTML = 'New this month: <b>' + esc(K[trade][8]) + ' in ' + esc(n.n) + ', ' + n.s + '</b>'; }
-  var mt = 0, mh = false; function sweep() { clearTimeout(mt); if (mh || calm) return; month(1); (function go(m) { mt = setTimeout(function () { if (mh) return; month(m); if (m < 12) go(m + 1); }, 900); })(2); }
+  /* 5: the map. real borders, real highways, and how many people live in each town */
+  var GEO = null;
+  function geo() {
+    if (GEO || !window.HXMAP) return GEO; var M = window.HXMAP, A = M.a.map(function (a) { for (var x = 0, y = 0, o = [], i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([x * M.s[0] + M.t[0], y * M.s[1] + M.t[1]]); } return o; });
+    function ring(r) { return r.reduce(function (o, i) { var a = i < 0 ? A[~i].slice().reverse() : A[i]; return o.concat(o.length ? a.slice(1) : a); }, []); }
+    GEO = { t: M.g.map(function (g) { var P = g[3].map(ring), big = null, b = [1e9, 1e9, -1e9, -1e9]; P.forEach(function (p) { var s = 0, cx = 0, cy = 0; p.forEach(function (q, i) { var n = p[(i + 1) % p.length], c = q[0] * n[1] - n[0] * q[1]; s += c; cx += (q[0] + n[0]) * c; cy += (q[1] + n[1]) * c; b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); if (!big || Math.abs(s) > big.s) big = { s: Math.abs(s), x: cx / 3 / s, y: cy / 3 / s, p: p }; });
+      /* how wide the town is where its name goes */
+      var hits = []; big.p.forEach(function (q, i) { var n = big.p[(i + 1) % big.p.length]; if ((q[1] > big.y) !== (n[1] > big.y)) hits.push(q[0] + (big.y - q[1]) / (n[1] - q[1]) * (n[0] - q[0])); }); hits.sort(function (a, c) { return a - c; }); var l = null; for (var i = 0; i + 1 < hits.length; i += 2) if (!l || hits[i + 1] - hits[i] > l[1] - l[0]) l = [hits[i], hits[i + 1]];
+      return { n: g[0], s: g[1], c: g[2] * 100, P: P, b: b, x: l ? (l[0] + l[1]) / 2 : big.x, y: big.y, w: l ? l[1] - l[0] : 3 }; }), r: M.r.map(function (r) { return [r[0], r[1], r[2].map(line)]; }), b: M.b.map(line) }; return GEO;
+    function line(a) { for (var x = 0, y = 0, o = [], i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([x / 50, y / 50]); } return o; }
+  }
+  function load(f) { if (window.HXMAP) return f(); var s = D.createElement('script'); s.src = 'seo-map.js?v=0'; s.onload = f; D.head.appendChild(s); }
+  var spot = [], small = false;
+  function shape(n, s) { return GEO.t.filter(function (t) { return t.n === n && t.s === s; })[0] || GEO.t.filter(function (t) { return t.n === n; })[0]; }
+  function map() {
+    if (!geo()) return; var sv = $('so-mp'); small = sv.parentNode.clientWidth < 480; var W = small ? 380 : 660, H = small ? 430 : 520, me = shape(town.n, town.s), near = N.map(function (n) { return shape(n.n, n.s); }), all0 = [me].concat(near.filter(Boolean)), b = all0.reduce(function (a, t) { return [Math.min(a[0], t.b[0]), Math.min(a[1], t.b[1]), Math.max(a[2], t.b[2]), Math.max(a[3], t.b[3])]; }, [1e9, 1e9, -1e9, -1e9]);
+    var z = Math.min((W - 16) / (b[2] - b[0]), (H - 16) / (b[3] - b[1])), ox = W / 2 - (b[0] + b[2]) / 2 * z, oy = H / 2 - (b[1] + b[3]) / 2 * z, X = function (x) { return (x * z + ox).toFixed(1); }, Y = function (y) { return (y * z + oy).toFixed(1); }, v = [-ox / z, -oy / z, (W - ox) / z, (H - oy) / z];
+    var path = function (t) { return t.P.map(function (p) { return 'M' + p.map(function (q) { return X(q[0]) + ' ' + Y(q[1]); }).join('L') + 'Z'; }).join(''); };
+    function name(t, cls, i) { var w = t.w * z - 8, f = small ? 12 : 14.5, L = [t.n], len = function (s) { return s.length * f * .56; }; if (len(t.n) > w && / /.test(t.n)) { L = t.n.split(' '); if (L.length > 2) L = [L.slice(0, -1).join(' '), L[L.length - 1]]; } var m = Math.max.apply(0, L.map(len)); if (m > w) f = Math.max(small ? 8.5 : 9.5, f * w / m); if (cls === 'ot' && (f < 11 || m > w * 1.5)) return ''; return '<text class="' + cls + '"' + (i == null ? '' : ' data-i="' + i + '"') + ' text-anchor="middle" style="font-size:' + f.toFixed(1) + 'px">' + L.map(function (s, k) { return '<tspan x="' + X(t.x) + '" y="' + (+Y(t.y) + f * .35 + (k - (L.length - 1) / 2) * f * 1.06).toFixed(1) + '">' + esc(s) + '</tspan>'; }).join('') + '</text>'; }
+    var hit = function (t) { return t.b[0] < v[2] && t.b[2] > v[0] && t.b[1] < v[3] && t.b[3] > v[1]; }, rest = GEO.t.filter(function (t) { return all0.indexOf(t) < 0 && hit(t); }), g = '<path class="st" d="' + GEO.b.map(function (p) { return 'M' + p.map(function (q) { return X(q[0]) + ' ' + Y(q[1]); }).join('L') + 'Z'; }).join('') + '"/>', lab = '';
+    rest.forEach(function (t) { g += '<path class="o" d="' + path(t) + '"/>'; if (+X(t.x) > 26 && +X(t.x) < W - 26 && +Y(t.y) > 14 && +Y(t.y) < H - 14) lab += name(t, 'ot'); });
+    near.forEach(function (t, i) { if (t) { g += '<path class="n" data-i="' + i + '" d="' + path(t) + '"/>'; lab += name(t, 'nt', i); } });
+    g += '<path class="m" d="' + path(me) + '"/>';
+    var sh = '', used = [], ca = '', li = ''; GEO.r.forEach(function (r) { r[2].forEach(function (l) { var d = l.map(function (q, i) { return (i ? 'L' : 'M') + X(q[0]) + ' ' + Y(q[1]); }).join(''); ca += '<path class="rc" d="' + d + '"' + (r[1] ? '' : ' style="stroke-width:4"') + '/>'; li += '<path class="rl' + (r[1] ? ' i' : '') + '" d="' + d + '"/>'; });
+      if (!r[1]) return; var best = null; r[2].forEach(function (l) { for (var i = 0; i + 1 < l.length; i++) for (var k = 0; k < 1; k += .125) { var x = +X(l[i][0] + (l[i + 1][0] - l[i][0]) * k), y = +Y(l[i][1] + (l[i + 1][1] - l[i][1]) * k); if (x < 24 || x > W - 24 || y < 20 || y > H - 20) continue; var c = Math.min.apply(0, [90].concat(used.map(function (u) { return Math.hypot(u[0] - x, u[1] - y); }), all0.concat(rest).map(function (t) { return Math.hypot((+X(t.x) - x) * .62, (+Y(t.y) - y) * 1.5); }))); if (!best || c > best[2]) best = [x, y, c]; } });
+      if (best && best[2] > 17) { used.push(best); var bw = r[0].length > 2 ? 29 : 23; sh += '<g class="sh"><rect x="' + (best[0] - bw / 2) + '" y="' + (best[1] - 9) + '" width="' + bw + '" height="18" rx="6"/><text x="' + best[0] + '" y="' + (best[1] + 4) + '" text-anchor="middle">' + r[0] + '</text></g>'; } });
+    sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H); sv.style.aspectRatio = W + '/' + H; sv.innerHTML = g + ca + li + sh + lab + name(me, 'mt');
+    spot = near.map(function (t) { return t ? { x: +X(t.x) / W, y: +Y(t.y) / H, c: t.c } : { x: .5, y: .5, c: 0 }; }); spot.me = me.c; spot.at = { x: +X(me.x) / W, y: +Y(me.y) / H }; month(+$('so-mi').value);
+  }
+  function month(m) {
+    $('so-mi').value = m; $('so-mn').textContent = 'Month ' + m; if (!spot.length) return; all('#so-mp [data-i]').forEach(function (g) { var i = +g.dataset.i; g.classList.toggle('on', i < m); g.classList.toggle('now', i === m - 1); });
+    var n = N[m - 1], p = spot[m - 1], c = $('so-pc'), w = $('so-mp').clientWidth, h = $('so-mp').clientHeight, cw = c.offsetWidth, ch = c.offsetHeight, x = p.x * w, y = p.y * h, best = null, at = spot.at;
+    /* the card goes where it hides the least, and never over your own town */
+    [[26, -ch / 2], [-26 - cw, -ch / 2], [-cw / 2, 20], [-cw / 2, -20 - ch], [20, 16], [20, -16 - ch], [-20 - cw, 16], [-20 - cw, -16 - ch]].forEach(function (o) { var r = Math.max(8, Math.min(w - cw - 8, x + o[0])), q = Math.max(8, Math.min(h - ch - 8, y + o[1])), hide = function (s, a, b) { return s.x * w > r - a && s.x * w < r + cw + a && s.y * h > q - b && s.y * h < q + ch + b; }, k = (hide(at, 44, 14) ? 9 : 0) + (hide(p, 30, 11) ? 7 : 0) + Math.hypot(r + cw / 2 - x, q + ch / 2 - y) / w; spot.forEach(function (s, i) { if (i !== m - 1 && hide(s, 22, 6)) k += i < m ? 1 : .8; }); if (!best || k < best[2]) best = [r, q, k]; });
+    var r = best[0], q = best[1];
+    c.style.transform = 'translate3d(' + r.toFixed(0) + 'px,' + q.toFixed(0) + 'px,0)'; c.innerHTML = '<span>yourbusiness.com/' + slug(K[trade][8]) + '-' + slug(n.n) + '</span><b>' + esc(K[trade][8]) + ' in ' + esc(n.n) + ', ' + n.s + '</b><i></i><i></i>'; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+    $('so-m1').textContent = m + 1; roll($('so-m2'), spot.slice(0, m).reduce(function (a, s) { return a + s.c; }, spot.me));
+  }
+  function roll(e, to) { var a = e._v || to, t0 = performance.now(), id = e._r = (e._r || 0) + 1; e._v = to; if (calm || a === to) { e.textContent = to.toLocaleString('en-US'); return; } (function f(t) { if (e._r !== id) return; var p = Math.min(1, (t - t0) / 600); e.textContent = (Math.round((a + (to - a) * p) / 100) * 100).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(f); })(t0); }
+  var mt = 0, mh = false; function sweep() { clearTimeout(mt); if (mh || calm) { month(calm ? 12 : +$('so-mi').value); return; } month(1); (function go(m) { mt = setTimeout(function () { if (mh) return; month(m); if (m < 12) go(m + 1); }, 1250); })(2); }
 
   /* 6: the Monday report */
-  var REP = { 1: [[34, 0], [0, 0], [28, 0], [41, 0], [0, 0], [0, 0]], 6: [[19, 22], [31, 38], [17, 16], [24, 27], [15, 0], [0, 0]], 12: [[9, 11], [18, 21], [8, 9], [14, 14], [6, 7], [12, 0]], 26: [[4, 5], [9, 9], [3, 4], [7, 8], [2, 2], [5, 6]] }, rw = 12;
+  var REP = { 1: [[34, 0], [0, 0], [28, 0], [41, 0], [0, 0], [0, 0]], 6: [[13, 17], [22, 29], [11, 10], [16, 21], [7, 0], [0, 0]], 12: [[5, 7], [11, 14], [4, 6], [8, 8], [2, 3], [6, 0]], 26: [[2, 3], [4, 4], [1, 2], [3, 4], [1, 1], [2, 3]] }, rw = 12;
   function report() { var k = K[trade], a = REP[rw], d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); $('so-mt').textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
     $('so-tb').innerHTML = k[3].map(function (p, i) { var n = a[i][0], l = a[i][1], c = n && l ? l - n : 0; return '<tr><td>' + esc(low(p[0])) + '</td><td>' + (n || '<span class="no">50+</span>') + '</td><td class="p">' + (l || (rw === 1 ? 'Start' : n ? 'New' : '50+')) + '</td><td class="c ' + (c > 0 ? 'up' : c < 0 ? 'dn' : 'no') + '">' + (c > 0 ? 'Up ' + c : c < 0 ? 'Down ' + -c : n && l ? 'Same' : rw === 1 || !n ? '\u2013' : 'New') + '</td></tr>'; }).join('');
-    var X = { 1: [['Titles fixed on every page', 'Photos named', 'Google asked to read the site again'], ['The first town page, ' + N[0].n]], 6: [['Answered: ' + fill(k[6]), 'Four job photos on the ' + N[0].n + ' page'], ['The ' + N[1].n + ' page']], 12: [['New page: ' + k[8] + ' in ' + N[2].n, 'A better opening on the ' + N[0].n + ' page'], ['More words for "' + low(k[3][2][0]) + '", which dropped last month']], 26: [['New page: ' + k[8] + ' in ' + N[5].n, 'Six new reviews on the home page'], ['The two companies still above you for "' + low(k[3][0][0]) + '"']] }[rw];
+    var X = { 1: [['Titles fixed on every page', 'Photos named', 'Google asked to read the site again'], ['The first town page, ' + N[0].n]], 6: [['Answered: ' + fill(k[6]), 'Four job photos on the ' + N[0].n + ' page'], ['The ' + N[1].n + ' page']], 12: [['New page: ' + k[8] + ' in ' + N[2].n, 'A better opening on the ' + N[0].n + ' page'], ['More words for "' + low(k[3][2][0]) + '", which dropped last month']], 26: [['New page: ' + k[8] + ' in ' + N[5].n, 'This month\u2019s new reviews on the home page'], ['The two companies still above you for "' + low(k[3][0][0]) + '"']] }[rw];
     $('so-n1').innerHTML = X[0].map(esc).join('<br>'); $('so-n2').innerHTML = X[1].map(esc).join('<br>'); all('#so-rw button').forEach(function (b) { b.setAttribute('aria-pressed', (+b.dataset.w === rw) + ''); }); }
 
   function draw(first) {
     all('[data-f]').forEach(function (e) { var f = e.dataset.f; e.textContent = f === 'need' ? K[trade][1] : f === 'town' ? town.n : f === 'a' ? N[0].n : f === 'co' ? K[trade][2] : ''; });
-    board(); words(false); cmp(); put(); weeks(); map(); report(); if (!first) { reveal(false); climb(); }
+    board(); words(false); jobs(); grow(false); put(); weeks(); map(); report(); if (!first) { reveal(false); climb(); }
     var b = $('so-buy'); if (LIST[trade]) { b.href = LIST[trade] + '?add=google'; b.textContent = trade === 'food' ? 'See the restaurant website' : trade === 'car' ? 'See the detailing website' : 'See the ' + { roof: 'roofing', yard: 'landscaping', remodel: 'remodeling', hair: 'salon', gym: 'gym', barber: 'barbershop' }[trade] + ' website'; } else { b.href = 'marketplace.html'; b.textContent = 'See the websites'; }
   }
   /* start */
@@ -98,12 +144,14 @@
   sel.addEventListener('change', function () { trade = sel.value; draw(); });
   inp.addEventListener('input', function () { if (find(inp.value)) pickTown(); else $('so-bad').hidden = true; }); inp.addEventListener('change', pickTown); inp.addEventListener('focus', function () { inp.select(); });
   $('so-me').addEventListener('submit', function (e) { e.preventDefault(); pickTown(); if ($('so-bad').hidden) { inp.blur(); $('steps').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); } });
-  all('#so-sw button').forEach(function (b, i) { b.addEventListener('click', function () { six = i === 1; cmp(); }); });
+  $('so-jb').addEventListener('input', function () { gj = +this.value; grow(false); });
+  var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { grow(false); map(); }, 180); });
   all('#so-wk button').forEach(function (b, i) { b.addEventListener('click', function () { hand = true; clearTimeout(wt); week(i); }); });
   $('so-mi').addEventListener('input', function () { mh = true; clearTimeout(mt); month(+this.value); });
   all('#so-rw button').forEach(function (b) { b.addEventListener('click', function () { rw = +b.dataset.w; report(); }); });
   var seen4 = false;
   function once(el, f, th) { var o = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { o.disconnect(); f(); } }, { threshold: th || .4 }); o.observe(el); }
-  once($('so-r'), climb, .3); once($('so-ul'), function () { words(true); }, .3); once($('so-dl'), function () { reveal(true); }, .3); once($('so-mp'), sweep, .4);
+  once($('so-r'), climb, .3); once($('so-ul'), function () { words(true); }, .3); once($('so-dl'), function () { reveal(true); }, .3); once($('so-cv'), function () { grow(true); }, .45); once($('so-mp'), sweep, .4);
+  new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { o.disconnect(); load(function () { map(); }); } }, { rootMargin: '1400px 0px' }).observe($('so-mp'));
   new IntersectionObserver(function (e) { seen4 = e[e.length - 1].isIntersecting; }, { threshold: .4 }).observe($('so-wk')); turn();
 })();
