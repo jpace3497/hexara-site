@@ -1,10 +1,6 @@
-/* The checkout. Loads after plans.js, which holds the prices. */
+/* The checkout. Loads after plans.js, which holds the prices, and pay.js, which holds the Stripe pages. */
 (function () {
   'use strict';
-  /* Stripe payment links: [paid monthly, paid for the year]. Every order is paid on Stripe. */
-  var PAY = { basic: ['https://buy.stripe.com/9B69AT57085I2Kx5cK0Fi07', 'https://buy.stripe.com/4gM8wPbvo1Hkbh3eNk0Fi08'], growth: ['https://buy.stripe.com/bJe7sLeHAdq2gBn7kS0Fi09', 'https://buy.stripe.com/6oUcN5ark4Tw70NbB80Fi0a'], autopilot: ['https://buy.stripe.com/dRm3cv7f81Hkcl70Wu0Fi0b', 'https://buy.stripe.com/aFadR942W71E3OBcFc0Fi0c'], front: ['https://buy.stripe.com/3cI28r2YS99MdpbeNk0Fi0d', 'https://buy.stripe.com/fZu4gz2YSclY98V8oW0Fi0e'], site: ['https://buy.stripe.com/8x2fZhbvo0Dg3OB34C0Fi0f', 'https://buy.stripe.com/eVq4gz7f8clY3OBcFc0Fi0g'], rent: ['https://buy.stripe.com/28EdR9dDw4Tw3OBcFc0Fi0h', 'https://buy.stripe.com/6oUdR92YSgCecl748G0Fi0i'] };
-  /* the same, for a website plus what they added */
-  var PLUS = { basic: { front: ['https://buy.stripe.com/9B6fZharkfya3OBgVs0Fi0j', 'https://buy.stripe.com/5kQ14n2YS4Twbh35cK0Fi0k'] }, site: { google: ['https://buy.stripe.com/9B64gz42Weu6gBneNk0Fi0l', 'https://buy.stripe.com/3cIeVd7f82LoetfbB80Fi0m'], front: ['https://buy.stripe.com/4gM14n9ng5XA98V6gO0Fi0n', 'https://buy.stripe.com/00wdR91UO4Tw84R8oW0Fi0o'], both: ['https://buy.stripe.com/9B63cv2YS4Twbh3cFc0Fi0p', 'https://buy.stripe.com/6oU28rczsadQ3OB34C0Fi0q'] }, rent: { google: ['https://buy.stripe.com/fZu4gz0QKeu6cl70Wu0Fi0r', 'https://buy.stripe.com/6oUdR90QKdq2etf9t00Fi0s'], front: ['https://buy.stripe.com/fZubJ1fLE5XAetffRo0Fi0t', 'https://buy.stripe.com/28E4gzgPIdq2dpbbB80Fi0u'], both: ['https://buy.stripe.com/28E7sL7f871E4SFbB80Fi0v', 'https://buy.stripe.com/dRmbJ15703Ps84RbB80Fi0w'] } };
   /* Massachusetts sales tax on the rent platform. Until ready, a Massachusetts order gets an invoice with the tax on it. */
   var TAX = { ready: false, rate: .0625 };
   var LIVE = /(^|\.)hexara\.net$/.test(location.hostname);
@@ -163,10 +159,7 @@
   function named(L, k) { var x = L.filter(function (l) { return l[0] === k; })[0]; return x ? x[1] : ''; }
   function plus() { var g = groups().filter(function (x) { return x.k === 'needs'; })[0]; return g ? g.o.filter(function (o) { return extra(o) && (S.a.needs || []).indexOf(bare(o)) > -1; }).map(bare) : []; }
   function taxed() { return S.k === 'rent' && $('c-state').value === 'MA'; }
-  function payLink() {
-    var z = HXU.as(S.k, S.x), k = z[0], x = z[1], l = x.length ? (PLUS[k] || PLUS.site)[x.length > 1 ? 'both' : x[0]] : PAY[k] || PAY.site;
-    return !l || taxed() && !TAX.ready ? '' : l[S.y];
-  }
+  function payLink() { return taxed() && !TAX.ready ? '' : HXL.of(S.k, S.x, S.y); }
   function err(on) { $('order').classList.toggle('no', on); $('e-ok').textContent = on ? 'Tick the box first.' : !LIVE || payLink() ? 'Your card goes in on Stripe\'s secure page.' : 'Nothing is charged on this page.'; }
   function draw() {
     var k = S.k, p = HXP[k], due = total(), pm = per(0), D = days(), st = steps(), at = st.indexOf(S.v), b = base(), i = CHAIN.indexOf(b), can = i > -1 && i < 2, bk = (S.a.needs || []).indexOf('Online booking') > -1;
@@ -251,7 +244,7 @@
   /* once per visit, so Joe can reach someone who fills in the first page and stops */
   function started() { if (!LIVE || S.sent || $('c-hp').value || performance.now() < 4000) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); }
   /* the order waits with the email script. When Stripe says it's paid, the buyer gets their steps and Joe gets what they bought. */
-  function keep(ref) { return fetch('https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'hexara', ref: ref, pick: site(), name: S.f.name, biz: S.f.biz, tel: S.f.tel, mail: S.f.mail, what: S.f.what, web: S.f.web, state: S.f.state, files: S.got || FILES.length, said: answers() }) }).catch(function () {}); }
+  function keep(ref) { return fetch('https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'hexara', ref: ref, pick: site(), name: S.f.name, biz: S.f.biz, tel: S.f.tel, mail: S.f.mail, what: S.f.what, web: S.f.web, state: S.f.state, files: S.got || FILES.length, want: order(), price: usd(total()) + (S.y ? ' for the year' : ' a month'), url: payLink(), said: answers() }) }).catch(function () {}); }
   function code() { var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', d = new Date(), o = 'HX-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-'; for (var i = 0; i < 4; i++) o += c.charAt(Math.floor(Math.random() * c.length)); return o; }
   $('pay').addEventListener('click', function () {
     if (!S.ok) { err(true); $('c-ok').focus({ preventScroll: true }); return; }
