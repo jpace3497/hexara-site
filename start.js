@@ -213,7 +213,7 @@
   F.concat('state').forEach(function (k) { $('c-' + k).addEventListener('input', function () { var e = $('e-' + k); if (e) { e.textContent = ''; $('c-' + k).parentNode.classList.remove('bad'); } save(); }); });
   $('f-business').addEventListener('submit', function (e) {
     e.preventDefault(); var need = { name: 1, biz: 1, tel: 1, mail: 1, what: 1 }, f0; if (S.k === 'front') need.web = 1; if (S.k === 'rent') need.state = 1;
-    F.concat('state').forEach(function (k) { if (!need[k]) return; var f = $('c-' + k), v = f.value.trim(), m = !v ? 'Fill this in' : k === 'mail' && !/^\S+@\S+\.\S+$/.test(v) ? 'Check the email' : k === 'tel' && v.replace(/\D/g, '').length < 10 ? 'Check the number' : ''; if (bad('e-' + k, f.parentNode, m) && !f0) f0 = f; });
+    F.concat('state').forEach(function (k) { if (!need[k]) return; var f = $('c-' + k), v = f.value.trim(), m = !v ? 'Fill this in' : k === 'mail' && !/^\S+@\S+\.\S+$/.test(v) ? 'Check the email' : k === 'tel' && !HXU.phone(v) ? 'Check the number' : k === 'name' && HXU.junk(v) ? 'Check the name' : ''; if (bad('e-' + k, f.parentNode, m) && !f0) f0 = f; });
     if (f0) return f0.focus(); save(); started(); onward();
   });
   $('f-want').addEventListener('submit', function (e) {
@@ -244,11 +244,12 @@
       quote: { summary: order() + (S.y ? ', paid for the year' : ', paid monthly'), range: S.y ? usd(due) + ' for the year' : usd(pm) + '/mo', start: '$0 to build', deposit: usd(due) + ' today', monthly: S.y ? usd(due) + '/yr, renews each year' : S.k === 'front' ? usd(pm) + '/mo, month to month' : usd(pm) + '/mo for 12 months, then month to month', lines: answers().join(' | '), files: '' }, files: [] };
   }
   /* once per visit, so Joe can reach someone who fills in the first page and stops */
-  function started() { if (!LIVE || S.sent) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); }
+  function started() { if (!LIVE || S.sent || $('c-hp').value || performance.now() < 4000) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); }
   function code() { var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', d = new Date(), o = 'HX-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-'; for (var i = 0; i < 4; i++) o += c.charAt(Math.floor(Math.random() * c.length)); return o; }
   $('pay').addEventListener('click', function () {
     if (!S.ok) { err(true); $('c-ok').focus({ preventScroll: true }); return; }
     if (!LIVE) { $('card').showModal(); return; }
+    if ($('c-hp').value) { $('order').classList.add('no'); $('e-ok').textContent = 'That didn\'t send. Call or text 774-266-3739.'; return; }
     var b = $('pay'), ref = code(), l = payLink(); b.disabled = true; $('e-ok').textContent = FILES.length && !S.got ? 'Sending your files...' : l ? 'Taking you to Stripe...' : 'Sending...'; S.ref = ref; save();
     post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () { return sending; }).then(function () {
       if (l) { location.href = l + (l.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref + '&prefilled_email=' + encodeURIComponent(S.f.mail); return; }

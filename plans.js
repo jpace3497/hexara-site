@@ -27,6 +27,10 @@ window.HXU = {
   due: function (k, y) { var p = HXP[k]; return y ? p.y * 12 : p.m; },
   save: function (k) { var p = HXP[k]; return (p.m - p.y) * 12; },
   calm: matchMedia('(prefers-reduced-motion: reduce)'),
+  /* a real US number: ten digits, with an area code that exists */
+  phone: function (v) { var d = String(v || '').split(/x|ext/i)[0].replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); return /^[2-9][0-8]\d[2-9]\d{6}$/.test(d) && !/^\d11/.test(d) && !/^(\d)\1+$/.test(d); },
+  /* what form bots type: one long word that keeps switching between small and capital letters */
+  junk: function (v) { v = String(v || '').trim(); return /^[A-Za-z0-9]{10,}$/.test(v) && (v.match(/[a-z][A-Z]/g) || []).length > 2; },
   /* a number that counts to its new value without changing width */
   roll: (function () { var run = new Map(); return function (el, to) {
     var from = +(el.dataset.n || to), t0; el.dataset.n = to; cancelAnimationFrame(run.get(el));

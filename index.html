@@ -667,13 +667,15 @@ footer .logo{color:#fff;font-size:1.2rem}
   function readAtt(){return Promise.all(AF.map(function(x){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:x.name,type:x.type,data:String(r.result).split(',')[1]||''});};r.onerror=rej;r.readAsDataURL(x);});}));}
   var f=$('call-form');f.addEventListener('submit',function(e){e.preventDefault();var note=$('form-note');
     if(!f.checkValidity()){note.textContent='Add your name, industry, phone, a valid email and what you want fixed or built, then send again.';return;}
+    if(window.HXU&&!HXU.phone(f.elements['phone'].value)){note.textContent='Check the phone number. It needs 10 digits, like 774-266-3739.';f.elements['phone'].focus();return;}
     var Q=window.HXQ||{},v=function(id,x){var el=$(id);if(el)el.value=x;},sumTxt=Q.summary||"Didn't pick anything yet",rngTxt=Q.range||'';v('q-summary',sumTxt);var who=(f.elements['business_name'].value||f.elements['name'].value||'').trim();v('q-subject','Call request: '+sumTxt+(rngTxt?' ('+rngTxt+')':'')+(who?' - '+who:''));
     if(!/(^|\.)hexara\.net$|github\.io$/.test(location.hostname)){note.textContent='Preview only: the form sends once the site is live on hexara.net.';return;}
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;note.textContent=AF.length?'Sending your files...':'Sending...';
     var E=f.elements,val=function(n){return (E[n]&&E[n].value||'').trim();};
     var C={name:val('name'),business:val('business_name'),industry:val('industry'),phone:val('phone'),email:val('email'),message:val('message')};
     var QQ={summary:$('q-summary').value,range:'',start:'—',deposit:'—',monthly:Q.monthly||'—',lines:Q.lines||'—'};
-    if(E['_honey']&&E['_honey'].value){return;}
+    /* bots: they fill the hidden box, send within a few seconds, or type random letters. a real person still gets the number to call */
+    if((E['_honey']&&E['_honey'].value)||performance.now()<4000||(window.HXU&&(HXU.junk(C.name)||HXU.junk(C.message)))){btn.disabled=false;note.textContent="That didn't send. Call or text us at 774-266-3739.";return;}
     QQ.files=AF.map(function(x){return x.name;}).join(', ');
     readAtt().then(function(files){return HXB.post({action:'quote',contact:C,quote:QQ,files:files});}).then(function(j){if(!j||!j.ok)throw 0;HXB.show(C,QQ);})
     .catch(function(er){if(window.console)console.error("hx",er);note.textContent="That didn't send. Call or text us at 774-266-3739.";})
@@ -772,9 +774,9 @@ footer .logo{color:#fff;font-size:1.2rem}
 })();
 </script>
 <script defer src="shop.js?v=8d740148"></script>
-<script defer src="plans.js?v=2d26bcfa"></script>
+<script defer src="plans.js?v=1ba87b44"></script>
 <script defer src="grow.js?v=f1f3ed6d"></script>
-<script defer src="sites.js?v=2c01fb56"></script>
+<script defer src="sites.js?v=fe69feb3"></script>
 <script defer src="scratch.js?v=222de4aa"></script>
 </body>
 </html>
