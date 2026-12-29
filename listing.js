@@ -124,7 +124,7 @@
   /* ---- the share window: type a name, see the picture that goes with it, send it ---- */
   (function () {
     var dl = $('sh'), b = $('shr'); if (!dl || !dl.showModal || !b) { if (b) b.hidden = true; return; }
-    var inp = $('sh-n'), img = $('sh-p'), t = $('sh-t'), uu = $('sh-u'), go = $('sh-go'), cp = $('sh-cp'), em = $('sh-em'), KEY = dl.dataset.k, SLUG = dl.dataset.s, Q = JSON.parse(dl.dataset.og), plain = img.getAttribute('src'), kind = t.textContent, base = null, ft = null, file = null, seq = 0, tm, ct, HOST = 'gethexara.pages.dev', up = false, asked = false, pre;
+    var inp = $('sh-n'), img = $('sh-p'), t = $('sh-t'), uu = $('sh-u'), go = $('sh-go'), cp = $('sh-cp'), em = $('sh-em'), KEY = dl.dataset.k, SLUG = dl.dataset.s, Q = JSON.parse(dl.dataset.og), plain = img.getAttribute('src'), kind = t.textContent, base = null, ft = null, file = null, seq = 0, tm, ct, HOST = 'go.hexara.net', up = false, asked = false, pre;
     var touch = matchMedia('(pointer:coarse)').matches && !!navigator.share; if (touch) em.hidden = true; else go.hidden = true;
     // the link server draws the same picture with their name on it. if it doesn't answer, the picture goes along as a photo instead
     function ask() { if (asked || !window.fetch) return; asked = true; fetch('https://' + HOST + '/ok', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (x) { if (x === 'hexara links') { up = true; draw(); } }).catch(function () {}); }
