@@ -11,7 +11,7 @@
 /* money, in green */
 .mny{padding:11px 14px 13px;color:var(--pay);font-weight:680;font-variant-numeric:tabular-nums}.gal .visit+.mny{border-top:1px solid var(--line)}
 .mny-t{display:flex;justify-content:flex-end;align-items:baseline;gap:14px;margin-top:18px;color:var(--soft)}.mny-t b{color:var(--pay);font-size:1.5rem;font-weight:720;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-.cust .c-p{color:var(--pay);font-weight:660}.ld-w strong{color:var(--pay)}.cl-s strong{display:block;color:var(--pay);font-weight:660}
+.cust .c-p{color:var(--pay);font-weight:660}.cl-s strong{display:block;color:var(--pay);font-weight:660}
 
 /* the list */
 #main .cl{grid-template-columns:34px minmax(0,1.1fr) minmax(0,1.55fr) minmax(0,.8fr) minmax(0,.8fr) 108px;gap:0 18px;padding:9px 14px 9px 16px}.cl-s{font-size:.95rem;line-height:1.4}.cl-s b{display:block;font-weight:560;color:var(--soft)}.cl-n span{display:block}.cl.dn .job-t b{color:var(--soft)}.views .ph,.views.ph{display:none}.chips.on+.jobs{margin-top:-2px}
