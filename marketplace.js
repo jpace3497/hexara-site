@@ -20,6 +20,16 @@ function player(box, button, src) {
   return me;
 }
 
+/* ---- the main picture: paying rent next to reminders. on a phone, one and then the other ---- */
+(function () {
+  var r = document.getElementById('rcs'); if (!r) return;
+  var v = [].slice.call(r.querySelectorAll('video')), one = matchMedia('(max-width:760px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, k = 0, seen = false;
+  function go() { v.forEach(function (x, i) { x.classList.toggle('on', i === k); if (seen && !calm && (!one.matches || i === k)) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); }); }
+  v.forEach(function (x, i) { x.muted = true; x.addEventListener('ended', function () { if (one.matches) k = 1 - i; v[one.matches ? k : i].currentTime = 0; go(); }); });
+  if (one.addEventListener) one.addEventListener('change', go);
+  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }, { threshold: .2 }).observe(r);
+})();
+
 /* ---- the feature clips and the sign-in film ---- */
 (function () {
   var film = document.getElementById('film'); if (film) player(film, document.getElementById('fp'), 'img/mk/v/film.mp4');
