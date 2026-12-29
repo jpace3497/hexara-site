@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var ROOF = [['Slate gray', '$14,200'], ['Barn red', '$14,200'], ['Harbor blue', '$29,400'], ['Forest', '$29,400'], ['New cedar', '$24,600']], HAIR = ['Brunette', 'Copper', 'Honey', 'Cherry', 'Rose gold'], WEEK = [['Before', 'Old oak'], ['Week 1', 'Down to the studs'], ['Week 2', 'Pipes and wires'], ['Week 3', 'Walls and floor'], ['Week 4', 'Cabinets in'], ['Week 5', 'Dinner at home']];
+  var ROOF = [['Slate gray', '$14,200'], ['Barn red', '$14,200'], ['Harbor blue', '$29,400'], ['Forest', '$29,400'], ['New cedar', '$24,600']], WEEK = [['Before', 'Old oak'], ['Week 1', 'Down to the studs'], ['Week 2', 'Pipes and wires'], ['Week 3', 'Walls and floor'], ['Week 4', 'Cabinets in'], ['Week 5', 'Dinner at home']];
   var PLAY = {
     roof: async function (p, W) { for (var i of [1, 2, 3, 4, 2]) { await W(1350); p.swap(i); p.say(ROOF[i][0], ROOF[i][1]); } await W(1500); await p.book(W); },
-    hair: async function (p, W) { for (var i of [1, 2, 3, 4, 1]) { await W(1400); p.swap(i); p.say(HAIR[i]); } await W(1500); await p.book(W); },
+    hair: async function (p, W) { try { p.s.querySelector('video').currentTime = 0; } catch (e) {} await W(2000); p.say('Cut', '$70'); await W(2300); p.say('Color', '$140'); await W(1500); p.bits('.c-ti i', 1, 1); p.go.textContent = 'Book 2:30'; p.go.classList.add('rdy'); await W(1200); await p.book(W); },
     yard: async function (p, W) { await W(1000); p.on('s1'); p.say('Patio', '$14,800'); await W(1500); p.on('s2'); p.say('Patio, plants', '$22,000'); await W(1400); p.on('s3'); p.say('And a fire pit', '$27,600'); await W(1400); p.on('s4'); await W(1700); await p.book(W); },
     remodel: async function (p, W) { for (var i = 1; i < 6; i++) { await W(i === 1 ? 900 : 1350); p.swap(i); p.say(WEEK[i][0], WEEK[i][1]); p.bits('.c-wk i', i); } await W(1700); await p.book(W); },
     gym: async function (p, W) { var s = all('.sp', p.s); await W(500); s[0].classList.add('on'); await W(500); s[4].classList.add('on'); await W(500); s[2].classList.add('on'); await W(1000); s[5].classList.add('on'); p.say('6:00 AM', '2 spots left'); await W(1000); p.go.textContent = 'Take spot 4'; await W(600); p.press(); await W(200); s[3].classList.add('on'); p.say('6:00 AM', '1 spot left'); p.go.textContent = 'Spot 4 is yours'; await W(1500); p.on('go2'); },
