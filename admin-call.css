@@ -24,6 +24,7 @@
 .ans .sec:first-child{margin-top:8px}
 
 /* one lead at a time */
+.nw{white-space:nowrap}
 .dialing #shell{grid-template-columns:minmax(0,1fr)}.dialing #nav,.dialing .upd{display:none}.dialing #main{padding:0;overflow:hidden;scrollbar-gutter:auto}.dialing #main>*{max-width:none}
 .dl{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100dvh}.dl.end{display:grid;grid-template-rows:none;place-items:center;padding:24px}.dl.end .two-b{margin-top:22px}
 .dl-t{display:flex;align-items:center;gap:18px;min-height:54px;padding:0 28px;background:var(--deep);color:#fff}.dl-t .back{display:flex;align-items:center;gap:4px;width:auto;margin-left:-10px;padding:0 12px 0 6px;color:#C9D5CF;font-weight:580}.dl-t .nxt{margin:0;color:var(--lime)}.dl-i{flex:none;color:#C9D5CF;font-variant-numeric:tabular-nums}.dl-i b{font-weight:600}.dl-p{display:flex;gap:6px;margin:0 auto}.dl-p button{min-height:36px;padding:0 13px;border-radius:10px;color:#C9D5CF;font-size:.95rem;font-weight:560}.dl-p b{color:#fff;margin-left:3px;font-variant-numeric:tabular-nums}.dl-p .p-go button{background:rgba(255,255,255,.12);color:#fff}
