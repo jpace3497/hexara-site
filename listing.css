@@ -175,3 +175,5 @@
 .sh-a .btn.ok{background:var(--ink);border-color:var(--ink);color:#fff}
 .sh [hidden]{display:none!important}
 @media (max-width:560px){.sh{border-radius:24px}.sh-i{padding:22px 18px 18px}.sh h2{font-size:1.45rem}.sh label{margin-top:16px}.sh-a .btn{flex-basis:100%}.sh-a .btn.out{flex-basis:40%}}
+
+.cr{margin:28px 0 0;font-size:.82rem;line-height:1.5;color:#66706A;max-width:70ch}.cr a{color:inherit}
