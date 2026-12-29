@@ -5,7 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { clean, kind } from './words.js';
 const KEY = /^[0-9a-f]{64}$/, PAGE = 'https://hexara.net', DESK = 'https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec';
 const MOST = 7 * 60e3, FIRST = 12e3, LONE = 4000, LOUD = 500; // the longest call; how long it checks for a machine; how long it stays on with nobody listening; how loud counts as talking
-const DAY = 10000, FAST = 700 / 60, READ = 46.63 / 60, READMOST = 3000; // what Cloudflare gives away each day, what a second of quick listening uses, a second of reading along, and the most reading along gets
+const DAY = 10000, FAST = 10, READ = 46.63 / 60, READMOST = 3000; // what Cloudflare gives away each day, what a second of quick listening uses (9.7 by Cloudflare's own count on Dec 29), a second of reading along, and the most reading along gets
 const no = (code) => new Response('', { status: code }), sha = async (key) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const MU = Int16Array.from({ length: 256 }, (_, i) => { const u = ~i & 255, e = (u >> 4) & 7, x = (((u & 15) << 3) + 132 << e) - 132; return u & 128 ? -x : x; }); // the phone company's kind of sound, turned into the regular kind
 
