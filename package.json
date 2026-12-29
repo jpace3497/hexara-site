@@ -1,0 +1,1 @@
+{ "name": "hexara-listen", "private": true, "devDependencies": { "wrangler": "^4" } }
