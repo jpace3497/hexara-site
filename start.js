@@ -178,8 +178,8 @@
     extras();
     $('ys').textContent = (S.y ? 'You save ' : 'Save ') + usd((per(0) - per(1)) * 12);
     var work = k === 'growth' || k === 'autopilot' || S.x.indexOf('google') > -1, keep = { growth: 'A new page every month and Google work every week.', autopilot: 'Google work every week, and missed calls get a text back.', front: 'Missed calls get a text back and finished jobs ask for a review.' }[k] || 'We host it, keep it running and make your updates.';
-    var L = web() ? [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], FILES.length || S.got ? ['By ' + sd(D[0]), 'You send anything we\'re missing', 'We have what you added already.'] : ['By ' + sd(D[0]), 'You send your logo and photos', 'The page for that opens right after you pay.'], ['Around ' + sd(D[1]), 'You look it over on your phone', 'Tell us what to change. You get two rounds.'], ['Around ' + sd(D[2]), 'Your website goes live', work ? 'The Google work starts the same day.' : 'We connect your web address for you.', 1], ['After that', 'It keeps working for you', keep]]
-      : [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], ['This week', 'We set it up with you', 'One call to connect your number, calendar and Google reviews.'], ['Around ' + sd(7), 'Front Desk is on', 'The next call you miss gets a text back.', 1], ['After that', 'It keeps working for you', keep]];
+    var L = web() ? [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and the next steps.'], FILES.length || S.got ? ['By ' + sd(D[0]), 'You send anything we\'re missing', 'We have what you added already.'] : ['By ' + sd(D[0]), 'You send your logo and photos', 'The page for that opens right after you pay.'], ['Around ' + sd(D[1]), 'You look it over on your phone', 'Tell us what to change. You get two rounds.'], ['Around ' + sd(D[2]), 'Your website goes live', work ? 'The Google work starts the same day.' : 'We connect your web address for you.', 1], ['After that', 'It keeps working for you', keep]]
+      : [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and the next steps.'], ['This week', 'We set it up with you', 'One call to connect your number, calendar and Google reviews.'], ['Around ' + sd(7), 'Front Desk is on', 'The next call you miss gets a text back.', 1], ['After that', 'It keeps working for you', keep]];
     if (LIVE && !payLink()) L[0] = ['Today', 'You send us your order', 'Your Stripe invoice comes by email, with the Massachusetts sales tax on it.'];
     $('tl').innerHTML = L.map(function (x) { return '<li' + (x[3] ? ' class="go"' : '') + '><time>' + x[0] + '</time><div><b>' + x[1] + '</b><p>' + x[2] + '</p></div></li>'; }).join('');
     var X = plus(), H = [[S.k === 'rent' ? 'To fix' : S.k === 'front' ? 'First' : 'You want', list(S.a.goals, 4)]]; if (S.a.units) H.unshift(['Units', S.a.units[0]]); if (S.a.calendar) H.push(['Schedule', list(S.a.calendar, 2)]); if (S.a.answers) H.push(['Phone', list(S.a.answers, 2)]);
@@ -250,14 +250,17 @@
   }
   /* once per visit, so Joe can reach someone who fills in the first page and stops */
   function started() { if (!LIVE || S.sent || $('c-hp').value || performance.now() < 4000) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); }
+  /* the order waits with the email script. When Stripe says it's paid, the buyer gets their steps and Joe gets what they bought. */
+  function keep(ref) { return fetch('https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'hexara', ref: ref, pick: site(), name: S.f.name, biz: S.f.biz, tel: S.f.tel, mail: S.f.mail, what: S.f.what, web: S.f.web, state: S.f.state, files: S.got || FILES.length, said: answers() }) }).catch(function () {}); }
   function code() { var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', d = new Date(), o = 'HX-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-'; for (var i = 0; i < 4; i++) o += c.charAt(Math.floor(Math.random() * c.length)); return o; }
   $('pay').addEventListener('click', function () {
     if (!S.ok) { err(true); $('c-ok').focus({ preventScroll: true }); return; }
     if (!LIVE) { $('card').showModal(); return; }
     if ($('c-hp').value) { $('order').classList.add('no'); $('e-ok').textContent = 'That didn\'t send. Call or text 774-266-3739.'; return; }
     var b = $('pay'), ref = code(), l = payLink(); b.disabled = true; $('e-ok').textContent = FILES.length && !S.got ? 'Sending your files...' : l ? 'Taking you to Stripe...' : 'Sending...'; S.ref = ref; save();
-    post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () { return sending; }).then(function () {
-      if (l) { location.href = l + (l.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref + '&prefilled_email=' + encodeURIComponent(S.f.mail); return; }
+    var kept = l ? keep(ref) : 0;
+    post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () { return sending; }).then(function () { return Promise.race([kept, new Promise(function (ok) { setTimeout(ok, 3000); })]); }).then(function () {
+      if (l) { location.href = l + (l.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref + (site() ? '_' + site() : '') + '&prefilled_email=' + encodeURIComponent(S.f.mail); return; }
       b.disabled = false; $('w-r').dataset.owe = 1; show('welcome'); $('w-r').textContent = 'Nothing is charged yet. Your Stripe invoice comes by email, with the Massachusetts sales tax on it.';
     }).catch(function () { b.disabled = false; $('order').classList.add('no'); $('e-ok').textContent = 'That didn\'t send. Call or text 774-266-3739.'; });
   });
