@@ -39,16 +39,16 @@ export class Room extends DurableObject {
 
   // ---- the sound ----
   take(x) {
-    if (typeof x !== 'string' || x.length > 6000) return; let m; try { m = JSON.parse(x); } catch { return; } if (m.event === 'stop') return this.shut(); if (m.event === 'start') { this.vm = !!(m.start && m.start.customParameters && m.start.customParameters.vm); return; } if (m.event !== 'media' || !m.media) return;
+    if (typeof x !== 'string' || x.length > 6000) return; let m; try { m = JSON.parse(x); } catch { return; } if (m.event === 'stop') return this.shut(); if (m.event === 'start') { const c = m.start && m.start.customParameters || {}; this.vm = !!c.vm; if (c.off) { this.fed = 0; this.enough(); } return; /* off: Efficiency's switched off, so it only plays the call */ } if (m.event !== 'media' || !m.media) return;
     const s = atob(m.media.payload || ''), n = s.length, us = m.media.track === 'outbound', b = new Uint8Array(n + 1); b[0] = us ? 1 : 0; let sum = 0; for (let i = 0; i < n; i++) { const c = s.charCodeAt(i), v = MU[c]; b[i + 1] = c; sum += v * v; } this.ears.forEach((w) => { try { w.send(b); } catch { this.ears.delete(w); } });
     const loud = Math.sqrt(sum / Math.max(1, n)) > LOUD, me = b.subarray(1); if (us && loud) this.spoke += n / 8; if (!us && !this.done) this.feed(me); this.read(us ? 'jess' : 'them', me, loud);
   }
 
   // ---- the first few seconds: a person, or a machine? ----
   async open() {
-    for (const [model, how] of [['@cf/deepgram/flux', { encoding: 'linear16', sample_rate: '16000' }], ['@cf/deepgram/nova-3', { encoding: 'linear16', sample_rate: '16000', interim_results: true, language: 'en' }]]) {
+    for (const [model, how] of [['@cf/deepgram/flux', { encoding: 'linear16', sample_rate: '16000' }], ['@cf/deepgram/flux', { encoding: 'linear16', sample_rate: '16000' }], ['@cf/deepgram/nova-3', { encoding: 'linear16', sample_rate: '16000', interim_results: true, language: 'en' }]]) {
       if (this.done) return; try {
-        const r = await this.env.AI.run(model, how, { websocket: true }), w = r && r.webSocket; if (!w) { this.bad = model + ' ' + (r && r.status); continue; } w.accept(); if (this.done) { w.close(); return; } w.addEventListener('message', (e) => this.hear(e.data)); const gone = () => { if (this.stt === w) this.stt = null; }; w.addEventListener('close', gone); w.addEventListener('error', gone); this.stt = w; this.model = model; this.hold.forEach((b) => w.send(b)); this.hold = []; return;
+        const r = await this.env.AI.run(model, how, { websocket: true }), w = r && r.webSocket; if (!w) { this.bad = model + ' ' + (r && r.status); continue; } w.accept(); if (this.done) { w.close(); return; } w.addEventListener('message', (e) => this.hear(e.data)); const gone = () => { if (this.stt !== w) return; this.stt = null; if (this.done || this.redo) return; this.redo = 1; if (this.now) { this.old = clean(this.old + ' ' + this.now); this.now = ''; } this.ctx.waitUntil(this.open()); }; /* dropped out: gets back on, once */ w.addEventListener('close', gone); w.addEventListener('error', gone); this.stt = w; this.model = model; this.hold.forEach((b) => w.send(b)); this.hold = []; return;
       } catch (e) { this.bad = model + ' ' + this.gone(e); }
     }
     this.hold = []; this.tell({ no: this.bad || 'x' }); this.ctx.waitUntil(this.desk({ bad: this.bad || 'no answer' }).catch(() => {})); this.enough();
