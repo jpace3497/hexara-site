@@ -1,4 +1,4 @@
-// hexara.pages.dev/roofing/Smith-Roofing: the link you text. Messages shows a picture of the website with their name on it,
+// gethexara.pages.dev/roofing/Smith-Roofing: the link you text. Messages shows a picture of the website with their name on it,
 // and whoever taps it lands on hexara.net with their name already typed in.
 import wasm from './pic.wasm';
 import SITES from './sites.json';
@@ -40,21 +40,26 @@ ${bot ? '' : `<script>location.replace(${JSON.stringify(to).replace(/</g, '\\u00
 `;
 }
 
+// the picture for one name: kept once it's made, so most of the time it's only handed over
+const at = (o, slug, name, v) => new Request(`${o}/i/${slug}/${write(name)}.jpg?v=${v}`);
+async function picture(c, u, slug, s, name) {
+  const cache = caches.default, key = at(u.origin, slug, name, s.v), old = await cache.match(key); if (old) return old;
+  const f = await c.env.ASSETS.fetch(new URL(`/d/${slug}.bin`, u)); if (!f.ok) throw new Error('file ' + f.status);
+  const out = draw(await f.arrayBuffer(), name), r = new Response(out, { headers: { 'content-type': 'image/jpeg', 'content-length': String(out.byteLength), 'cache-control': 'public, max-age=31536000, immutable', 'access-control-allow-origin': '*' } });
+  c.waitUntil(cache.put(key, r.clone())); return r;
+}
+
 export async function onRequest(c) {
-  const { request, env } = c, u = new URL(request.url), p = u.pathname.split('/').filter(Boolean);
+  const { request } = c, u = new URL(request.url), p = u.pathname.split('/').filter(Boolean);
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not here', { status: 405, headers: { allow: 'GET, HEAD' } });
   if (p[0] === 'ok') return new Response('hexara links', { headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
   if (p[0] === 'i') { // the picture
     const slug = p[1], s = Object.hasOwn(SITES, slug ?? '') && SITES[slug]; if (!s) return go(HOME + 'img/og/market.jpg');
     const name = read((p[2] ?? '').replace(/\.jpg$/i, '')), plain = `${HOME}img/og/${s.k}.jpg?v=${s.v}`; if (!name) return go(plain);
-    const cache = caches.default, key = new Request(`${u.origin}/i/${slug}/${write(name)}.jpg?v=${s.v}`), old = await cache.match(key); if (old) return old;
-    try {
-      const f = await env.ASSETS.fetch(new URL(`/d/${slug}.bin`, u)); if (!f.ok) throw new Error('file ' + f.status);
-      const out = draw(await f.arrayBuffer(), name), r = new Response(out, { headers: { 'content-type': 'image/jpeg', 'content-length': String(out.byteLength), 'cache-control': 'public, max-age=31536000, immutable', 'access-control-allow-origin': '*' } });
-      c.waitUntil(cache.put(key, r.clone())); return r;
-    } catch (e) { console.error(e); return go(plain); }
+    try { return await picture(c, u, slug, s, name); } catch (e) { console.error(e); return go(plain); }
   }
   const slug = (p[0] ?? '').toLowerCase(), s = Object.hasOwn(SITES, slug) && SITES[slug]; if (!s) return go(HOME + (p.length ? 'marketplace.html' : ''));
   const name = read(p[1] ?? '') || clean(u.searchParams.get('for') ?? ''), bot = BOT.test(request.headers.get('user-agent') ?? '');
+  if (bot && name) c.waitUntil(picture(c, u, slug, s, name).then((r) => r.body?.cancel(), (e) => console.error(e))); // Messages asks for the picture next, so make it now
   return new Response(page(s, slug, name, u.origin, bot), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', vary: 'User-Agent', 'x-robots-tag': 'noindex', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff' } });
 }
