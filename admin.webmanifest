@@ -1,0 +1,1 @@
+{ "name": "Hexara Admin", "short_name": "Hexara", "start_url": "admin.html", "scope": "./admin.html", "display": "standalone", "background_color": "#F4F5F2", "theme_color": "#0C2B23", "icons": [{ "src": "img/logo.png", "sizes": "512x512", "type": "image/png" }] }

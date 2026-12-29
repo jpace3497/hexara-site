@@ -2,26 +2,32 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admin | Hexara</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0F1412">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0C2B23">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hexara">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://go.hexara.net; manifest-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="manifest" href="admin.webmanifest">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="admin.css?v=2da2a52d">
+<link rel="stylesheet" href="admin.css?v=c783ffb4">
 </head>
 <body class="out">
-<header class="hd"><div class="hd-in">
-  <a class="logo" href="#"><svg width="26" height="22" viewBox="0 0 200 173.2" aria-hidden="true"><path d="M50 0 0 86.600 50 173.200h43v-24H63.800L27.700 86.600 63.800 24H93V0zM71.900 38 43.800 86.600l28.100 48.600H93v-24h-7.200L71.500 86.600 85.800 62H93V38z" fill="#fff"/><path d="M107 0v24h29.100l36.100 62.600-36.100 62.600H107v24h43l50-86.600L150 0zm0 38v24h7.200l14.200 24.600-14.200 24.600H107v24h21l28.100-48.600L128 38z" fill="#D8FF5A"/></svg>Hexara <span>Admin</span></a>
-  <div class="hd-r" id="hd-r" hidden><a class="btn lime sm" href="#new">New sale</a><button class="me" id="me" type="button" aria-expanded="false" aria-controls="menu" aria-label="Your account">J</button></div>
-  <div class="menu" id="menu" hidden><p>joe@gethexara.com</p><button type="button" data-do="out">Sign out</button><button type="button" data-do="outall">Sign out everywhere</button></div>
-</div></header>
-<main id="app" tabindex="-1"><noscript><p class="lone">This page needs JavaScript turned on.</p></noscript></main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="door"><noscript><p>This page needs JavaScript turned on.</p></noscript></div>
+<div id="shell" hidden>
+  <nav id="nav" aria-label="Admin"></nav>
+  <main id="main" tabindex="-1"></main>
+  <aside id="side" aria-label="Their page" tabindex="-1" hidden></aside>
+</div>
+<dialog id="sheet" aria-labelledby="sh-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <script defer src="plans.js?v=1ba87b44"></script>
 <script defer src="pay.js?v=a25113ca"></script>
-<script defer src="admin.js?v=c28c9c93"></script>
+<script defer src="admin.js?v=9f11d077"></script>
 </body>
 </html>

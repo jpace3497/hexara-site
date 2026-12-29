@@ -676,13 +676,15 @@ footer .logo{color:#fff;font-size:1.2rem}
     var QQ={summary:$('q-summary').value,range:'',start:'—',deposit:'—',monthly:Q.monthly||'—',lines:Q.lines||'—'};
     /* bots: they fill the hidden box, send within a few seconds, or type random letters. a real person still gets the number to call */
     if((E['_honey']&&E['_honey'].value)||performance.now()<4000||(window.HXU&&(HXU.junk(C.name)||HXU.junk(C.message)))){btn.disabled=false;note.textContent="That didn't send. Call or text us at 774-266-3739.";return;}
-    QQ.files=AF.map(function(x){return x.name;}).join(', ');
+    QQ.files=AF.map(function(x){return x.name;}).join(', ');HXB.lead(C);
     readAtt().then(function(files){return HXB.post({action:'quote',contact:C,quote:QQ,files:files});}).then(function(j){if(!j||!j.ok)throw 0;HXB.show(C,QQ);})
     .catch(function(er){if(window.console)console.error("hx",er);note.textContent="That didn't send. Call or text us at 774-266-3739.";})
     .then(function(){btn.disabled=false;});});
 
   /* booking */
   var HXB=window.HXB={url:'https://script.google.com/macros/s/AKfycby3kZE0D5HBame-M38abITuFzu_fLoEqwYOR_tJ56TzE-RdixMKmtMkoQMUZs0PARncEA/exec',
+    /* the same person goes on Joe's leads list. Nothing here waits for it. */
+    lead:function(C,when){var Q=window.HXQ||{},k=[C.phone,C.message,when||''].join();if(HXB.had===k)return;HXB.had=k;try{fetch('https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',src:'form',name:C.name,biz:C.business,tel:C.phone,mail:C.email,what:C.industry,msg:when?'':C.message,files:AF.length,want:Q.picked?String(Q.lines||'').split(':')[0]:'',price:Q.picked?String(Q.monthly||'').replace('/mo',' a month'):'',call:when||0})}).catch(function(){});}catch(e){}},
     post:function(d){return fetch(HXB.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json();});},
     show:function(C,QQ){
       var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
@@ -711,7 +713,7 @@ footer .logo{color:#fff;font-size:1.2rem}
       }).catch(function(){pickTxt.textContent="Couldn't load times. Call or text 774-266-3739.";});}
       go.addEventListener('click',function(){if(!sel)return;go.disabled=true;go.textContent='Booking...';
         HXB.post({action:'book',start:sel,contact:C,quote:QQ}).then(function(j){
-          if(j&&j.ok){var d=new Date(j.when);bk.innerHTML='';var o=el('div','ok');var i2=el('i',null,'✓');i2.setAttribute('aria-hidden','true');o.appendChild(i2);o.appendChild(el('span',null,"You're booked."));bk.appendChild(o);
+          if(j&&j.ok){var d=new Date(j.when);HXB.lead(C,d.getTime()||new Date(sel).getTime());bk.innerHTML='';var o=el('div','ok');var i2=el('i',null,'✓');i2.setAttribute('aria-hidden','true');o.appendChild(i2);o.appendChild(el('span',null,"You're booked."));bk.appendChild(o);
             bk.appendChild(el('h3',null,fD(d,{weekday:'long',month:'long',day:'numeric'})+' at '+fD(d,{hour:'numeric',minute:'2-digit'})));
             bk.appendChild(el('p','sub','A calendar invite with the Google Meet link is on its way to '+C.email+'. Talk soon.'));return;}
           if(j&&j.error==='taken'){msg.textContent='That time just got taken. Pick another.';sel=null;go.textContent='Book this time';load();return;}

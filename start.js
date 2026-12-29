@@ -242,16 +242,19 @@
       quote: { summary: order() + (S.y ? ', paid for the year' : ', paid monthly'), range: S.y ? usd(due) + ' for the year' : usd(pm) + '/mo', start: '$0 to build', deposit: usd(due) + ' today', monthly: S.y ? usd(due) + '/yr, renews each year' : S.k === 'front' ? usd(pm) + '/mo, month to month' : usd(pm) + '/mo for 12 months, then month to month', lines: answers().join(' | '), files: '' }, files: [] };
   }
   /* once per visit, so Joe can reach someone who fills in the first page and stops */
-  function started() { if (!LIVE || S.sent || $('c-hp').value || performance.now() < 4000) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); }
+  function started() { if (!LIVE || S.sent || $('c-hp').value || performance.now() < 4000) return; S.sent = 1; save(); post(letter('STARTED CHECKOUT, NOT PAID YET')).catch(function () {}); lead('checkout'); }
   /* the order waits with the email script. When Stripe says it's paid, the buyer gets their steps and Joe gets what they bought. */
-  function keep(ref) { return fetch('https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'hexara', ref: ref, pick: site(), name: S.f.name, biz: S.f.biz, tel: S.f.tel, mail: S.f.mail, what: S.f.what, web: S.f.web, state: S.f.state, files: S.got || FILES.length, want: order(), price: usd(total()) + (S.y ? ' for the year' : ' a month'), url: payLink(), said: answers() }) }).catch(function () {}); }
+  function keep(ref) { return hand({ kind: 'hexara', ref: ref, state: S.f.state, url: payLink(), said: answers() }); }
+  /* and Joe's admin page shows them as a lead until they pay */
+  function lead(src) { hand({ kind: 'lead', src: src }); }
+  function hand(o) { return fetch('https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ pick: site(), name: S.f.name, biz: S.f.biz, tel: S.f.tel, mail: S.f.mail, what: S.f.what, web: S.f.web, files: S.got || FILES.length, want: order(), price: usd(total()) + (S.y ? ' for the year' : ' a month') }, o)) }).catch(function () {}); }
   function code() { var c = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', d = new Date(), o = 'HX-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-'; for (var i = 0; i < 4; i++) o += c.charAt(Math.floor(Math.random() * c.length)); return o; }
   $('pay').addEventListener('click', function () {
     if (!S.ok) { err(true); $('c-ok').focus({ preventScroll: true }); return; }
     if (!LIVE) { $('card').showModal(); return; }
     if ($('c-hp').value) { $('order').classList.add('no'); $('e-ok').textContent = 'That didn\'t send. Call or text 774-266-3739.'; return; }
     var b = $('pay'), ref = code(), l = payLink(); b.disabled = true; $('e-ok').textContent = FILES.length && !S.got ? 'Sending your files...' : l ? 'Taking you to Stripe...' : 'Sending...'; S.ref = ref; save();
-    var kept = l ? keep(ref) : 0;
+    var kept = l ? keep(ref) : lead('order');
     post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () { return sending; }).then(function () { return Promise.race([kept, new Promise(function (ok) { setTimeout(ok, 3000); })]); }).then(function () {
       if (l) { location.href = l + (l.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref + (site() ? '_' + site() : '') + '&prefilled_email=' + encodeURIComponent(S.f.mail); return; }
       b.disabled = false; $('w-r').dataset.owe = 1; show('welcome'); $('w-r').textContent = 'Nothing is charged yet. Your Stripe invoice comes by email, with the Massachusetts sales tax on it.';
