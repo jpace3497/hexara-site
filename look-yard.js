@@ -29,7 +29,7 @@ function mount(host,k,phone,onend,solo){
     /* the buyer's own business name in place of the sample one */
     brand:function(v){var a=d.brand,re=new RegExp(a,'gi');if(!T.bn){T.bn=[];var w=document.createTreeWalker(s,4),x;while((x=w.nextNode())){if(x.data.toLowerCase().indexOf(a.toLowerCase())>-1)T.bn.push([x,x.data]);}}
       T.bn.forEach(function(p){p[0].data=v?p[1].replace(re,function(m){return m===m.toUpperCase()?v.toUpperCase():v;}):p[1];});
-      qa('[data-fit]').forEach(function(e){var n=+e.dataset.fit.split(',')[phone?1:0]||14;e.style.transform=v&&v.length>n?'scale('+Math.max(.5,n/v.length).toFixed(3)+')':'';});}};
+      qa('[data-fit]').forEach(function(e){var n=+e.dataset.fit.split(',')[phone?1:0]||14;var f=v&&v.length>n?Math.max(.44,n/v.length).toFixed(3):'';if('zoom' in e.style)e.style.zoom=f;else e.style.transform=f?'scale('+f+')':'';});}};
   qa('[data-go]').forEach(function(b){b.addEventListener('click',function(){T.go(+b.dataset.go);});});
   T.vids=function(){qa('video').forEach(function(m){var x=m.closest('section'),want=vis&&!reduce&&!dead&&(x?secs.indexOf(x)===T.n:T.n<=(d.back||0));if(want){m.muted=true;if(m.paused){var p=m.play();if(p&&p.catch)p.catch(function(){});}}else if(!m.paused){if(!vis)m.pause();else setTimeout(function(){var y=m.closest('section');if(y?secs.indexOf(y)!==T.n:T.n>(d.back||0))m.pause();},1500);}});};
   d.init(T);
