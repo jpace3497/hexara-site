@@ -43,7 +43,7 @@ ${bot ? '' : `<script>location.replace(${JSON.stringify(to).replace(/</g, '\\u00
 export async function onRequest(c) {
   const { request, env } = c, u = new URL(request.url), p = u.pathname.split('/').filter(Boolean);
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not here', { status: 405, headers: { allow: 'GET, HEAD' } });
-  if (p[0] === 'ok') return new Response('ok', { headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
+  if (p[0] === 'ok') return new Response('hexara links', { headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
   if (p[0] === 'i') { // the picture
     const slug = p[1], s = Object.hasOwn(SITES, slug ?? '') && SITES[slug]; if (!s) return go(HOME + 'img/og/market.jpg');
     const name = read((p[2] ?? '').replace(/\.jpg$/i, '')), plain = `${HOME}img/og/${s.k}.jpg?v=${s.v}`; if (!name) return go(plain);
