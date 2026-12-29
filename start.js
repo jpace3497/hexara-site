@@ -1,8 +1,10 @@
 /* The checkout. Loads after plans.js, which holds the prices. */
 (function () {
   'use strict';
-  /* Stripe payment links: [paid monthly, paid for the year]. If one is emptied, the order goes to Joe and nothing is charged. */
+  /* Stripe payment links: [paid monthly, paid for the year]. Every order is paid on Stripe. */
   var PAY = { basic: ['https://buy.stripe.com/9B69AT57085I2Kx5cK0Fi07', 'https://buy.stripe.com/4gM8wPbvo1Hkbh3eNk0Fi08'], growth: ['https://buy.stripe.com/bJe7sLeHAdq2gBn7kS0Fi09', 'https://buy.stripe.com/6oUcN5ark4Tw70NbB80Fi0a'], autopilot: ['https://buy.stripe.com/dRm3cv7f81Hkcl70Wu0Fi0b', 'https://buy.stripe.com/aFadR942W71E3OBcFc0Fi0c'], front: ['https://buy.stripe.com/3cI28r2YS99MdpbeNk0Fi0d', 'https://buy.stripe.com/fZu4gz2YSclY98V8oW0Fi0e'], site: ['https://buy.stripe.com/8x2fZhbvo0Dg3OB34C0Fi0f', 'https://buy.stripe.com/eVq4gz7f8clY3OBcFc0Fi0g'], rent: ['https://buy.stripe.com/28EdR9dDw4Tw3OBcFc0Fi0h', 'https://buy.stripe.com/6oUdR92YSgCecl748G0Fi0i'] };
+  /* the same, for a website plus what they added */
+  var PLUS = { basic: { front: ['https://buy.stripe.com/9B6fZharkfya3OBgVs0Fi0j', 'https://buy.stripe.com/5kQ14n2YS4Twbh35cK0Fi0k'] }, site: { google: ['https://buy.stripe.com/9B64gz42Weu6gBneNk0Fi0l', 'https://buy.stripe.com/3cIeVd7f82LoetfbB80Fi0m'], front: ['https://buy.stripe.com/4gM14n9ng5XA98V6gO0Fi0n', 'https://buy.stripe.com/00wdR91UO4Tw84R8oW0Fi0o'], both: ['https://buy.stripe.com/9B63cv2YS4Twbh3cFc0Fi0p', 'https://buy.stripe.com/6oU28rczsadQ3OB34C0Fi0q'] }, rent: { google: ['https://buy.stripe.com/fZu4gz0QKeu6cl70Wu0Fi0r', 'https://buy.stripe.com/6oUdR90QKdq2etf9t00Fi0s'], front: ['https://buy.stripe.com/fZubJ1fLE5XAetffRo0Fi0t', 'https://buy.stripe.com/28E4gzgPIdq2dpbbB80Fi0u'], both: ['https://buy.stripe.com/28E7sL7f871E4SFbB80Fi0v', 'https://buy.stripe.com/dRmbJ15703Ps84RbB80Fi0w'] } };
   /* Massachusetts sales tax on the rent platform. Until ready, a Massachusetts order gets an invoice with the tax on it. */
   var TAX = { ready: false, rate: .0625 };
   var LIVE = /(^|\.)hexara\.net$/.test(location.hostname);
@@ -161,7 +163,10 @@
   function named(L, k) { var x = L.filter(function (l) { return l[0] === k; })[0]; return x ? x[1] : ''; }
   function plus() { var g = groups().filter(function (x) { return x.k === 'needs'; })[0]; return g ? g.o.filter(function (o) { return extra(o) && (S.a.needs || []).indexOf(bare(o)) > -1; }).map(bare) : []; }
   function taxed() { return S.k === 'rent' && $('c-state').value === 'MA'; }
-  function payLink() { if (S.x.length) return ''; /* no payment page for a website plus one add-on yet: Joe sends the link */ var l = (PAY[S.k] || PAY.site)[S.y]; return taxed() && !TAX.ready ? '' : l; }
+  function payLink() {
+    var z = HXU.as(S.k, S.x), k = z[0], x = z[1], l = x.length ? (PLUS[k] || PLUS.site)[x.length > 1 ? 'both' : x[0]] : PAY[k] || PAY.site;
+    return !l || taxed() && !TAX.ready ? '' : l[S.y];
+  }
   function err(on) { $('order').classList.toggle('no', on); $('e-ok').textContent = on ? 'Tick the box first.' : !LIVE || payLink() ? 'Your card goes in on Stripe\'s secure page.' : 'Nothing is charged on this page.'; }
   function draw() {
     var k = S.k, p = HXP[k], due = total(), pm = per(0), D = days(), st = steps(), at = st.indexOf(S.v), b = base(), i = CHAIN.indexOf(b), can = i > -1 && i < 2, bk = (S.a.needs || []).indexOf('Online booking') > -1;
@@ -175,7 +180,7 @@
     var work = k === 'growth' || k === 'autopilot' || S.x.indexOf('google') > -1, keep = { growth: 'A new page every month and Google work every week.', autopilot: 'Google work every week, and missed calls get a text back.', front: 'Missed calls get a text back and finished jobs ask for a review.' }[k] || 'We host it, keep it running and make your updates.';
     var L = web() ? [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], FILES.length || S.got ? ['By ' + sd(D[0]), 'You send anything we\'re missing', 'We have what you added already.'] : ['By ' + sd(D[0]), 'You send your logo and photos', 'The page for that opens right after you pay.'], ['Around ' + sd(D[1]), 'You look it over on your phone', 'Tell us what to change. You get two rounds.'], ['Around ' + sd(D[2]), 'Your website goes live', work ? 'The Google work starts the same day.' : 'We connect your web address for you.', 1], ['After that', 'It keeps working for you', keep]]
       : [['Today', 'You pay ' + usd(due) + ' and we start', 'You get a receipt and a text from Joe.'], ['This week', 'We set it up with you', 'One call to connect your number, calendar and Google reviews.'], ['Around ' + sd(7), 'Front Desk is on', 'The next call you miss gets a text back.', 1], ['After that', 'It keeps working for you', keep]];
-    if (LIVE && !payLink()) L[0] = ['Today', 'You send us your order', 'Joe texts you a secure link to pay. It\'s ' + usd(due) + (S.y ? ' for the year.' : ' for the first month.')];
+    if (LIVE && !payLink()) L[0] = ['Today', 'You send us your order', 'Your Stripe invoice comes by email, with the Massachusetts sales tax on it.'];
     $('tl').innerHTML = L.map(function (x) { return '<li' + (x[3] ? ' class="go"' : '') + '><time>' + x[0] + '</time><div><b>' + x[1] + '</b><p>' + x[2] + '</p></div></li>'; }).join('');
     var X = plus(), H = [[S.k === 'rent' ? 'To fix' : S.k === 'front' ? 'First' : 'You want', list(S.a.goals, 4)]]; if (S.a.units) H.unshift(['Units', S.a.units[0]]); if (S.a.calendar) H.push(['Schedule', list(S.a.calendar, 2)]); if (S.a.answers) H.push(['Phone', list(S.a.answers, 2)]);
     if (web()) { var lk = [S.k === 'rent' ? '' : named(LOOKS, S.a.style), S.a.color === 'any' ? '' : named(COLORS, S.a.color).toLowerCase()].filter(Boolean).join(', '); H.push(['The look', lk || 'You decide']); }
@@ -253,7 +258,7 @@
     var b = $('pay'), ref = code(), l = payLink(); b.disabled = true; $('e-ok').textContent = FILES.length && !S.got ? 'Sending your files...' : l ? 'Taking you to Stripe...' : 'Sending...'; S.ref = ref; save();
     post(letter(l ? 'NEW ORDER, went to Stripe to pay' : 'NEW ORDER, NOT PAID YET', ref)).then(function () { return sending; }).then(function () {
       if (l) { location.href = l + (l.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + ref + '&prefilled_email=' + encodeURIComponent(S.f.mail); return; }
-      b.disabled = false; $('w-r').dataset.owe = 1; show('welcome'); $('w-r').textContent = taxed() ? 'Nothing is charged yet. Joe will email your invoice with the Massachusetts sales tax on it.' : 'Nothing is charged yet. Joe will text you a secure link to pay.';
+      b.disabled = false; $('w-r').dataset.owe = 1; show('welcome'); $('w-r').textContent = 'Nothing is charged yet. Your Stripe invoice comes by email, with the Massachusetts sales tax on it.';
     }).catch(function () { b.disabled = false; $('order').classList.add('no'); $('e-ok').textContent = 'That didn\'t send. Call or text 774-266-3739.'; });
   });
   $('nope').addEventListener('click', function () { $('card').close(); });
