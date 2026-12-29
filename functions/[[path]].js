@@ -1,4 +1,4 @@
-// gethexara.pages.dev/roofing/Smith-Roofing: the link you text. Messages shows a picture of the website with their name on it,
+// go.hexara.net/roofing/Smith-Roofing: the link you text. Messages shows a picture of the website with their name on it,
 // and whoever taps it lands on hexara.net with their name already typed in.
 import wasm from './pic.wasm';
 import SITES from './sites.json';
@@ -51,6 +51,7 @@ async function picture(c, u, slug, s, name) {
 
 export async function onRequest(c) {
   const { request } = c, u = new URL(request.url), p = u.pathname.split('/').filter(Boolean);
+  if (u.hostname === 'gethexara.pages.dev') return new Response(null, { status: 301, headers: { location: 'https://go.hexara.net' + u.pathname + u.search, 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=3600' } }); // everything lives on hexara.net
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not here', { status: 405, headers: { allow: 'GET, HEAD' } });
   if (p[0] === 'ok') return new Response('hexara links', { headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
   if (p[0] === 'i') { // the picture

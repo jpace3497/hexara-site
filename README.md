@@ -1,6 +1,6 @@
 # Hexara share links
 
-When someone types a business name on a Marketplace website and taps Share, the link points here, for example `/roofing/Smith-Roofing`.
+When someone types a business name on a Marketplace website and taps Share, the link points here, for example `go.hexara.net/roofing/Smith-Roofing`. The `go` record for hexara.net is at Squarespace, and it points to the Cloudflare Pages project `gethexara`.
 
 - The page tells Messages, Facebook and the rest to show a picture of that website with their name on it. Whoever taps the link goes straight to hexara.net with the name already typed in.
 - `functions/[[path]].js` answers the link. `functions/pic.wasm` draws the name on the picture. `public/d/` holds the pictures and letters it draws with. `functions/sites.json` holds the titles.
