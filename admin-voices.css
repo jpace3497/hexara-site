@@ -1,0 +1,12 @@
+/* Who does the talking */
+.vo header{align-items:center}.vo header p{margin-top:4px}.vo-g{grid-template-columns:repeat(2,minmax(130px,1fr));flex:none}
+.vo-t{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:1.12rem;font-weight:620;line-height:1.4;min-height:2.8em}
+.vo-h,.vo-r{display:grid;grid-template-columns:46px minmax(84px,1fr) minmax(108px,1.05fr) minmax(64px,.7fr) minmax(76px,.85fr) minmax(112px,1.05fr) minmax(56px,.65fr) minmax(70px,.75fr) 146px;gap:0 16px;align-items:center}
+.vo-h{margin-top:8px;padding-bottom:8px;color:var(--soft);font-size:.92rem;line-height:1.25;align-items:end}
+.vo-r{min-height:70px;border-top:1px solid var(--line)}.vo-r .kd-sw{padding:0}.vo-r .kd-sw[aria-checked=true] i{background:var(--green)}
+.vo-w b{display:block;font-size:1.14rem;font-weight:700;letter-spacing:-.02em}.vo-w small,.vo-n small{display:block;color:var(--soft);font-size:.92rem;white-space:nowrap}.vo-r.top .vo-w small{color:var(--green);font-weight:620}
+.vo-s input{width:100%;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;color:var(--ink)}
+.vo-n b{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.vo-n b.dim{font-weight:500;color:var(--soft)}
+.vo-r.off .vo-w,.vo-r.off .vo-n,.vo-r.off .vo-s{opacity:.5}.vo-r .btn{justify-content:center;white-space:nowrap}.vo-f{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);line-height:1.45;min-height:3.6em}
+.vop-w{display:grid;align-content:center;min-height:4.35em}.vop-w p{line-height:1.45}
+.rc .ofp[data-k=vop] .chips button{padding-inline:13px}
