@@ -10,3 +10,5 @@
 .vo-r.off .vo-w,.vo-r.off .vo-n,.vo-r.off .vo-s{opacity:.5}.vo-r .btn{justify-content:center;white-space:nowrap}.vo-f{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);line-height:1.45;min-height:3.6em}
 .vop-w{display:grid;align-content:center;min-height:4.35em}.vop-w p{line-height:1.45}
 .rc .ofp[data-k=vop] .chips button{padding-inline:13px}
+/* the list needs the whole width until there's room for both */
+@media (max-width:1799px){.ai.hwa:has(.vo){grid-template-columns:minmax(0,1fr)}.hwa:has(.vo)>.ai-s{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start;margin-top:28px}}
