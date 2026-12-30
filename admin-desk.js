@@ -62,7 +62,7 @@
     function todo() {
       const l = agenda(), due = l.filter((j) => j.t < tonight()), done = A.D.todos.filter((x) => x.done >= start(NOW())).sort((a, b) => a.done - b.done), q = U.qw;
       return h`<section class="dk-p" data-k="do"><header><h2>To do</h2>${due.length ? h`<span>${due.length} left today</span>` : done.length ? h`<span>All done for today</span>` : ''}</header>
-        <form class="dk-add" data-f="quick" novalidate><label><span class="vh">Add a task</span>${ic('plus', 20)}<input id="qt" name="x" maxlength="200" autocomplete="off" placeholder="Add a task. Call the bank tomorrow at 3"></label><output id="qw">${q}</output><button class="btn sm" id="qb"${q ? '' : new Raw(' hidden')}>Add</button></form>
+        <form class="dk-add" data-f="quick" novalidate><label><span class="vh">Add a task</span>${ic('plus', 20)}<input id="qt" name="x" maxlength="200" autocomplete="off" placeholder="Add a task. Call the bank tomorrow at 3"></label><output id="qw">${q}</output><button class="btn sm" id="qb"${q ? '' : new Raw(' hidden')}>Add</button></form>${X4.today()}
         ${due.length || done.length ? h`<ul class="jobs dk-j" data-k="l">${due.map(row)}${done.map((x) => h`<li class="job dk-dn" data-k="${'d' + x.id}" data-g="${'d' + x.id}"><button class="tick" type="button" data-do="undone" data-t="${x.id}" aria-label="Not done: ${x.x}">${ic('check', 16)}</button><p class="job-t"><b>${x.x}</b></p></li>`)}</ul>` : h`<p class="nil-p" data-k="nil">Nothing on your list. Type one in, or it fills up by itself when somebody needs you.</p>`}</section>`;
     }
     function ahead() { // the next two weeks: tasks, calls, money and websites going live. Somebody who's interested shows no matter how far off their day is.
