@@ -1,7 +1,15 @@
-/* What Jess is offering */
-.ofp{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 40px;align-items:start;margin-top:4px;padding-top:16px;border-top:1px solid var(--line)}
-.ofp h3{font-size:1.06rem;font-weight:660}.rc .ofp .chips.on{flex-wrap:wrap;overflow:visible;margin-top:10px}.rc .ofp .chips button{min-width:0;max-width:100%;line-height:1.25;padding-inline:18px;font-size:1rem}
-.ofp .kd-sw{padding:0;min-height:36px;white-space:nowrap}.ofp .kd-sw[aria-checked=true] i{background:var(--jess)}.ofp-w{display:grid;align-content:start;min-height:4.35em;margin-top:6px}.ofp-w p{grid-area:1/1;line-height:1.45}.ofp-w p+p{visibility:hidden}.ofp .dim b{color:var(--ink);font-weight:640}
+/* Step 3, the offer: no website on the left, has a website on the right */
+.of3 header p{margin-top:4px}.oc2-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;align-items:stretch}
+.oc2{display:flex;flex-direction:column;padding:20px 22px 16px;border-radius:18px;background:var(--bg)}.iq .oc2 header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:0;border:0}.iq .oc2 header h3{margin:0;font-size:1.34rem;font-weight:720;letter-spacing:-.025em}.iq .oc2 header p{display:flex;align-items:baseline;gap:7px;margin:0;color:var(--soft)}.oc2-n{color:var(--ink);font-size:1.6rem;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.oc2-p{margin-top:2px;color:var(--soft)}.oc2 .chips,.of3>.chips{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}.oc2-s{min-height:2.9em;margin-top:9px;color:var(--soft);line-height:1.45}
+.iq .oc2 h4{margin:12px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:1rem;font-weight:660}
+.rd{display:grid;gap:9px;margin:10px 0 0;padding:0;list-style:none}.rd li{line-height:1.45}.rd .us{max-width:94%;padding:11px 15px;border-radius:14px 14px 14px 4px;background:var(--deep);color:#fff}.rd .them{color:var(--soft)}
+.oc2-m{margin-top:12px;color:var(--soft);line-height:1.45}.oc2 footer{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;margin-top:auto;padding-top:14px}.oc2 footer .kd-sw{margin-left:auto}.oc2 footer p{flex-basis:100%;color:var(--soft)}.oc2-i{margin-top:14px;color:var(--soft)}
+/* Step 2, before every call */
+.bf header p{margin-top:4px}.bf-h,.bf li{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.25fr);gap:0 20px;align-items:center}.bf-h{margin-top:16px;padding-bottom:9px;border-bottom:1px solid var(--line);color:var(--soft);font-size:.95rem}
+.bf li{min-height:62px;padding-block:9px;border-bottom:1px solid var(--line)}.bf li>b{font-size:1.6rem;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.bf li>span{font-weight:600}.bf li p{line-height:1.4;color:var(--soft)}.bf li strong{display:block;color:var(--ink);font-weight:660}.bf .dim{margin-top:14px}.bf-w{height:326px}.bf+.iq{margin-top:16px}
+/* Step 4, who hears what */
+.jwho{flex-wrap:wrap;margin:0 0 12px;padding:0}.jw-q b{display:block;color:var(--ink);font-weight:640}
 .ofs header{align-items:center}.ofs header p{margin-top:4px}
 .ofl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .ofc{display:flex;flex-direction:column;padding:18px 20px;border-radius:16px;background:var(--bg);line-height:1.45;overflow-wrap:anywhere}.ofc header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px}.iq .ofc h3{margin:0;font-size:1.16rem;font-weight:700;letter-spacing:-.02em}
@@ -14,10 +22,9 @@
 .iq .ofb-n{display:grid;grid-template-columns:.8fr .9fr 1.2fr;gap:0 14px}.ofb-n small{display:block;color:var(--soft);font-size:.92rem;white-space:nowrap}.ofb-n b{font-size:1.7rem;font-weight:720;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.ofb-n em{margin-left:7px;color:var(--soft);font-variant-numeric:tabular-nums}
 .ofb-m{min-height:1.45em;margin-top:6px;color:var(--soft);font-size:.95rem}.ofb h4{margin:12px 0 4px;font-size:.96rem;font-weight:660}
 /* reading one and changing it */
-.ofp-b{display:flex;flex-wrap:wrap;gap:0 22px;min-height:44px;margin-top:2px}.ofp-b .lk b{font-weight:inherit}.ofp-g p.dim{margin-top:6px;line-height:1.45}.ofp-g .ofp-b{align-self:end}
 .ofc-s p b{font-weight:640}.ofc footer .dim{font-size:.95rem}
 .k-jof form[data-i="1"] textarea[name=s]{height:300px}.k-jof form>.f+.f{margin-top:14px}.ofo{display:block;margin:6px auto 0}.ofk{margin-top:12px;line-height:1.45}
 .ofd{display:grid;gap:10px;margin:10px 0 14px}.ofd dt{font-weight:640}.ofd dd{margin:0;color:var(--soft);line-height:1.45}
 .ofl-r{margin-bottom:16px;padding:14px 18px;border-radius:12px;background:var(--bg);line-height:1.45}.ofl-r h3{margin:0 0 6px;font-size:1rem;font-weight:660}.ofl-r p+p{margin-top:6px}.ofl-r small{display:block;margin-top:10px;color:var(--soft)}
 .k-jof:has(form[data-i="1"]){width:min(780px,calc(100vw - 48px));max-width:none}
-.ofc footer .btn{flex:none}.ofp-b{flex-wrap:nowrap}.ofp-b .lk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ofc footer .btn{flex:none}
