@@ -8,7 +8,19 @@ const clean = (v) => v.replace(/[<>~\u0000-\u001f\u007f]/g, '').replace(/\s+/g, 
 const read = (seg) => { try { seg = decodeURIComponent(seg); } catch { return ''; } return clean(seg.replace(/[-+]/g, ' ').replace(/~/g, '-')); };
 const write = (n) => encodeURIComponent(n.replace(/-/g, '~').replace(/ /g, '-')).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(/\.$/, '%2E');
 const esc = (v) => v.replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const js = (v) => JSON.stringify(v).replace(/</g, '\\u003c'); // words going inside a script
 const go = (to, code = 302) => new Response(null, { status: code, headers: { location: to, 'cache-control': 'public, max-age=300' } });
+
+/* Somebody opened it in a real browser, so the admin page gets to say so. Previews and robots don't run the page's script, so they never get here.
+   Joe's own computers carry a cookie from the admin page and don't count. Only which website and the name in the link go on, nothing about whoever opened it. */
+const TELL = 'https://script.google.com/macros/s/AKfycbzF_Oz1CQO9f28k2Ovyej_BU403pdtM-wA-uUza25PYic_ydr-EJ7B2rrtAUjRJmuUk/exec', ok = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+async function opened(c) {
+  const { request } = c; if (!/^https:\/\/(go\.)?hexara\.net$/.test(request.headers.get('origin') ?? '') || BOT.test(request.headers.get('user-agent') ?? '')) return ok();
+  let d; try { d = JSON.parse((await request.text()).slice(0, 400)); } catch { return ok(); }
+  const s = typeof d?.s === 'string' && Object.hasOwn(SITES, d.s) ? d.s : '', n = s ? clean(String(d.n ?? '')) : '', p = !s && typeof d?.p === 'string' && /^[a-z0-9][a-z0-9-]{1,39}$/.test(d.p) ? d.p : '';
+  if (p || n) c.waitUntil(fetch(TELL, { method: 'POST', redirect: 'manual', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ kind: 'seen', ...(p ? { p } : { s, n }) }) }).then((r) => r.body?.cancel(), (e) => console.error(e)));
+  return ok();
+}
 
 let pic; // stays loaded between visits
 function draw(bin, name) {
@@ -34,7 +46,7 @@ function page(s, slug, name, origin, bot) {
 <meta property="og:description" content="${esc(s.d)}">
 <meta property="og:image" content="${esc(im)}"><meta property="og:image:secure_url" content="${esc(im)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(s.t + (name ? ' for ' + name : ''))}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(t)}"><meta name="twitter:description" content="${esc(s.d)}"><meta name="twitter:image" content="${esc(im)}">
-${bot ? '' : `<script>location.replace(${JSON.stringify(to).replace(/</g, '\\u003c')})</script><noscript><meta http-equiv="refresh" content="0;url=${esc(to)}"></noscript>`}
+${bot ? '' : `<script>${name ? `try{if(!/(^|; )hxme=/.test(document.cookie))navigator.sendBeacon('/o',${js(JSON.stringify({ s: slug, n: name }))})}catch(e){}` : ''}location.replace(${js(to)})</script><noscript><meta http-equiv="refresh" content="0;url=${esc(to)}"></noscript>`}
 <style>body{margin:0;min-height:100vh;background:#F6F7F5;font:500 18px/1.5 system-ui,sans-serif}a{position:absolute;left:-9999px}</style></head>
 <body><a href="${esc(to)}">${esc(t)}</a></body></html>
 `;
@@ -52,6 +64,7 @@ async function picture(c, u, slug, s, name) {
 export async function onRequest(c) {
   const { request } = c, u = new URL(request.url), p = u.pathname.split('/').filter(Boolean);
   if (u.hostname === 'gethexara.pages.dev') return new Response(null, { status: 301, headers: { location: 'https://go.hexara.net' + u.pathname + u.search, 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=3600' } }); // everything lives on hexara.net
+  if (p[0] === 'o' && request.method === 'POST') return opened(c);
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Not here', { status: 405, headers: { allow: 'GET, HEAD' } });
   if (p[0] === 'ok') return new Response('hexara links', { headers: { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } });
   if (p[0] === 'i') { // the picture
