@@ -3,7 +3,7 @@ window.HXREP = (A) => {
   'use strict';
   const { h, Raw, ic, IC, U, one, head, open, draw, top, s, called, usd, see, on, cap, NOW, DAY, start, plus, monday, months, fDay, fWk, fMonths, wonOf, SCREEN, ACT, SHEET, X2, X7 } = A;
   Object.assign(IC, { rep: 'M4.500 20v-7M9.500 20V9M14.500 20v-5M19.500 20V4.500' });
-  const pl = (n, w, p) => s(n, w, p), pct = (a, b) => b ? Math.round(a / b * 100) : 0, a1 = (c) => usd(Math.round(c / 100) * 100), HOUR = 36e5;
+  const pl = (n, w, p) => s(n, w, p), pct = (a, b) => b ? Math.round(a / b * 100) : 0, a1 = (c) => usd(Math.round(c / 100) * 100);
 
   /* ---- which days ---- */
   function span(k) { // from, up to, and the same stretch before it
@@ -14,8 +14,13 @@ window.HXREP = (A) => {
 
   /* ---- what counts ---- */
   const TALK = /^(We talked|Not interested)/, FOUND = /^(hung|out|off)$/; // somebody picked up, even if they hung up or the owner was out
+  const said = (x) => !!x[5] && X2.YES.test(x[5].o), picked = (x) => TALK.test(x[2]) || said(x) || !!x[5] && FOUND.test(x[5].o);
   function every() { // every call there's been, once
-    const l = []; A.D.people.forEach((r) => r.log.forEach((x) => { if (x[1] !== 'call') return; const g = x[5], talk = TALK.test(x[2]), yes = g ? X2.YES.test(g.o) : talk && r.log.some((y) => y[1] === 'move' && y[2] === 'Moved to Talking' && y[0] >= x[0] - 1000 && y[0] < x[0] + 3 * HOUR); l.push({ r, t: x[0], g, talk: talk || yes, up: talk || yes || !!g && FOUND.test(g.o), yes, x }); })); return l;
+    const l = []; A.D.people.forEach((r) => {
+      const c = r.log.filter((x) => x[1] === 'call').map((x) => ({ r, t: x[0], g: x[5], talk: TALK.test(x[2]) || said(x), up: picked(x), yes: said(x), x }));
+      r.log.forEach((y) => { if (y[1] !== 'move' || y[2] !== 'Moved to Talking') return; const k = c.filter((z) => z.talk && z.t <= y[0] + 1000).pop(); if (k && y[0] - k.t < 7 * DAY) k.yes = true; }); // he moved them to Talking after that call, so he thinks they're interested
+      l.push(...c);
+    }); return l;
   }
   const signed = (a, b) => wonOf().map((r) => ({ r, o: see(r) })).filter((x) => x.o.since >= a && x.o.since < b), uniq = (l) => [...new Set(l.map((c) => c.r))];
   function sum(l, a, b) { const c = l.filter((x) => x.t >= a && x.t < b), w = signed(a, b); return { c, n: c.length, up: c.filter((x) => x.up).length, talk: c.filter((x) => x.talk).length, yes: uniq(c.filter((x) => x.yes)).length, won: w.length, cents: w.reduce((n, x) => n + x.o.cents, 0), w }; }
@@ -27,12 +32,12 @@ window.HXREP = (A) => {
   /* ---- five numbers ---- */
   function strip(z, p, sp) {
     const than = (v, w) => !sp.w ? '' : v === w ? `Same as ${sp.w}` : `${w} ${sp.p || sp.w}`, me = z.c.filter((x) => !x.g).length, cell = (k, t, v, small, c) => h`<div data-k="${k}"><p>${t}</p><strong class="${c || ''}">${v}</strong><small>${small}</small></div>`;
-    return h`<section class="rp-5" data-k="five">${cell('n', 'Calls', z.n, sp.w ? than(z.n, p.n) : z.n ? `You ${me}, AI ${z.n - me}` : 'None yet')}${cell('up', 'Picked up', z.n ? pct(z.up, z.n) + '%' : '0%', z.n ? `${z.up} of ${pl(z.n, 'call')}` : 'No calls yet')}${cell('yes', 'Said yes', z.yes, sp.w ? than(z.yes, p.yes) : z.talk ? `Out of ${z.talk} you talked to` : 'Nobody yet')}${cell('won', 'Signed', z.won, sp.w ? than(z.won, p.won) : pl(z.won, 'customer'))}${cell('in', 'New money a month', a1(z.cents), sp.w ? p.cents === z.cents ? `Same as ${sp.w}` : `${a1(p.cents)} ${sp.p || sp.w}` : 'From everybody who signed', 'g')}</section>`;
+    return h`<section class="rp-5" data-k="five">${cell('n', 'Calls', z.n, sp.w ? than(z.n, p.n) : z.n ? `You ${me}, AI ${z.n - me}` : 'None yet')}${cell('up', 'Picked up', z.n ? pct(z.up, z.n) + '%' : '0%', z.n ? `${z.up} of ${pl(z.n, 'call')}` : 'No calls yet')}${cell('yes', 'Interested', z.yes, sp.w ? than(z.yes, p.yes) : z.talk ? `Out of ${z.talk} you talked to` : 'Nobody yet')}${cell('won', 'Signed', z.won, sp.w ? than(z.won, p.won) : pl(z.won, 'customer'))}${cell('in', 'New money a month', a1(z.cents), sp.w ? p.cents === z.cents ? `Same as ${sp.w}` : `${a1(p.cents)} ${sp.p || sp.w}` : 'From everybody who signed', 'g')}</section>`;
   }
 
   /* ---- how far people get ---- */
   function funnel(z) {
-    const P = uniq(z.c), up = uniq(z.c.filter((x) => x.up)), talk = uniq(z.c.filter((x) => x.talk)), yes = uniq(z.c.filter((x) => x.yes)), won = z.w.map((x) => x.r), rows = [['Called', P, 'People you called'], ['Picked up', up, 'People who picked up'], ['Talked to', talk, 'People you talked to'], ['Said yes', yes, 'People who said yes'], ['Signed', won, 'People who signed']];
+    const P = uniq(z.c), up = uniq(z.c.filter((x) => x.up)), talk = uniq(z.c.filter((x) => x.talk)), yes = uniq(z.c.filter((x) => x.yes)), won = z.w.map((x) => x.r), rows = [['Called', P, 'People you called'], ['Picked up', up, 'People who picked up'], ['Talked to', talk, 'People you talked to'], ['Interested', yes, 'People who are interested'], ['Signed', won, 'People who signed']];
     return h`<section class="dk-p rp-fn" data-k="fn"><header><h2>How far people get</h2><span>${pl(P.length, 'person', 'people')} called</span></header><ul>${rows.map(([t, l, title], i) => h`<li data-k="${t}">${press(keep('f' + i, title, l), h`<span>${t}</span><i><u class="s${i}" style="width:${P.length ? l.length ? Math.max(1.5, l.length / P.length * 100) : 0 : 0}%"></u></i><b>${l.length}</b><em>${i && P.length ? pct(l.length, P.length) + '%' : ''}</em>`, '', `${title}: ${l.length}`)}</li>`)}</ul>${P.length ? h`<p class="dim">Press one to see who.</p>` : ''}</section>`;
   }
 
@@ -54,7 +59,7 @@ window.HXREP = (A) => {
     const by = U.rs || (order ? 'g' : 'n'), dir = U.rd || (by === 'g' ? 1 : -1), val = (x) => by === 'up' ? x.up / (x.n || 1) : by === 'talk' ? x.talk / (x.n || 1) : by === 'g' ? order ? order.indexOf(x.g) : x.g : x[by]; all.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir || b.n - a.n; });
     const good = all.filter((x) => x.n > 9 && x.talk > 2).sort((a, b) => fair(b) - fair(a)), best = good.length > 1 && fair(good[0]) > fair(good[1]) * 1.15 ? good[0] : null, rows = U.rm ? all : all.slice(0, 8), th = (c, t) => h`<button type="button" data-do="rpsort" data-to="${c}" aria-pressed="${String(by === c)}" title="Sort by ${t.toLowerCase()}">${t}${by === c ? h`<i class="${dir > 0 ? 'up' : ''}">${ic('sort', 13)}</i>` : ''}</button>`, rate = (n, x) => h`<span class="rp-r"><i><u style="width:${pct(n, x.n)}%"></u></i><b>${pct(n, x.n)}%</b><small>${n}</small></span>`;
     return h`<section class="dk-p rp-t" data-k="tb"><header><h2>What's working</h2></header><div class="chips" data-k="cut" role="group" aria-label="Split it by">${Object.entries(CUT).map(([c, x]) => h`<button type="button" data-k="${c}" data-do="rpcut" data-to="${c}" aria-pressed="${String(c === k)}">${x[0]}</button>`)}</div>
-      ${all.length ? h`<div class="rp-h" data-k="h">${th('g', name)}${th('n', 'Calls')}${th('up', 'Picked up')}${th('talk', 'Talked to')}${th('yes', 'Said yes')}${th('won', 'Signed')}</div><ul data-k="${'l' + k}">${rows.map((x) => h`<li data-k="${x.g}">${press(keep(k + x.g, `${x.g}, ${pl(x.n, 'call')}`, x.l), h`<span class="rp-n">${x.g}${best === x ? h`<em>Best so far</em>` : ''}</span><b>${x.n}</b>${rate(x.up, x)}${rate(x.talk, x)}<b class="${x.yes ? 'y' : 'z'}">${x.yes}</b><b class="${x.won ? 'y' : 'z'}">${x.won}</b>`)}</li>`)}</ul>${all.length > 8 ? h`<button class="lk" type="button" data-do="rpmore" aria-expanded="${String(!!U.rm)}">${U.rm ? 'Show less' : `Show all ${all.length}`}</button>` : ''}` : h`<p class="nil-p">No calls in these days.</p>`}</section>`;
+      ${all.length ? h`<div class="rp-h" data-k="h">${th('g', name)}${th('n', 'Calls')}${th('up', 'Picked up')}${th('talk', 'Talked to')}${th('yes', 'Interested')}${th('won', 'Signed')}</div><ul data-k="${'l' + k}">${rows.map((x) => h`<li data-k="${x.g}">${press(keep(k + x.g, `${x.g}, ${pl(x.n, 'call')}`, x.l), h`<span class="rp-n">${x.g}${best === x ? h`<em>Best so far</em>` : ''}</span><b>${x.n}</b>${rate(x.up, x)}${rate(x.talk, x)}<b class="${x.yes ? 'y' : 'z'}">${x.yes}</b><b class="${x.won ? 'y' : 'z'}">${x.won}</b>`)}</li>`)}</ul>${all.length > 8 ? h`<button class="lk" type="button" data-do="rpmore" aria-expanded="${String(!!U.rm)}">${U.rm ? 'Show less' : `Show all ${all.length}`}</button>` : ''}` : h`<p class="nil-p">No calls in these days.</p>`}</section>`;
   }
 
   /* ---- why they say no, and what the texts and emails did ---- */
@@ -74,5 +79,5 @@ window.HXREP = (A) => {
       ${strip(z, p, sp)}<div class="rp-2" data-k="two">${funnel(z)}${chart(z, sp, k)}</div><div class="rp-3" data-k="three">${table(z, l)}<div data-k="r">${nos(z)}${sent(sp)}</div></div>`;
   };
   Object.assign(ACT, { rpspan: (d) => { U.rg = d.to; draw(); }, rpcut: (d) => { U.rk = d.to; U.rs = ''; U.rd = 0; U.rm = 0; draw(); }, rpsort: (d) => { const k = CUT[U.rk] ? U.rk : 'who', now = U.rs || (CUT[k][3] ? 'g' : 'n'); U.rd = now === d.to ? -(U.rd || (d.to === 'g' ? 1 : -1)) : d.to === 'g' ? 1 : -1; U.rs = d.to; draw(); }, rpmore: () => { U.rm = !U.rm; draw(); }, rpwho: (d) => open('rpwho', { k: d.to }) });
-  return { every, span, sum };
+  return { every, span, sum, picked };
 };
