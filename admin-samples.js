@@ -19,5 +19,5 @@ window.HXSAMP = (A) => {
   const off = () => { if (!AU.paused) AU.pause(); }; addEventListener('hashchange', () => { if (location.hash !== '#ai') off(); });
   get().then((x) => { R = x; const k = Object.keys(x).length, was = n(); box.set('smp', k ? String(k) : null); if (U.tab === 'ai' && (k !== was || U.jt === 'smp')) { draw(); show(); } });
   Object.assign(ACT, { smwho: (d) => { AU.pause(); U.smp = d.to; draw(); show(); }, smplay: (d) => { if (on === d.c && !AU.paused) AU.pause(); else start(d.c); }, smat: (d) => start(d.c, +d.t), smseek: (d, e) => { const b = e && e.target && e.target.closest('.pl-b'), r = b && b.getBoundingClientRect(); if (r) start(d.c, Math.max(0, Math.min(.98, (e.clientX - r.left) / r.width)) * R[d.c].secs); } });
-  return { n, view, off };
+  return { n, view, off, on: () => !AU.paused };
 };
