@@ -95,3 +95,5 @@ body:has(#side:not([hidden],.bye)) #mini{right:656px;width:340px}body:has(#side:
 @media (max-width:1100px){.ai{grid-template-columns:minmax(0,1fr)}.ai-s{margin-top:16px}}
 @media (max-width:699px){.dl-b{flex-wrap:wrap}.dl-b .rg{display:none}.dl-f.jf{padding:12px}.jf>p{margin-bottom:8px!important}.dl-f.jf .jf-b .btn{flex:1}.cl .job-b{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.wz-s,.pls,.tabs .jd{animation:none}}
+/* the sample calls */
+.smp{display:grid;gap:16px;margin-top:18px}.smp .kd-t button{min-height:40px;padding:0 16px}.smp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.smp h2{font-size:1.14rem}.smp-w{margin:5px 0 14px;min-height:1.5em;color:var(--soft);line-height:1.5}.smp .pl{flex:none;max-width:none}.smp .tx{max-height:max(300px,calc(100vh - 430px));margin-top:14px}
