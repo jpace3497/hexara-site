@@ -2,7 +2,7 @@
 .vo header p{margin-top:4px}
 .vo-co{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:22px;padding-bottom:8px}.iq .vo-co h3{margin:0;font-size:1.16rem;font-weight:700;letter-spacing:-.02em}.vo-co p{color:var(--soft)}
 .vo-h,.vo-r{display:grid;grid-template-columns:44px minmax(128px,1.2fr) minmax(96px,1fr) minmax(62px,.7fr) minmax(78px,.85fr) minmax(52px,.6fr) minmax(58px,.6fr) minmax(80px,.7fr) 146px;gap:0 14px;align-items:center;padding-inline:14px}
-.vo-h{margin-top:14px;padding-bottom:7px;color:var(--soft);font-size:.92rem;line-height:1.25;align-items:end}
+.vo-t{margin-top:18px}.vo-co+.vo-h{margin-top:2px}.vo-h{margin-top:14px;padding-bottom:7px;color:var(--soft);font-size:.92rem;line-height:1.25;align-items:end}
 .vo-r{min-height:66px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}.vo-l{display:grid;gap:8px}.vo-r.sel{background:#EAF1ED;box-shadow:inset 0 0 0 2px var(--green)}
 .vo-r.j{grid-template-columns:44px 210px minmax(0,1fr)}.vo-d{color:var(--soft);line-height:1.45;padding-block:10px}
 .vo-r .kd-sw{padding:0}.vo-r .kd-sw[aria-checked=true] i{background:var(--green)}
