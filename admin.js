@@ -668,12 +668,15 @@
   const mid = () => { const e = document.activeElement, c = X2.live && X2.live(); return !!(owed || stuck.length || $('sheet').open || U.called || U.bd && U.bd.dirty || U.te && U.te.dirty || c || X.smp && X.smp.on() || X2.on && X2.on() || /^(INPUT|TEXTAREA|SELECT)$/.test(e.nodeName) && e.type !== 'checkbox' && e.value); }; // typing, on a call, listening to one, playing one back, or something's not saved yet
   function renew() { // sess: which version it already tried to get, so a slow copy of the page can't send it around in circles
     if (!newer || !key) return; if (mid()) return void setTimeout(renew, 8000); let had = []; try { had = JSON.parse(sessionStorage.getItem('hxa-new') || '[]'); } catch { /* private window */ }
-    const n = had[0] === newer ? had[1] : 0; if (n > 3) return; try { sessionStorage.setItem('hxa-new', JSON.stringify([newer, n + 1])); } catch { return; } box.set('told', '1'); keepCopy(); if (n) location.replace(location.pathname + '?n=' + NOW().toString(36) + location.hash); else location.reload();
+    const n = had[0] === newer ? had[1] : 0; if (n > 3) return; try { sessionStorage.setItem('hxa-new', JSON.stringify([newer, n + 1])); } catch { return; } box.set('told', '1'); try { sessionStorage.setItem('hxa-at', JSON.stringify([U.jt || '', U.jtr || '', U.smp || '', $('main').scrollTop])); } catch { /* it starts at the top, that's all */ } keepCopy(); if (n) location.replace(location.pathname + '?n=' + NOW().toString(36) + location.hash); else location.reload();
   }
   async function newest() {
     if (newer || !RUN || !key || !D || NOW() - askedAt < 4e4) return; askedAt = NOW(); try { const r = await fetch('admin.html?n=' + NOW().toString(36), { cache: 'no-store', credentials: 'omit' }), l = r.ok ? list((await r.text()).match(MARKS)) : ''; if (l && l !== RUN) newer = l; } catch { /* no internet, it asks again */ } if (newer) renew();
   }
-  setInterval(newest, 6e4); addEventListener('focus', newest); document.addEventListener('visibilitychange', newest); if (box.get('told')) { box.set('told', null); setTimeout(() => say('Updated to the new version.'), 900); }
+  setInterval(newest, 6e4); addEventListener('focus', newest); document.addEventListener('visibilitychange', newest); if (box.get('told')) { // it just got a new version, so he goes back to the same step and the same spot on the page
+    box.set('told', null); let at = []; try { at = JSON.parse(sessionStorage.getItem('hxa-at')) || []; sessionStorage.removeItem('hxa-at'); } catch { /* nothing kept */ } U.back = [at[0] || '', at[1] || '']; U.smp = at[2] || ''; setTimeout(() => say('Updated to the new version.'), 900);
+    let n = 0; const y = +at[3] || 0, down = () => { const m = $('main'); if (m.scrollTop) return; if (m.scrollHeight - m.clientHeight >= y) m.scrollTop = y; else if (n++ < 60) setTimeout(down, 50); }; if (y) setTimeout(down, 0);
+  }
   addEventListener('hashchange', route); addEventListener('focus', () => { if (key && D && NOW() - D.at > 20000) load(); look(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && key && D && NOW() - D.at > 20000) load(); });
   setInterval(() => { if (key && D && !document.hidden) { look(); if (NOW() - D.at > 9e4) load(); else if (!U.sheet && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.nodeName)) draw(); } }, 3e4);
   addEventListener('beforeunload', (e) => { if (stuck.length) e.preventDefault(); });
