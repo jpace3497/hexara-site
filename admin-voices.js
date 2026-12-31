@@ -15,8 +15,9 @@ window.HXVO = (A) => {
   function play(d) { const a = of(d.i); if (!a) return; if (playing === a.id) return hush(); if (!au) { au = new Audio(); au.onended = hush; au.ontimeupdate = () => { if (playing && !document.querySelector('.vo-r')) hush(); }; } au.pause(); playing = a.id; au.src = clip(a); draw(); au.play().catch((e) => { if (e.name === 'AbortError' || playing !== a.id) return; hush(); say('Google\'s sample didn\'t load. Try it again.'); }); }
 
   /* ---- who's picked. It stays picked until he changes it ---- */
-  const isOn = () => U.vto != null ? U.vto !== 'jess' : !!(V && V.on), mine = () => { const v = U.vto != null && U.vto !== 'jess' ? U.vto : box.get('va') || ''; return v && of(v) ? v : ''; }, now = () => isOn() ? mine() : 'jess';
-  const sum = (on) => { const v = V || U.vto != null ? now() : on ? '' : 'jess'; return v === 'jess' ? 'Jess' : v ? of(v).voice : 'All five, taking turns'; }; // for the row of steps at the top
+  const noEl = () => !!(V && V.noel); // nobody from ElevenLabs right now
+  const isOn = () => U.vto != null ? U.vto !== 'jess' : !!(V && (V.on || V.noel)), mine = () => { const v = U.vto != null && U.vto !== 'jess' ? U.vto : box.get('va') || ''; return v && of(v) ? v : ''; }, now = () => isOn() ? mine() : 'jess';
+  const sum = (on) => { const v = V || U.vto != null ? now() : on ? '' : 'jess'; return v === 'jess' ? 'Jess' : v ? of(v).name : `All ${['none', 'one', 'two', 'three', 'four', 'five', 'six'][on1().length] || on1().length}, taking turns`; }; // for the row of steps at the top
   const rad = (id, name) => h`<button class="vo-c" type="button" role="radio" aria-checked="${String(now() === id)}" aria-label="Use ${name}" data-do="vopick" data-i="${id}"><i></i></button>`;
 
   /* ---- the step ---- */
@@ -33,7 +34,7 @@ window.HXVO = (A) => {
     const on = isOn(), c = V.cost, up1 = on1().map((x) => x.voice);
     return h`<section class="iq vo" data-k="vo" role="radiogroup" aria-label="Who makes the calls"><header><div><h2>Pick who calls</h2><p>Hit play to hear one. It's free, and it doesn't touch your credits.</p></div></header>
       <div class="vo-co"><h3>ElevenLabs</h3><p>${j.left || ''}</p></div>
-      <ul class="vo-l"><li class="vo-r j${now() === 'jess' ? ' sel' : ''}" data-k="vrjess">${rad('jess', 'Jess')}<div class="vo-w">${j.clip ? h`<button class="vo-p" type="button" data-do="jplay" data-c="${j.clip}" aria-pressed="${String(!!j.on)}" aria-label="${j.on ? 'Stop' : 'Hear'} Jess"><i></i></button>` : h`<span class="vo-0"></span>`}<div><b>Jess</b><small>Female</small></div></div><p class="vo-d">${j.clip ? 'Play is one of her real calls.' : 'You can hear her here after her first call.'} She says she's Joe's AI assistant right at the start.</p></li></ul>
+      <ul class="vo-l">${noEl() ? h`<li class="vo-r j" data-k="vrnone"><span></span><div class="vo-w"><span class="vo-0"></span><div><b>Nobody yet</b></div></div><p class="vo-d">Sieu Muoi, Ms. Walker, Jack John and Eryn go in here next. They'll say the same things as everybody else.</p></li>` : h`<li class="vo-r j${now() === 'jess' ? ' sel' : ''}" data-k="vrjess">${rad('jess', 'Jess')}<div class="vo-w">${j.clip ? h`<button class="vo-p" type="button" data-do="jplay" data-c="${j.clip}" aria-pressed="${String(!!j.on)}" aria-label="${j.on ? 'Stop' : 'Hear'} Jess"><i></i></button>` : h`<span class="vo-0"></span>`}<div><b>Jess</b><small>Female</small></div></div><p class="vo-d">${j.clip ? 'Play is one of her real calls.' : 'You can hear her here after her first call.'} She says she's Joe's AI assistant right at the start.</p></li>`}</ul>
       <div class="vo-co"><h3>Google</h3><p>${V.no || (c && c.n ? `About ${c.c < 100 ? `${Math.max(1, Math.round(c.c))}\u00a2` : `$${(c.c / 100).toFixed(2)}`} so far, for ${s(c.n, 'call')}` : '')}</p></div>
       <ul class="vo-l"><li class="vo-r j${now() === '' ? ' sel' : ''}" data-k="vrall">${rad('', 'all of them, taking turns')}<div class="vo-w"><div><b>Take turns</b><small>Same number of calls each</small></div></div><p class="vo-d">${V.x.top}</p></li></ul>
       <div class="vo-h" aria-hidden="true"><span></span><span>Voice</span><span>Name they say</span><span>Talked to</span><span>Hung up</span><span>Stayed</span><span>Said yes</span><span>Takes turns</span><span></span></div>
@@ -43,7 +44,7 @@ window.HXVO = (A) => {
 
   /* ---- pressing things ---- */
   Object.assign(A.ACT, {
-    async vopick(d) { const to = d.i !== 'jess'; if (U.vto != null || !V) return; if (!!V.on === to) { if (to) box.set('va', d.i); draw(); return; } U.vto = d.i; draw(); await A.ACT.voway({ to: to ? 1 : 0 }); if (!!V.on === to) { if (to) box.set('va', d.i); await A.now(); } U.vto = null; draw(); },
+    async vopick(d) { const to = d.i !== 'jess'; if (U.vto != null || !V || !to && noEl()) return; if (!!V.on === to) { if (to) box.set('va', d.i); draw(); return; } U.vto = d.i; draw(); await A.ACT.voway({ to: to ? 1 : 0 }); if (!!V.on === to) { if (to) box.set('va', d.i); await A.now(); } U.vto = null; draw(); },
     voplay: play, voagain: () => { at = 0; pull(); },
     voon(d) { const a = of(d.i); if (!a) return; if (a.on && on1().length < 2) return say('Leave at least one on.'); a.on = a.on ? 0 : 1; draw(); put({ do: 'jvoset', id: a.id, on: a.on }); },
     async voway(d) { const to = +d.to; if (!V || !!V.on === !!to || U.vog) return; if (to && V.no) { say(V.no); at = 0; pull(); return; } U.vog = 1; const ok = await put({ do: 'jvoway', on: to }, to ? 'Google voices it is. Nobody gets called until you hit Start.' : 'Jess it is.'); U.vog = 0; if (ok) A.again(); },
@@ -53,5 +54,6 @@ window.HXVO = (A) => {
   document.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.vn) name(e.target); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.vn) { e.preventDefault(); e.target.blur(); } });
   const link = () => { need(); return !V ? ['', 0] : [V.no || '', V.no ? 0 : 1]; }; // under Connections
-  return { page, sum, link, picked: () => mine(), cost: () => V && V.cost, said: () => { const a = of(mine()) || on1()[0]; return a ? a.name : 'Mike'; }, voice: (i) => { const a = of(i); return a ? a.voice : ''; } };
+  const names = () => { const l = all().map((a) => a.name); return l.length < 2 ? l.join('') || 'The Google voices' : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`; };
+  return { page, sum, link, who: names, picked: () => mine(), cost: () => V && V.cost, said: () => { const a = of(mine()) || on1()[0]; return a ? a.name : 'Mike'; }, voice: (i) => { const a = of(i); return a ? a.voice : ''; } };
 };

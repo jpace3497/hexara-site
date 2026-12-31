@@ -8,7 +8,7 @@ window.HXCRM = (A) => {
   function lately(r) { // the last time anything went between them: when, what it was, and both in one line
     const x = last({ log: r.log.filter((y) => /^(call|text|email|got|book)$/.test(y[1]) || y[1] === 'form' && /^Filled/.test(y[2])) }, /./); if (!x) return null; const k = x[1], t = x[2], d = on(x[0]), say = (w, l) => ({ t: x[0], k, w, l: l || `${w} ${d}` });
     if (k === 'got') return say('They emailed'); if (k === 'form') return say('They filled out your form'); if (k === 'book') return say('They booked a call'); if (k === 'text') return say('You texted'); if (k === 'email') return say('You emailed');
-    if (x[5]) { const o = (X2.OUT[x[5].o === 'vm' && x[5].m || x[5].o] || X2.OUT.open)[0]; return say(`Jess called. ${o}`, `Jess called ${d}. ${o}`); }
+    if (x[5]) { const o = (X2.OUT[x[5].o === 'vm' && x[5].m || x[5].o] || X2.OUT.open)[0]; const by = x[5].vn || 'Jess'; return say(`${by} called. ${o}`, `${by} called ${d}. ${o}`); }
     return /^We talked/.test(t) ? say('You talked') : /^No answer/.test(t) ? say('No answer', `No answer ${d}`) : /voicemail/i.test(t) ? say('You left a voicemail') : /^Not interested/.test(t) ? say('They said no') : /^Wrong number/.test(t) ? say('Wrong number') : say('You called');
   }
   const word = (n) => new RegExp('(^|[^\\w])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^\\w])', 'g');

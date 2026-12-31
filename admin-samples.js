@@ -2,7 +2,7 @@
 window.HXSAMP = (A) => {
   'use strict';
   const { h, ic, U, box, draw, say, ACT } = A, AU = new Audio(); let R = null, on = '', url = '';
-  const WHO = [['daro', 'Mike'], ['koda', 'Chris'], ['rami', 'Dan'], ['hali', 'Jess'], ['zuri', 'Kate'], ['jess', 'Jess, ElevenLabs']], mmss = (n) => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+  const WHO = [['daro', 'Mike'], ['koda', 'Chris'], ['rami', 'Dan'], ['hali', 'Jess']], mmss = (n) => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
   const MU = Int16Array.from({ length: 256 }, (_, i) => { const u = ~i & 255, e = (u >> 4) & 7, x = (((u & 15) << 3) + 132 << e) - 132; return u & 128 ? -x : x; });
   const get = () => new Promise((ok) => { const q = indexedDB.open('samples', 1); q.onupgradeneeded = () => q.result.createObjectStore('c'); q.onerror = () => ok({}); q.onsuccess = () => { const s = q.result.transaction('c').objectStore('c'), k = s.getAllKeys(), v = s.getAll(); v.onsuccess = () => { ok(Object.fromEntries(k.result.map((x, i) => [x, v.result[i]]))); q.result.close(); }; v.onerror = () => ok({}); }; });
   const lines = (r) => { const l = r.agent === 'jess' ? r.turns.filter((t) => t.text).map((t) => [t.from, 0, t.text]).concat(r.words.filter((w) => w[1] === 'owner').map((w) => [w[0], 1, w[2]])) : r.words.filter((w) => w[1] !== 'them').map((w) => [w[0], w[1] === 'owner' ? 1 : 0, w[2]]); return l.map((x) => [x[0] / 1000, x[1], x[2].replace(/\[\w+\]\s*/g, '').replace(/,(?=[a-z])/g, ', ').trim()]).filter((x) => x[2]).sort((a, b) => a[0] - b[0]); };
@@ -17,7 +17,7 @@ window.HXSAMP = (A) => {
     return h`<div class="smp" data-k="smp"><div class="smp-t"><div class="kd-t" role="group" aria-label="Who" data-k="who">${have.map((x) => h`<button type="button" data-do="smwho" data-to="${x[0]}" data-k="${x[0]}" aria-pressed="${String(x === w)}">${x[1]}</button>`)}</div><p class="dim">Two each, a minute at the most. The business is made up, so nobody real got called.</p></div><div class="smp-2" data-k="${'two' + w[0]}">${one(R[w[0] + 1], w[0] + '1', w[1].split(',')[0])}${one(R[w[0] + 2], w[0] + '2', w[1].split(',')[0])}</div></div>`;
   };
   const off = () => { if (!AU.paused) AU.pause(); }; addEventListener('hashchange', () => { if (location.hash !== '#ai') off(); });
-  get().then((x) => { R = x; const k = Object.keys(x).length, was = n(); box.set('smp', k ? String(k) : null); if (U.tab === 'ai' && (k !== was || U.jt === 'smp')) { draw(); show(); } });
+  get().then((x) => { R = x; const k = Object.keys(x).filter((y) => WHO.some((w) => w[0] === y.slice(0, -1))).length, was = n(); box.set('smp', k ? String(k) : null); if (U.tab === 'ai' && (k !== was || U.jt === 'smp')) { draw(); show(); } });
   Object.assign(ACT, { smwho: (d) => { AU.pause(); U.smp = d.to; draw(); show(); }, smplay: (d) => { if (on === d.c && !AU.paused) AU.pause(); else start(d.c); }, smat: (d) => start(d.c, +d.t), smseek: (d, e) => { const b = e && e.target && e.target.closest('.pl-b'), r = b && b.getBoundingClientRect(); if (r) start(d.c, Math.max(0, Math.min(.98, (e.clientX - r.left) / r.width)) * R[d.c].secs); } });
   return { n, view, off, on: () => !AU.paused };
 };
