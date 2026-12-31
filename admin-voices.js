@@ -52,5 +52,5 @@ window.HXVO = (A) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.vn) { e.preventDefault(); e.target.blur(); } });
   const link = () => { need(); return !V ? ['', 0] : [V.no || '', V.no ? 0 : 1]; }; // under Connections
   const names = (el) => { const l = all().filter((a) => !!a.el === !!el).map((a) => a.name); return l.length < 2 ? l.join('') || (el ? '' : 'The Google voices') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`; };
-  return { page, sum, link, who: names, from: () => { const a = of(mine()); return !a ? '' : a.el ? 'ElevenLabs' : 'Google'; }, picked: () => mine(), cost: () => V && V.cost, said: () => { const a = of(mine()) || on1()[0]; return a ? a.name : 'Mike'; }, voice: (i) => { const a = of(i); return a ? a.voice : ''; } };
+  return { el: (i) => { const a = of(i); return a ? !!a.el : /^(muoi|walk|jack|eryn)$/.test(i); }, page, sum, link, who: names, from: () => { const a = of(mine()); return !a ? '' : a.el ? 'ElevenLabs' : 'Google'; }, picked: () => mine(), cost: () => V && V.cost, said: () => { const a = of(mine()) || on1()[0]; return a ? a.name : 'Mike'; }, voice: (i) => { const a = of(i); return a ? a.voice : ''; } };
 };
