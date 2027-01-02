@@ -18,7 +18,7 @@
 .lists{margin-top:18px}.lists+.lists{margin-top:4px}
 
 /* the menu */
-.tabs .x1{margin-top:12px}.tabs .x1::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}
+.tabs .x1{margin-top:12px}.tabs .xp{position:relative;margin:12px 0 0;padding:6px 12px 4px;color:#8FA69B;font-size:.9rem;font-weight:600;line-height:1.3}.tabs .xp::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}.tabs .x1::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}
 
 /* what to say */
 .hunt{position:relative;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #CDD2CA;color:var(--mute);transition:box-shadow .15s}.hunt:focus-within{box-shadow:inset 0 0 0 1.5px var(--green),0 0 0 3px rgba(15,82,64,.14)}.hunt input[type=search]{flex:1;min-height:50px;padding:8px 0;border:0!important;border-radius:0;box-shadow:none!important;background:none!important;color:var(--ink);font-size:1.05rem}.hunt input::-webkit-search-cancel-button{display:none}.hunt.big{max-width:760px;margin-bottom:18px}.hunt.big input[type=search]{min-height:60px;font-size:1.15rem}
@@ -54,7 +54,7 @@
 @media (max-width:899px){.dl-c{grid-template-columns:minmax(0,1fr);gap:14px}.dl-b .sq span{display:none}.dl-b .sq{width:52px;padding:0}}
 
 @media (max-width:699px){
-.tabs .xt{display:none}.tabs a.also{color:var(--green);font-weight:660}.tabs a.also .ic{color:var(--green)}.views .ph{display:flex}.views.ph{display:flex}.head-r:has(.go1) .btn.sm:not(.go1){display:none}.head .btn.go1{background:var(--lime);color:var(--ink)}
+.tabs .xt,.tabs .xp{display:none}.tabs a.also{color:var(--green);font-weight:660}.tabs a.also .ic{color:var(--green)}.views .ph{display:flex}.views.ph{display:flex}.head-r:has(.go1) .btn.sm:not(.go1){display:none}.head .btn.go1{background:var(--lime);color:var(--ink)}
 .dialing{padding-bottom:0!important}.dialing #main{height:auto;overflow:visible}.dl{display:block;height:auto;min-height:100dvh;padding-bottom:calc(196px + var(--safe))}.dl.end{display:grid;padding-bottom:24px}
 .dl-t{position:sticky;top:0;z-index:6;min-height:calc(50px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0}.dl-t .back{margin-left:-6px}
 .dl-h{flex-wrap:wrap;gap:0 12px;padding:14px 16px 14px;align-items:flex-start}.dl-h>.gr{width:38px;height:38px;border-radius:12px;font-size:1.2rem}.dl-n h1{font-size:1.42rem}.dl-n p{font-size:.97rem;gap:0 14px}.dl-b{width:100%;margin-top:12px}.dl-b .call{flex:1;padding:8px 12px}
@@ -64,3 +64,5 @@
 .mny{padding:9px 11px 11px;font-size:.95rem}.mny-t{padding-bottom:4px}
 }
 @media (max-width:359px){.dl-b .sq:last-child{display:none}.dl-f>div button{font-size:.82rem}}
+
+@media (min-width:700px) and (max-width:1099px){.tabs .xp{margin:10px 0 0;padding:3px 0 1px;font-size:.76rem;text-align:center}.tabs .xp::before{top:-5px}}
