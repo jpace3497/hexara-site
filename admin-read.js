@@ -41,7 +41,7 @@ window.HXR = (() => {
     const c = one(o.cat).toLowerCase(); o.cat = SAME[c] || cap(c) || (o.how ? '' : (CATS.find((x) => x[1].test(((o.idea || '') + ' ' + (o.saw || '')).toLowerCase())) || [''])[0]);
     o.kind = o.kind || (o.how || o.by ? 'bid' : 'cold'); if (rest.length) o.note = [o.note, ...rest].filter(Boolean).join('\n'); for (const k in o) if (o[k] === '' || o[k] === 0) delete o[k]; return o;
   }
-  const good = (r) => r && r.biz && r.biz.length > 1 && (r.tel || r.mail || r.web || r.saw || r.idea || r.ask || r.town || r.via), done = (l) => { const seen = new Set(); return l.map(finish).filter(good).filter((r) => { const k = (r.biz + '|' + (r.tel || r.mail || '')).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); };
+  const good = (r) => r && r.biz && r.biz.length > 1 && (r.tel || r.mail || r.web || r.saw || r.idea || r.ask || r.town || r.via), done = (l) => { const seen = new Set(); let twice = 0; const out = l.map(finish).filter(good).filter((r) => { const k = (r.biz + '|' + (r.tel || r.mail || '')).toLowerCase(); if (seen.has(k)) { twice++; return false; } seen.add(k); return true; }); out.twice = twice; return out; };
 
   /* ---- tables ---- */
   function table(rows) {
