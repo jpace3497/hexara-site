@@ -18,7 +18,7 @@
 .lists{margin-top:18px}.lists+.lists{margin-top:4px}
 
 /* the menu */
-.tabs .x1{margin-top:12px}.tabs .xp{position:relative;margin:12px 0 0;padding:6px 12px 4px;color:#8FA69B;font-size:.9rem;font-weight:600;line-height:1.3}.tabs .xp::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}.tabs .x1::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}
+#nav .mk{margin-bottom:20px}.tabs .x1{margin-top:12px}.tabs .xp{position:relative;margin:12px 0 0;padding:6px 12px 4px;color:#8FA69B;font-size:.9rem;font-weight:600;line-height:1.3}.tabs .xp::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}.tabs .x1::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:1px;background:rgba(255,255,255,.13)}
 
 /* what to say */
 .hunt{position:relative;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #CDD2CA;color:var(--mute);transition:box-shadow .15s}.hunt:focus-within{box-shadow:inset 0 0 0 1.5px var(--green),0 0 0 3px rgba(15,82,64,.14)}.hunt input[type=search]{flex:1;min-height:50px;padding:8px 0;border:0!important;border-radius:0;box-shadow:none!important;background:none!important;color:var(--ink);font-size:1.05rem}.hunt input::-webkit-search-cancel-button{display:none}.hunt.big{max-width:760px;margin-bottom:18px}.hunt.big input[type=search]{min-height:60px;font-size:1.15rem}
@@ -66,3 +66,9 @@
 @media (max-width:359px){.dl-b .sq:last-child{display:none}.dl-f>div button{font-size:.82rem}}
 
 @media (min-width:700px) and (max-width:1099px){.tabs .xp{margin:10px 0 0;padding:3px 0 1px;font-size:.76rem;text-align:center}.tabs .xp::before{top:-5px}}
+
+/* Premium is gold, so it stands apart from the rest of the menu */
+.tabs .xp{color:#EBC86F;font-weight:660}.tabs .xp::before{background:rgba(235,200,111,.34)}
+.tabs a[data-k=ai]{color:#F6E3AE;background:linear-gradient(100deg,rgba(235,200,111,.2),rgba(235,200,111,.07));box-shadow:inset 0 0 0 1px rgba(235,200,111,.3)}.tabs a[data-k=ai] .ic,.tabs a[data-k=ai][aria-current] .ic{color:#EBC86F}.tabs a[data-k=ai][aria-current]{color:#FFF6DC;background:linear-gradient(100deg,rgba(235,200,111,.34),rgba(235,200,111,.16));box-shadow:inset 0 0 0 1px rgba(235,200,111,.62)}
+@media (hover:hover){.tabs a[data-k=ai]:hover{color:#FFF6DC;background:linear-gradient(100deg,rgba(235,200,111,.3),rgba(235,200,111,.13))}}
+@media (min-width:700px) and (max-width:1099px){.tabs .xp{margin-bottom:3px}}
