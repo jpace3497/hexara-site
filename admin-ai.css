@@ -30,7 +30,7 @@
 #mini.sm{padding-left:10px}#mini.sm p{display:grid;gap:0;align-content:center;line-height:16px}#mini.sm .pls{display:none}#mini.sm .jt{font-size:.8rem}
 @media (max-width:1099px){#mini{--y:76px;right:41px;width:236px}}@media (max-width:699px){#mini{right:16px}}
 .dialing #mini{--y:7px;right:28px;animation:none}
-body:has(#side:not([hidden],.bye)) #mini{right:656px;width:340px}body:has(#side:not([hidden])) #mini{transition:opacity .25s,visibility .25s,top .34s cubic-bezier(.2,.75,.2,1),right .34s cubic-bezier(.2,.75,.2,1),width .34s cubic-bezier(.2,.75,.2,1)}body:has(#side.bye) #mini{transition-duration:.22s}
+body:has(#side:not([hidden],.bye)) #mini{right:656px;width:340px}body:has(#main[data-t=leads]):has(#side:not([hidden],.bye)) #mini{--y:35px}body:has(#side:not([hidden])) #mini{transition:opacity .25s,visibility .25s,top .34s cubic-bezier(.2,.75,.2,1),right .34s cubic-bezier(.2,.75,.2,1),width .34s cubic-bezier(.2,.75,.2,1)}body:has(#side.bye) #mini{transition-duration:.22s}
 @media (max-width:1799px){body:has(#side:not([hidden],.bye)) #mini{--y:35px;right:670px;width:236px}}
 .dialing:has(#side:not([hidden],.bye)) #mini{--y:7px}
 
