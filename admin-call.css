@@ -67,8 +67,8 @@
 
 @media (min-width:700px) and (max-width:1099px){.tabs .xp{margin:10px 0 0;padding:3px 0 1px;font-size:.76rem;text-align:center}.tabs .xp::before{top:-5px}}
 
-/* Premium is gold, so it stands apart from the rest of the menu */
-.tabs .xp{color:#EBC86F;font-weight:660}.tabs .xp::before{background:rgba(235,200,111,.34)}
-.tabs a[data-k=ai]{color:#F6E3AE;background:linear-gradient(100deg,rgba(235,200,111,.2),rgba(235,200,111,.07));box-shadow:inset 0 0 0 1px rgba(235,200,111,.3)}.tabs a[data-k=ai] .ic,.tabs a[data-k=ai][aria-current] .ic{color:#EBC86F}.tabs a[data-k=ai][aria-current]{color:#FFF6DC;background:linear-gradient(100deg,rgba(235,200,111,.34),rgba(235,200,111,.16));box-shadow:inset 0 0 0 1px rgba(235,200,111,.62)}
-@media (hover:hover){.tabs a[data-k=ai]:hover{color:#FFF6DC;background:linear-gradient(100deg,rgba(235,200,111,.3),rgba(235,200,111,.13))}}
+/* Premium is gold, and quiet */
+.tabs .xp{color:#D9BC74;font-weight:500}.tabs .xp::before{background:rgba(235,200,111,.26)}
+.tabs a[data-k=ai]{color:#E6CB87;font-weight:470}.tabs a[data-k=ai] .ic,.tabs a[data-k=ai][aria-current] .ic{color:#E6CB87}.tabs a[data-k=ai][aria-current]{color:#F1DCA4;background:rgba(235,200,111,.11)}
+@media (hover:hover){.tabs a[data-k=ai]:hover{color:#F1DCA4;background:rgba(235,200,111,.08)}}
 @media (min-width:700px) and (max-width:1099px){.tabs .xp{margin-bottom:3px}}
