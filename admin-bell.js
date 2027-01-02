@@ -16,13 +16,14 @@ window.HXBELL = (A) => {
   /* ---- telling him right away ---- */
   const can = 'Notification' in window, live = () => can && Notification.permission === 'granted' && box.get('bell') === '1';
   const what = (r, x) => x[1] === 'seen' ? [`${called(r)} is looking at the website`, x[2].replace(/^Opened the /, 'They opened the ').replace(/^Opened their /, 'They opened their ') + (r.op && r.op.n > 1 ? `. ${r.op.n} times so far.` : '.')] : x[1] === 'got' ? [`${called(r)} wrote back`, short(words(x)[1].replace(/\s+/g, ' ').trim(), 120)] : x[1] === 'form' ? [`${called(r)} filled out your form`, 'Call them first.'] : x[1] === 'book' ? [`${called(r)} booked a call`, x[2]] : x[1] === 'won' || x[1] === 'pay' ? [`${called(r)} paid`, short(x[2], 120)] : [`${called(r)} said yes`, `${(x[5] && x[5].vn) || 'Your agent'} just talked to them.`];
+  const to = (r, x) => (/^(got|form)$/.test(x[1]) ? '#inbox=' : '#c=') + r.id; // what they wrote opens in the inbox
   const news = (x) => /^(seen|got|form|book|pay|won)$/.test(x[1]) || x[1] === 'call' && !!x[5] && X2.YES.test(x[5].o);
   let told = +box.get('belt') || 0; if (!told) { told = NOW(); box.set('belt', String(told)); } // the newest thing he's heard about. The first time, that's right now, so old news doesn't ring.
   function check(quiet) { // quiet: something else already said it on the page
     if (!A.D) return; const l = []; A.D.people.forEach((r) => r.log.forEach((x) => { if (x[0] > told && x[0] <= NOW() + MIN && news(x)) l.push([r, x]); })); if (!l.length) return; l.sort((a, b) => a[1][0] - b[1][0]); const newest = l[l.length - 1][1][0], other = +box.get('belt') || 0; told = newest; if (other >= newest) return; box.set('belt', String(newest)); // another tab already told him
     const fresh = l.filter(([, x]) => x[0] > NOW() - 12 * HOUR); if (!fresh.length) return; const [r, x] = fresh[fresh.length - 1], w = what(r, x);
-    if (live() && (document.hidden || !document.hasFocus())) fresh.slice(-4).forEach(([r1, x1]) => { const y = what(r1, x1); try { const n = new Notification(y[0], { body: y[1], tag: 'hx' + r1.id + x1[1], icon: 'img/logo.png' }); n.onclick = () => { window.focus(); go('#c=' + r1.id); n.close(); }; } catch { /* the page still says it */ } });
-    if (!(quiet && x[1] === 'got') && x[1] !== 'call') say(fresh.length > 1 ? `${w[0]}. ${s(fresh.length - 1, 'more thing')} happened too.` : w[0] + '.', ['See them', () => go('#c=' + r.id)]);
+    if (live() && (document.hidden || !document.hasFocus())) fresh.slice(-4).forEach(([r1, x1]) => { const y = what(r1, x1); try { const n = new Notification(y[0], { body: y[1], tag: 'hx' + r1.id + x1[1], icon: 'img/logo.png' }); n.onclick = () => { window.focus(); go(to(r1, x1)); n.close(); }; } catch { /* the page still says it */ } });
+    if (!(quiet && x[1] === 'got') && x[1] !== 'call') say(fresh.length > 1 ? `${w[0]}. ${s(fresh.length - 1, 'more thing')} happened too.` : w[0] + '.', ['See them', () => go(to(r, x))]);
   }
   const btn = () => !can ? '' : h`<button class="lk bl-b" type="button" data-do="bell" aria-pressed="${String(live())}">${ic('bell', 17)}<span>${live() ? 'Alerts are on' : 'Alert me on this computer'}</span></button>`;
   Object.assign(ACT, {
