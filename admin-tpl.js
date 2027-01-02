@@ -3,7 +3,7 @@ window.HXTPL = (A) => {
   'use strict';
   const { h, Raw, ic, $, paint, U, get, say, open, shut, go, draw, head, top, called, SCREEN, ACT, SEND, SHEET, X4, bad, wait, unwait } = A, short = A.short;
   const TOK = [['{name}', 'Their name'], ['{business}', 'Business'], ['{town}', 'Town'], ['{wrong}', 'What\'s wrong']], count = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
-  const SIGN = 'Joe\nHexara\n774-266-3739\n\nHexara, 1180 East St, Mansfield, MA 02048\nNot interested? Just reply no and I won\'t email you again.';
+  const SIGN = 'Joe\nHexara\n774-266-3739\n\nHexara, 1180 East St, Mansfield, MA 02048\nNot interested? Just reply stop and I won\'t email you again.';
   const pickId = () => { const l = X4.tpls(), id = U.tp; if (id === 'new' || X4.OURS[id] || l.some((t) => t.id === id)) return id; const x = l.find((t) => t.ok) || l[0]; return x ? x.id : 'first'; };
   function ed(id) { // what he's typing, kept while he looks around
     const t = id === 'new' ? { n: '', s: '', b: '' } : X4.tpl(id), k = t && JSON.stringify([t.n, t.s, t.b, t.f || '']); if (!t) return null; if (!U.te || U.te.id !== id || !U.te.dirty && U.te.was !== k) U.te = { id, n: t.n, s: t.s || '', b: t.b || '', f: t.f || '', was: k, dirty: 0 }; return U.te;
