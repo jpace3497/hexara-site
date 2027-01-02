@@ -118,10 +118,11 @@ window.HXR = (() => {
     return { names: Object.keys(files), read: async (n) => { const f = files[n]; if (!f) return ''; const s = f.at + 30 + v.getUint16(f.at + 26, true) + v.getUint16(f.at + 28, true), b = u.subarray(s, s + f.size); return f.how ? await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : new TextDecoder().decode(b); } };
   }
   const xml = (t) => new DOMParser().parseFromString(t, 'text/xml'), tags = (n, t) => [...n.getElementsByTagNameNS('*', t)];
-  async function xlsx(buf) {
-    const z = await unzip(buf), str = tags(xml(await z.read('xl/sharedStrings.xml') || '<a/>'), 'si').map((x) => tags(x, 't').map((y) => y.textContent).join('')); let best = [];
-    for (const n of z.names.filter((x) => /^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort()) { const rows = tags(xml(await z.read(n)), 'row').map((r) => { const o = []; tags(r, 'c').forEach((c) => { const a = (c.getAttribute('r') || '').replace(/\d/g, ''), i = a ? [...a].reduce((m, x) => m * 26 + x.charCodeAt(0) - 64, 0) - 1 : o.length, t = c.getAttribute('t'), v = tags(c, 'v')[0], s = t === 's' ? str[+(v && v.textContent)] : t === 'inlineStr' ? tags(c, 't').map((y) => y.textContent).join('') : v ? v.textContent : ''; o[i] = s || ''; }); return Array.from(o, (x) => x || ''); }), l = table(rows); if (l.length > best.length) best = l; } return best;
+  async function sheets(buf) {
+    const z = await unzip(buf), out = [], str = tags(xml(await z.read('xl/sharedStrings.xml') || '<a/>'), 'si').map((x) => tags(x, 't').map((y) => y.textContent).join(''));
+    for (const n of z.names.filter((x) => /^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort()) { const rows = tags(xml(await z.read(n)), 'row').map((r) => { const o = []; tags(r, 'c').forEach((c) => { const a = (c.getAttribute('r') || '').replace(/\d/g, ''), i = a ? [...a].reduce((m, x) => m * 26 + x.charCodeAt(0) - 64, 0) - 1 : o.length, t = c.getAttribute('t'), v = tags(c, 'v')[0], s = t === 's' ? str[+(v && v.textContent)] : t === 'inlineStr' ? tags(c, 't').map((y) => y.textContent).join('') : v ? v.textContent : ''; o[i] = s || ''; }); return Array.from(o, (x) => x || ''); }); out.push(rows); } return out;
   }
+  async function xlsx(buf) { let best = []; for (const r of await sheets(buf)) { const l = table(r); if (l.length > best.length) best = l; } return best; }
   async function docx(buf) { const z = await unzip(buf), d = xml(await z.read('word/document.xml')), said = (n) => tags(n, 'p').map((p) => tags(p, 't').map((x) => x.textContent).join('')).join('\n'), t = tags(d, 'tbl').map((x) => table(tags(x, 'tr').map((r) => tags(r, 'tc').map(said)))).sort((a, b) => b.length - a.length)[0]; return t && t.length > 1 ? t : text(said(d)); }
 
   async function file(f) { // f: a File, or anything with a name and the bytes
@@ -129,5 +130,9 @@ window.HXR = (() => {
     if (h[0] === 0x25 && h[1] === 0x50) return pdf(buf); if (h[0] === 0x50 && h[1] === 0x4b) return /\.docx$/.test(n) ? docx(buf) : /\.xlsx?$|\.xlsm$/.test(n) ? xlsx(buf) : docx(buf).catch(() => xlsx(buf)); if (h[0] === 0xff && h[1] === 0xd8 || h[0] === 0x89 && h[1] === 0x50 || /\.(heic|gif|webp)$/.test(n)) throw new Error('picture'); if (h[0] === 0xd0 && h[1] === 0xcf) throw new Error('old');
     const t = s(); return /\.csv$/.test(n) ? table(csv(t, (t.split('\n')[0].match(/;/g) || []).length > (t.split('\n')[0].match(/,/g) || []).length ? ';' : ',')) : /\.html?$/.test(n) || /^\s*<(!doctype|html|table)/i.test(t) ? html(t) : text(t);
   }
-  return { file, text, html, table, when };
+  async function rows(f) { // every row just as it is, one list for each sheet. For the file that comes with the inboxes he buys
+    const buf = f.arrayBuffer ? await f.arrayBuffer() : f.buf, h = new Uint8Array(buf.slice(0, 4)); if (h[0] === 0xd0 && h[1] === 0xcf) throw new Error('old'); if (h[0] === 0x50 && h[1] === 0x4b) return sheets(buf);
+    const t = new TextDecoder(h[0] === 0xff && h[1] === 0xfe ? 'utf-16le' : 'utf-8').decode(buf).replace(/^\ufeff/, ''), top = t.split('\n')[0], n = (c) => top.split(c).length; return [csv(t, n('\t') > n(',') ? '\t' : n(';') > n(',') ? ';' : ',')];
+  }
+  return { file, rows, text, html, table, when };
 })();
