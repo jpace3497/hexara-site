@@ -356,5 +356,5 @@ window.HXAI = (A) => {
   document.addEventListener('input', (e) => { const t = e.target; if (t.id !== 'jown') return; t.value = t.value.replace(/\D/g, ''); const n = +t.value; U.jown = 1; if (n > 0) { box.set(mode() === 'n' ? 'jc' : 'jn', String(n)); draw(); } });
   document.addEventListener('paste', (e) => { if (e.target.id === 'jkeys') setTimeout(() => e.target.form && e.target.form.requestSubmit(), 60); });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.pl-b'); if (!b || P.c !== b.dataset.c || !AU.duration) return; const q = b.getBoundingClientRect(); AU.currentTime = Math.max(0, Math.min(1, (e.clientX - q.left) / q.width)) * AU.duration; if (AU.paused) AU.play(); });
-  return { on: () => !AU.paused, btn, ring, foot, row, live, look, mini, ready, every, OUT, YES, able, kind: (r) => OF.kind(r), can: (r) => line(r) === 'biz' && !mx(r) && !r.off, dot: () => live() ? h`<b class="jd" aria-label="She's on a call"></b>` : '' };
+  return { picks: () => ({ of: OF.picked(), how: OF.how(), nw: OF.nw(), va: onG() ? VO.picked() : '' }), on: () => !AU.paused, btn, ring, foot, row, live, look, mini, ready, every, OUT, YES, able, kind: (r) => OF.kind(r), can: (r) => line(r) === 'biz' && !mx(r) && !r.off, dot: () => live() ? h`<b class="jd" aria-label="She's on a call"></b>` : '' };
 };
